@@ -1,8 +1,8 @@
 ---
 title: "The spin-zero superfluid of dark spinors: the Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham methods"
-subtitle: "Supplementary document S4 of PROJECT QuantumGravity (repository qg), part 1: pairing, ground state, excitations, gap"
+subtitle: "Supplementary document S4 of PROJECT QuantumGravity (repository qg): pairing, ground state, excitations, gap, effective Lagrangians, second breaking"
 author: "PROJECT QuantumGravity"
-date: "29 November 2026"
+date: "30 November 2026"
 ---
 
 # 0. What this document does
@@ -24,8 +24,8 @@ This document computes the superfluid of dark spinors in three ways and shows th
   quasiparticles.
 
 It gives the ground state, the first excited state and the gap, the role of the zeugon in the pairing, and the three
-effective potentials. The effective Lagrangians with their kinetic parts, the second breaking with the masses of the
-vectors, and the evolution of the superfluid are the subject of part 2 of this document.
+effective potentials, and the effective Lagrangians with their kinetic and potential parts, the second breaking and
+the masses it gives to the vectors (Section 8). The evolution of the superfluid in time is not yet computed.
 
 # 1. Notation and the model
 
@@ -202,24 +202,67 @@ $|\Delta|$ and has its minimum on the circle $|\Delta|=\Delta_0$: a "Mexican hat
 breaks the symmetries under which $\Phi$ changes: fermion number $N$ (the pair has $N=2$), the isospin rotations
 $T_1$, $T_2$ (which turn the isovector of the pair), and the dilation $D$; $T_3$ is unbroken because the pair has
 $T_3=0$. The consequences (Goldstone modes, the masses of the corresponding vectors, the massless zeugon) are worked
-out in part 2.
+out in Section 8.
 
-# 8. What is approximate, and what is not established
+# 8. Effective Lagrangians and the second breaking
+
+**Kinetic and potential parts.** For a pair field that varies slowly in space and time, $\Delta(t,\vec x)$, each method
+gives an effective Lagrangian density of the same form,
+$$\mathcal L_{\rm eff}=Z_t\,|\partial_t\Delta|^2-Z_s\,|\nabla\Delta|^2-V_{\rm eff}(|\Delta|),$$
+with the **potential part** $V_{\rm eff}=\Omega_{\rm HS}$ (HS), $\Gamma_{\rm CJT}$ (CJT) or $E_{\rm KS}$ (KS), the three
+functions of Sections 3 to 5, and the **kinetic part** given by two stiffness coefficients:
+
+* $Z_t$: a uniform rotation of the phase in time, $\Delta\to\Delta e^{-2i\omega t}$, is the same as a shift of the
+  chemical potential by $\omega$ (the pair has fermion number 2). Hence $Z_t\,4\omega^2\Delta^2=-\tfrac12\omega^2\,
+  \partial_\mu^2\Omega$ at fixed $\Delta$, and with the energies of Section 2,
+  $$Z_t=\sum_k\Big(\frac{1}{E_-^3}+\frac{1}{E_+^3}\Big)=1.802051\ \Lambda^{-2};$$
+* $Z_s$: a phase that winds in space, $\Delta_0e^{2iqz}$, gives each pair the momentum $2q$; its energy, computed by
+  diagonalizing the $16\times16$ Nambu-Gorkov matrix with the blocks $h(\vec k+q\hat z)$ and $-h(-\vec k+q\hat z)^{\rm T}$
+  and subtracting the same twist without pairing (which costs nothing physically, but does with a sharp cutoff), is
+  $Z_s\,4q^2\Delta_0^2$ for small $q$:
+  $$Z_s=0.539903\ \Lambda^{-2}.$$
+
+The coefficients are computed at the common ground state of the three methods; to the order used here (mean field)
+they are the same for the three, which therefore have the same kinetic part and differ only in the potential part away
+from the minimum.
+
+**Excitations of the pair field.** The **phase mode** has the speed $v_s=\sqrt{Z_s/Z_t}$=0.547361
+(in units of the speed of light; below 1, as causality requires). The **amplitude mode**, the oscillation of $|\Delta|$,
+has the frequency $\omega_A=\sqrt{V''_{\rm eff}/(2Z_t)}$=0.256079$\,\Lambda$, which is
+2.0000 times the gap, the value known for BCS pairing.
+
+**The second breaking (second Higgs mechanism).** The pair has fermion number $N=2$, isospin 1 with $T_3=0$, and is
+moved by the dilation $D$. In the covariant derivative a gauge field enters wherever a derivative of the phase does:
+$\nabla\Delta\to(\nabla-i\,Q\,g\,\vec A)\Delta$ for a gauge field $\vec A$ under which the pair has charge $Q$. The
+kinetic term then contains $Z_s\,Q^2g^2A^2\Delta_0^2=\tfrac12m^2A^2$, a mass $m^2=2Z_sQ^2g^2\Delta_0^2$:
+
+* the fermion-number boson ($Q=2$, coupling $g_N=0.3$): $m_{B,\rm pair}$=0.039916$\,\Lambda$;
+* $W^1$, $W^2$ (they turn the $T_3=0$ pair into the states with $T_3=\pm1$, $Q=1$, $g_{\rm I}=1$): a pair contribution
+  $m_{W,\rm pair}$=0.066526$\,\Lambda$, added in quadrature to the mass of the first breaking;
+* the zeugon: the pair has $T_3=0$, so $Q=0$ and **the zeugon stays massless**; the unbroken gauge group is
+  $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$.
+
+Because $\mathrm U(1)_{\rm N}$ is gauged, the phase mode is absorbed by the fermion-number boson (it becomes its third
+polarization) and is not a massless particle. The mass of the dilation field, and the evolution of the superfluid in
+time, are not yet computed.
+
+# 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
 of the pair field are neglected. For the contact model at this level CJT and KS coincide; they would differ with a
 better exchange-correlation functional or with the momentum dependence of the zeugon exchange. Not established here:
-the kinetic terms of the effective Lagrangians, the second Higgs mechanism, the evolution in time (part 2); the values
-of $\mu$, $\Lambda$ and the couplings that cosmology would require.
+the evolution in time; the mass of the dilation field; the values of $\mu$, $\Lambda$ and the couplings that cosmology
+would require.
 
-# 9. Programs and their reports
+# 10. Programs and their reports
 
 * **Rust** `code/rust/qg_superfluid`: from `code/rust`, `cargo run --release -p qg_superfluid --
   ../../reports/superfluid_rust.txt ../../data/superfluid.tsv` (reads $M$ from `data/vds.tsv`; writes the curves of the
   figures).
 * **Python** `code/python/check_superfluid.py` (null spaces instead of diagonalization; Gauss-Legendre quadrature;
-  Newton's method): `python3 code/python/check_superfluid.py reports/superfluid_python.txt`.
-* **Wolfram Language** `code/wolfram/check_superfluid.wls` (NIntegrate, FindRoot, Eigenvalues; the three figures):
+  Newton's method; the amplitude mode by a five-point difference; the bound pair by finite differences): `python3 code/python/check_superfluid.py reports/superfluid_python.txt`.
+* **Wolfram Language** `code/wolfram/check_superfluid.wls` (NIntegrate, FindRoot, Eigenvalues, NDEigenvalues; the
+  twisted condensate with 12-point panels; the three figures):
   `wolframscript -file code/wolfram/check_superfluid.wls`.
 
 ```text
@@ -252,7 +295,8 @@ P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 
 P06 gauge share with computed masses (axial factor 3 + k^2/m^2 from the singlet spin sum; Debye masses; Fermi-surface quadrature) agrees with Rust: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441)
 P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_F* = 0.014887 (Rust 0.014887))
 P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust: PASS (E_bind = -1.429513e-05 (h = 1: -1.429529e-05, h = 0.5: -1.429517e-05); Rust -1.4295e-05)
-verdict: 8 of 8 checks pass: ALL PASS
+P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x gap agree with Rust: PASS (Z_t = 1.802051, omega_A = 0.256082 = 2.0000 x the gap (Rust 0.256079))
+verdict: 9 of 9 checks pass: ALL PASS
 ```
 
 ```text
@@ -265,10 +309,11 @@ X05 figures written: PASS (three figures)
 X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye masses, NIntegrate) agrees with Rust: PASS (G_Z = 0.14334, G_W = -0.62654, G_B = -0.060876, net -0.54407)
 X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* = 0.0148867)
 X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust: PASS (E_bind = -0.00001429512754118943, Coulomb -0.000014817387998232082)
-verdict: 8 of 8 checks pass: ALL PASS
+X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair masses agree with Rust: PASS (Z_s = 0.539835, Z_t = 1.80205, v_s = 0.547327)
+verdict: 9 of 9 checks pass: ALL PASS
 ```
 
-# 10. Symbols used in this document
+# 11. Symbols used in this document
 
 | symbol | meaning |
 |:--|:----------|
@@ -286,6 +331,8 @@ verdict: 8 of 8 checks pass: ALL PASS
 | $F$ | anomalous density $\langle\Phi\rangle$ |
 | $\lambda$ | quartic correction of the KS exchange-correlation functional |
 | $\Omega_0$ | energy density of the ground state relative to the unpaired gas |
+| $\mathcal L_{\rm eff}$, $V_{\rm eff}$, $Z_t$, $Z_s$, $v_s$, $\omega_A$, $\omega$, $q$, $\hat z$ | effective Lagrangian, its potential part, stiffness coefficients, phase-mode speed, amplitude-mode frequency, a frequency, a wave number, the unit vector along $z$ |
+| $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
 | $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |

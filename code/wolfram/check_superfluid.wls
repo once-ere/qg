@@ -8,7 +8,8 @@
    X04 the 16 x 16 Nambu-Gorkov matrix has eigenvalues +-E_- and +-E_+, each four times (Eigenvalues, one momentum);
    X05 figures written;
    X06 the gauge share of the pair coupling with computed masses; X07 the window of low density where the zeugon dominates;
-   X08 the bound spin-zero pair in the vacuum.
+   X08 the bound spin-zero pair in the vacuum;
+   X09 the stiffness Z_s of the twisted condensate, Z_t, the phase-mode speed and the pair masses.
    Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
    (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
 
@@ -96,6 +97,31 @@ eB = First[NDEigenvalues[{-u''[r]/(2 mrB) + (vB[r] + sB) u[r], DirichletConditio
     Method -> {"PDEDiscretization" -> {"FiniteElement", "MeshOptions" -> {"MaxCellMeasure" -> 0.5}}}]] - sB;
 check["X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust", eB < 0 && Abs[eB/num["E_bind"] - 1] < 2*^-3,
   "E_bind = " <> ToString[CForm[N[eB, 6]]] <> ", Coulomb " <> ToString[CForm[N[-alB^2 mrB/2, 6]]]];
+(* X09 Z_s (phase stiffness in space) from the twisted condensate Delta0 exp(2 i q z): BdG blocks h(k + q z) and
+   -h(-k + q z)^T; energy -(1/2) sum of positive eigenvalues integrated over |k| < 1 with 12-point Gauss-Legendre panels
+   (Rust: 8-point), minus the same twist without pairing (cutoff artifact); Z_s = [Omega(q) - Omega(0)]/(4 q^2 Delta0^2),
+   Richardson-extrapolated from q = 0.01, 0.02. Then v_s = Sqrt[Z_s/Z_t] and the pair masses m_W = Sqrt[2 Z_s g_I^2] Delta0,
+   m_B = Sqrt[2 Z_s (2 g_N)^2] Delta0 from Z_s. *)
+d0v = num["Delta0"];
+bdgTw[kv_, qz_, d_] := ArrayFlatten[{{hOf[kv + {0, 0, qz}], 2 d ConjugateTranspose[kmat]}, {2 d kmat, -Transpose[hOf[-kv + {0, 0, qz}]]}}];
+{glx, glw} = Transpose[Table[{(Cos[Pi (i - 1/4)/(12 + 1/2)]), 0}, {i, 12}]];
+glPair = Module[{x}, Transpose[{x /. NSolve[LegendreP[12, x] == 0, x, WorkingPrecision -> 30],
+      With[{xs = x /. NSolve[LegendreP[12, x] == 0, x, WorkingPrecision -> 30]}, 2/((1 - xs^2) (D[LegendreP[12, y], y] /. y -> xs)^2)]}]];
+edges = Join[{0.}, Table[(kf - 0.08) i/8, {i, 8}], Table[kf - 0.08 + 0.16 i/40, {i, 40}], Table[kf + 0.08 + (1 - kf - 0.08) i/8, {i, 8}]];
+omTw[qz_, d_] := Module[{sum = 0.},
+   Do[With[{a0 = edges[[j]], b0 = edges[[j + 1]]},
+      Do[With[{k = (a0 + b0)/2 + (b0 - a0)/2 N[pk[[1]]], wk = N[pk[[2]]]},
+         sum += (b0 - a0)/2 wk k^2 Sum[N[pc[[2]]] (-1/2) Total[Select[Eigenvalues[N[bdgTw[{k Sqrt[1 - N[pc[[1]]]^2], 0, k N[pc[[1]]]}, qz, d]]], # > 0 &]], {pc, glPair}]],
+        {pk, glPair}]], {j, Length[edges] - 1}];
+   sum/(4 Pi^2)];
+omT[qz_] := omTw[qz, d0v] - omTw[qz, 0];
+o0 = omT[0]; zs1 = (omT[0.01] - o0)/(4 0.01^2 d0v^2); zs2 = (omT[0.02] - o0)/(4 0.02^2 d0v^2);
+zsW = (4 zs1 - zs2)/3;
+ztW = sumk[1/em[#, d0v]^3 + 1/ep[#, d0v]^3 &];  (* sumk integrates over 0 < k < 1 with k_F as a break point *)
+check["X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair masses agree with Rust",
+  Abs[zsW/num["Z_s"] - 1] < 5*^-3 && Abs[ztW/num["Z_t"] - 1] < 1*^-3 && Abs[Sqrt[zsW/ztW]/num["v_s"] - 1] < 5*^-3 &&
+   Abs[Sqrt[2 zsW gI^2] d0v/num["m_W_pair"] - 1] < 5*^-3 && Abs[Sqrt[2 zsW (2 gN)^2] d0v/num["m_B"] - 1] < 5*^-3,
+  "Z_s = " <> ToString[N[zsW, 6]] <> ", Z_t = " <> ToString[N[ztW, 6]] <> ", v_s = " <> ToString[N[Sqrt[zsW/ztW], 6]]];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];

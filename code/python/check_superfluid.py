@@ -249,6 +249,16 @@ def main(out):
     eb = (4 * e2 - e1) / 3          # Richardson: second-order grid error removed
     check("P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust",
           eb < 0 and abs(eb / vals["E_bind"] - 1) < 2e-3, f"E_bind = {eb:.6e} (h = 1: {e1:.6e}, h = 0.5: {e2:.6e}); Rust {vals['E_bind']:.4e}")
+    # (9) the time stiffness Z_t and the amplitude mode. Route: Z_t by Gauss-Legendre quadrature with a break at k_F;
+    # the curvature of Omega_HS at the gap by a five-point finite difference; omega_A = sqrt(V''/(2 Z_t)), which for BCS
+    # pairing equals twice the gap.
+    ztp = sumk(lambda k: 1 / Em(k, D) ** 3 + 1 / Ep(k, D) ** 3, M, mu)
+    hh = 2e-3
+    vpp = (-om(D + 2 * hh) + 16 * om(D + hh) - 30 * om(D) + 16 * om(D - hh) - om(D - 2 * hh)) / (12 * hh * hh)
+    wA = math.sqrt(vpp / (2 * ztp))
+    check("P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x gap agree with Rust",
+          abs(ztp / vals["Z_t"] - 1) < 1e-4 and abs(wA / vals["omega_A"] - 1) < 1e-3 and abs(wA / (2 * D) / 2 - 1) < 1e-2,
+          f"Z_t = {ztp:.6f}, omega_A = {wA:.6f} = {wA / (2 * D):.4f} x the gap (Rust {vals['omega_A']:.6f})")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")
