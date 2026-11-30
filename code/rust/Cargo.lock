@@ -7,6 +7,10 @@ name = "qg_group"
 version = "0.1.0"
 
 [[package]]
+name = "qg_lambda"
+version = "0.1.0"
+
+[[package]]
 name = "qg_lord"
 version = "0.1.0"
 

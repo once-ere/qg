@@ -1,0 +1,7 @@
+qg_lambda: QFT zero-point energy plus condensation energy versus the observed cosmological constant
+L01 zero-point energy density per massless degree of freedom = Lambda^4/(16 pi^2): PASS (6.332573977646e-3)
+L02 dark sector: N_B = N_F = 8, the Lambda^4 term cancels; Standard Model: N_B - N_F = -62: PASS (dark 8 - 8, Standard Model 28 - 90)
+L03 observed dark-energy density rho_Lambda (Planck 2018 H0, Omega_Lambda): PASS (rho_Lambda = 2.5193e-11 eV^4 = (2.2404 meV)^4)
+L04 cutoffs that reproduce |rho_Lambda|: PASS (dark sector alone: c = -4.5814e-4, Lambda* = 15.313 meV; with the Standard Model: c = -3.9308e-1, Lambda* = 2.829 meV; Planck cutoff overshoots by 10^122.5)
+L05 sign: both estimates are negative (an anti-de Sitter vacuum), opposite to the observed positive dark energy: PASS (c_dark = -4.5814e-4, c_all = -3.9308e-1)
+verdict: 5 of 5 checks pass: ALL PASS

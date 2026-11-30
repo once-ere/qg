@@ -1,0 +1,8 @@
+[package]
+name = "qg_lambda"
+version = "0.1.0"
+edition = "2021"
+description = "Estimate of the cosmological constant: QFT zero-point energy plus the condensation energies"
+license = "GPL-3.0"
+
+[dependencies]
