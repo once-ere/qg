@@ -1,0 +1,70 @@
+#!/usr/bin/env wolframscript
+(* check_superfluid.wls: stage II, the spin-zero superfluid of dark spinors, in the Wolfram Language, and the three
+   figures of the document on the superfluid.
+
+   X01 NIntegrate and FindRoot solve the gap equation 1/G = 4 sum_k (1/E_- + 1/E_+) and reproduce the Rust gap;
+   X02 the HS potential at the gap equals the Rust value;
+   X03 the CJT functional equals the HS potential at the gap and lies below it elsewhere (five points);
+   X04 the 16 x 16 Nambu-Gorkov matrix has eigenvalues +-E_- and +-E_+, each four times (Eigenvalues, one momentum);
+   X05 figures written.
+   Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
+   (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
+
+   HOW TO RUN (from the top folder):  wolframscript -file code/wolfram/check_superfluid.wls
+   It reads data/superfluid.tsv and the three curve files of the Rust program, and writes reports/superfluid_wolfram.txt. *)
+
+out = {"check_superfluid.wls: the superfluid by HS, CJT and KS (" <> $Version <> ")"};
+nfail = 0; ntot = 0;
+check[name_, ok_, detail_] := (ntot++; If[! TrueQ[ok], nfail++];
+   AppendTo[out, name <> ": " <> If[TrueQ[ok], "PASS", "FAIL"] <> " (" <> detail <> ")"]);
+readTsv[f_] := Association[Rule @@@ (StringSplit[#, "\t"] & /@ Select[StringSplit[Import[f, "Text"], "\n"], # != "" &])];
+v = readTsv["data/superfluid.tsv"]; num[k_] := ToExpression[StringReplace[v[k], "e" -> "*10^"]];
+mm = num["M"]; mu = num["mu"]; gg = num["G"];
+eps[k_] := Sqrt[k^2 + mm^2]; em[k_, d_] := Sqrt[(eps[k] - mu)^2 + 4 d^2]; ep[k_, d_] := Sqrt[(eps[k] + mu)^2 + 4 d^2];
+kf = Sqrt[mu^2 - mm^2];
+sumk[f_] := NIntegrate[k^2 f[k], {k, 0, kf, 1}, WorkingPrecision -> 20, PrecisionGoal -> 12, MaxRecursion -> 30]/(2 Pi^2);
+sinv[d_?NumericQ] := sumk[1/em[#, d] + 1/ep[#, d] &];
+egF[d_?NumericQ] := -2 sumk[(em[#, d] - Abs[eps[#] - mu]) + (ep[#, d] - (eps[#] + mu)) &];
+fF[d_?NumericQ] := -4 d sinv[d];
+omHS[d_?NumericQ] := d^2/gg + egF[d];
+cjt[d_?NumericQ] := egF[d] - 2 d fF[d] - gg fF[d]^2;
+d0 = dd /. FindRoot[1/gg == 4 sinv[dd], {dd, 0.08, 0.05, 0.12}, WorkingPrecision -> 20];
+check["X01 gap equation (NIntegrate, FindRoot)", Abs[d0 - num["Delta0"]] < 10^-7, "Delta0 = " <> ToString[NumberForm[d0, 10]]];
+check["X02 HS potential at the gap", Abs[omHS[d0] - num["Omega0"]] < 10^-9, "Omega = " <> ToString[CForm[N[omHS[d0], 7]]]];
+check["X03 CJT equals HS at the gap and lies below elsewhere", Abs[cjt[d0] - omHS[d0]] < 10^-12 && And @@ Table[cjt[x] <= omHS[x], {x, {0.02, 0.05, 0.12, 0.2, 0.25}}], "five points"];
+s0 = IdentityMatrix[2]; s = PauliMatrix /@ {1, 2, 3}; sg = {s0, s[[1]], s[[2]], s[[3]]}; sgb = {s0, -s[[1]], -s[[2]], -s[[3]]};
+gm = Table[ArrayFlatten[{{0, sg[[k]]}, {sgb[[k]], 0}}], {k, 4}]; g5 = I gm[[1]].gm[[2]].gm[[3]].gm[[4]]; cc = I gm[[3]].gm[[1]];
+kmat = KroneckerProduct[cc.g5, I s[[2]].s[[3]]];
+hOf[kv_] := KroneckerProduct[mm gm[[1]] + Sum[kv[[a]] gm[[1]].gm[[a + 1]], {a, 3}] - mu IdentityMatrix[4], s0];
+bdg[kv_, d_] := ArrayFlatten[{{hOf[kv], 2 d ConjugateTranspose[kmat]}, {2 d kmat, -Transpose[hOf[-kv]]}}];
+kk = 0.47; dt = 0.07; kv = kk {1, 2, 2}/3;
+evs = Sort[Eigenvalues[N[bdg[kv, dt], 30]]];
+an = Sort[Join[Table[em[kk, dt], 4], Table[ep[kk, dt], 4], Table[-em[kk, dt], 4], Table[-ep[kk, dt], 4]]];
+check["X04 Nambu-Gorkov eigenvalues +-E_-, +-E_+ (four times each)", Max[Abs[evs - an]] < 10^-12, "largest deviation " <> ToString[CForm[N[Max[Abs[evs - an]], 3]]]];
+
+readCurves[f_] := Module[{rows = Select[StringSplit[Import[f, "Text"], "\n"], # != "" &]}, ToExpression[StringReplace[StringSplit[#, "\t"], "e" -> "*10^"]] & /@ Rest[rows]];
+pot = readCurves["data/superfluid_potentials.tsv"]; spc = readCurves["data/superfluid_spectrum.tsv"]; gsc = readCurves["data/superfluid_gapscan.tsv"];
+blue = RGBColor[0, 114/255, 178/255]; orange = RGBColor[230/255, 159/255, 0]; green = RGBColor[0, 158/255, 115/255];
+Quiet[CreateDirectory["figures"]];
+f1 = ListLinePlot[{pot[[All, {1, 2}]] /. {x_, y_} :> {2 x, 10^4 y}, pot[[All, {1, 3}]] /. {x_, y_} :> {2 x, 10^4 y}, pot[[All, {1, 5}]] /. {x_, y_} :> {2 x, 10^4 y}},
+   PlotStyle -> {{blue, Thickness[0.006]}, {orange, Thickness[0.006], Dashing[{0.03, 0.015}]}, {green, Thickness[0.005], Dashing[{0.008, 0.012}]}},
+   Frame -> True, FrameLabel -> {"trial gap 2\[CapitalDelta]  (units of \[CapitalLambda])", "energy density  (units of 10^-4 \[CapitalLambda]^4)"},
+   PlotLegends -> Placed[LineLegend[{"HS: \[CapitalOmega]_HS", "CJT = KS (\[Lambda] = 0)", "KS with \[Lambda] = " <> v["lambda_KS"]}], {0.3, 0.75}],
+   PlotLabel -> "Effective potentials of the superfluid (M = M0, \[Mu] = 0.6 \[CapitalLambda])", PlotRange -> All, ImageSize -> 520, BaseStyle -> {FontSize -> 12}];
+Export["figures/superfluid_potentials.pdf", f1]; Export["figures/superfluid_potentials.png", f1, ImageResolution -> 200];
+f2 = ListLinePlot[{spc[[All, {1, 2}]], spc[[All, {1, 4}]]}, PlotStyle -> {{blue, Thickness[0.006]}, {orange, Thickness[0.005], Dashing[{0.03, 0.015}]}},
+   Frame -> True, FrameLabel -> {"momentum k  (units of \[CapitalLambda])", "excitation energy  (units of \[CapitalLambda])"},
+   PlotLegends -> Placed[LineLegend[{"paired: E_-(k)", "unpaired: |\[CurlyEpsilon]_k - \[Mu]|"}], {0.7, 0.8}],
+   Epilog -> {Dashed, Gray, Line[{{kf, 0}, {kf, 0.6}}]}, PlotLabel -> "Quasiparticle energies; the gap opens at the Fermi momentum k_F",
+   PlotRange -> {0, 0.6}, ImageSize -> 520, BaseStyle -> {FontSize -> 12}];
+Export["figures/superfluid_spectrum.pdf", f2]; Export["figures/superfluid_spectrum.png", f2, ImageResolution -> 200];
+f3 = ListLinePlot[gsc, PlotStyle -> {blue, Thickness[0.006]}, PlotMarkers -> {Automatic, 7}, Frame -> True,
+   FrameLabel -> {"pair coupling G  (units of \[CapitalLambda]^-2)", "gap 2\[CapitalDelta]0  (units of \[CapitalLambda])"},
+   PlotLabel -> "The gap as a function of the pair coupling (\[Mu] = 0.6 \[CapitalLambda])", ImageSize -> 520, BaseStyle -> {FontSize -> 12}];
+Export["figures/superfluid_gap.pdf", f3]; Export["figures/superfluid_gap.png", f3, ImageResolution -> 200];
+check["X05 figures written", And @@ (FileExistsQ /@ {"figures/superfluid_potentials.pdf", "figures/superfluid_spectrum.pdf", "figures/superfluid_gap.pdf"}), "three figures"];
+
+AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
+txt = StringRiffle[out, "\n"] <> "\n";
+WriteString[$Output, txt];
+Export["reports/superfluid_wolfram.txt", txt, "Text"];

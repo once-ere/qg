@@ -1,0 +1,7 @@
+check_superfluid.py: independent check of qg_superfluid
+P01 H_BdG - E has a 4-dimensional null space for E = E_- and E = E_+ (no diagonalization): PASS (null-space dimensions [4, 4, 4, 4, 4, 4, 4, 4])
+P02 gap equation (Newton, Gauss-Legendre) agrees with Rust: PASS (Delta0 = 0.09053288 (Rust 0.09053289), Omega = -4.826846e-04 (Rust -4.826847e-04))
+P03 Omega_HS - Gamma_CJT = (Delta + G F)^2 / G: PASS (five values of Delta)
+P04 lowest quasiparticle energy 2 Delta0 at k_F = sqrt(mu^2 - M^2): PASS (k_F = 0.47574513, gap = 0.18106576)
+P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 0.07834447 (Rust 0.07834448))
+verdict: 5 of 5 checks pass: ALL PASS
