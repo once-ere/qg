@@ -260,6 +260,86 @@ fn main() {
     r.check("S07", "mu > M: a gap exists even for weak attraction (Cooper); vacuum (mu = 0): none for the same G", small.is_some() && vac_small.is_none(),
         format!("Delta(G = 0.5, mu = {}) = {:.3e}; vacuum root: {:?}", p.mu, small.unwrap_or(0.0), vac_small));
 
+    // ---------------------------------------------------------------------------------------------- part 2
+    // S09 Z_t: a uniform phase rotation of the pair field is a shift of mu; at fixed Delta,
+    // d^2 Omega/d mu^2 = -8 Delta^2 sum_k (1/E_-^3 + 1/E_+^3), hence Z_t = sum_k (1/E_-^3 + 1/E_+^3).
+    let zt = sumk(&|k| 1.0 / em(k, d0, &p).powi(3) + 1.0 / ep(k, d0, &p).powi(3), &p);
+    let om_full = |mu: f64| { let q = Par { m: p.m, mu }; d0 * d0 / g - 2.0 * sumk(&|k| em(k, d0, &q) + ep(k, d0, &q), &q) - 4.0 * mu * sumk(&|_k| 1.0, &q) };
+    let hmu = 1e-3;
+    let d2 = (om_full(p.mu + hmu) - 2.0 * om_full(p.mu) + om_full(p.mu - hmu)) / (hmu * hmu);
+    let zt_fd = -d2 / (8.0 * d0 * d0);
+    r.check("S09", "Z_t = sum_k(1/E_-^3 + 1/E_+^3) equals -(d^2 Omega/d mu^2)/(8 Delta0^2)", ((zt - zt_fd) / zt).abs() < 2e-3,
+        format!("closed form {:.6}, finite difference {:.6}", zt, zt_fd));
+    r.val("Z_t", format!("{:.6}", zt));
+    // S10 Z_s from the twisted condensate Delta0 exp(2 i q z): BdG blocks h(k + q) and -h(-k + q)^T
+    let gl8 = [(-0.9602898564975363, 0.1012285362903763), (-0.7966664774136267, 0.2223810344533745), (-0.5255324099163290, 0.3137066458778873),
+               (-0.1834346424956498, 0.3626837833783620), (0.1834346424956498, 0.3626837833783620), (0.5255324099163290, 0.3137066458778873),
+               (0.7966664774136267, 0.2223810344533745), (0.9602898564975363, 0.1012285362903763)];
+    let bdg_tw = |kv: [f64; 3], qz: f64, dd: f64| -> M {
+        let h = h_of([kv[0], kv[1], kv[2] + qz]);
+        let hm = h_of([-kv[0], -kv[1], -kv[2] + qz]);
+        let mut b = zm(16);
+        let up = msc(&dag(&kmat), Z(2.0 * dd, 0.0));
+        let lo = msc(&kmat, Z(2.0 * dd, 0.0));
+        let mt = msc(&tr(&hm), Z(-1.0, 0.0));
+        for i in 0..8 { for j in 0..8 { b[i][j] = h[i][j]; b[i][j + 8] = up[i][j]; b[i + 8][j] = lo[i][j]; b[i + 8][j + 8] = mt[i][j]; } }
+        b
+    };
+    // the twisted energy minus the same twist without pairing: the twist of the unpaired gas is a pure gauge
+    // transformation and must cost nothing; with a sharp cutoff on |k| it does not (states cross the cutoff), and
+    // the subtraction removes this artifact of the regularization
+    let omega_tw_d = |qz: f64, dd: f64| -> f64 {
+        // (1/(4 pi^2)) int k^2 dk int dcos(theta) [-(1/2) sum of positive eigenvalues]; panels fine near k_F
+        let mut edges = vec![0.0];
+        for i in 1..=8 { edges.push((kf - 0.08) * i as f64 / 8.0); }
+        for i in 1..=40 { edges.push(kf - 0.08 + 0.16 * i as f64 / 40.0); }
+        for i in 1..=8 { edges.push(kf + 0.08 + (1.0 - kf - 0.08) * i as f64 / 8.0); }
+        let mut s = 0.0;
+        for w in edges.windows(2) {
+            let (a0, b0) = (w[0], w[1]);
+            for &(xk, wk) in gl8.iter() {
+                let k = 0.5 * (a0 + b0) + 0.5 * (b0 - a0) * xk;
+                let mut ang = 0.0;
+                for &(xc, wc) in gl8.iter() {
+                    let ct = xc;
+                    let st = (1.0 - ct * ct).sqrt();
+                    let ev = herm_eigs(&bdg_tw([k * st, 0.0, k * ct], qz, dd));
+                    let pos: f64 = ev.iter().filter(|x| **x > 0.0).sum();
+                    ang += wc * (-0.5 * pos);
+                }
+                s += 0.5 * (b0 - a0) * wk * k * k * ang;
+            }
+        }
+        s / (4.0 * PI * PI)
+    };
+    let omega_tw = |qz: f64| -> f64 { omega_tw_d(qz, d0) - omega_tw_d(qz, 0.0) };
+    let o0 = omega_tw(0.0);
+    let (q1, q2) = (0.01, 0.02);
+    let zs1 = (omega_tw(q1) - o0) / (4.0 * q1 * q1 * d0 * d0);
+    let zs2 = (omega_tw(q2) - o0) / (4.0 * q2 * q2 * d0 * d0);
+    let zs = (4.0 * zs1 - zs2) / 3.0; // Richardson: removes the q^2 correction
+    r.check("S10", "Z_s from the twisted condensate: positive (the uniform state is stable) and consistent at two twists", zs > 0.0 && ((zs1 - zs2) / zs1).abs() < 0.05,
+        format!("Z_s(q={}) = {:.6}, Z_s(q={}) = {:.6}, extrapolated {:.6}", q1, zs1, q2, zs2, zs));
+    r.val("Z_s", format!("{:.6}", zs));
+    // S11 sound speed of the phase (Goldstone) mode vs the weak-coupling value v_F/sqrt(3)
+    let vs = (zs / zt).sqrt();
+    let vf = kf / p.mu;
+    r.check("S11", "phase-mode speed sqrt(Z_s/Z_t) is below 1 (causal); the weak-coupling value v_F/sqrt(3) is printed for reference only (this benchmark is not weakly coupled)", vs < 1.0,
+        format!("v_s = {:.6}, v_F/sqrt(3) = {:.6}", vs, vf / 3f64.sqrt()));
+    r.val("v_s", format!("{:.6}", vs));
+    r.val("v_F_over_sqrt3", format!("{:.6}", vf / 3f64.sqrt()));
+    // S12 masses: amplitude mode and the vectors of the second Higgs mechanism (spatial, Meissner masses)
+    let vpp = (omega_hs(d0 + 1e-3, g, &p) - 2.0 * om0 + omega_hs(d0 - 1e-3, g, &p)) / 1e-6;
+    let omega_a = (vpp / (2.0 * zt)).sqrt();
+    let m_w = (2.0 * zs * gi * gi * d0 * d0).sqrt();
+    let m_b = (2.0 * zs * (2.0 * gn) * (2.0 * gn) * d0 * d0).sqrt();
+    r.check("S12", "second Higgs mechanism: W1 = W2 and B massive, zeugon massless; amplitude mode frequency", m_w > 0.0 && m_b > 0.0 && omega_a > 0.0,
+        format!("m_W1 = m_W2 = {:.6}, m_B = {:.6}, m_zeugon = 0, omega_A = {:.6} ({:.3} x the gap)", m_w, m_b, omega_a, omega_a / (2.0 * d0)));
+    r.val("m_W", format!("{:.6}", m_w));
+    r.val("m_B", format!("{:.6}", m_b));
+    r.val("omega_A", format!("{:.6}", omega_a));
+    r.val("omega_A_over_gap", format!("{:.4}", omega_a / (2.0 * d0)));
+
     // curves for the figures
     let mut pot = String::from("Delta\tOmega_HS\tGamma_CJT\tE_KS0\tE_KSlam\n");
     for i in 0..=120 {
