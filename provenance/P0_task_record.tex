@@ -343,6 +343,58 @@ with no error and no line in the margin; its pages were looked at.
 the non-compact gauge fields; that the unbroken group has no further
 discrete elements; the registry of the symbols.
 
+\subsection{Q3. Lord's paper, read and checked (29 November 2026, 19:25
+PST)}\label{q3.-lords-paper-read-and-checked-29-november-2026-1925-pst}
+
+The supplementary document S2 ``Lord's gauge theory of gravitation, read
+and understood'' (.md, .tex, .pdf) and three programs that check Lord's
+Section 4 against Lord's own definitions: the Rust program
+\texttt{qg\_lord} (exact 2-jets of polynomial fields), the independent
+Python check \texttt{check\_lord.py} (exact polynomials), and the
+Wolfram Language script \texttt{check\_lord.wls} (symbolic), run with
+WolframScript 15.0.1 on the author's computer. The paper (SHA-256
+checked, D3) was read in full: Sections 1, 4 and 5 from page images,
+Sections 2 and 3 from its text layer.
+
+\textbf{What a later session must remember (item \href{iii}{7}).}
+Conventions of Lord: \(\eta=\mathrm{diag}(1,-1,-1,-1)\);
+\(\sigma^a=(\mathbb 1,\sigma_k)\),
+\(\bar\sigma^a=(\mathbb 1,-\sigma_k)=-\varepsilon\sigma^{a\rm T}\varepsilon\);
+the Dirac matrices
+\(\gamma^a=\begin{pmatrix}0&\sigma^a\\\bar\sigma^a&0\end{pmatrix}\) are
+the project's; Lord's \(\gamma_5=-i\gamma^0
+\gamma^1\gamma^2\gamma^3\) is minus the project's; Lord's
+\(C=\mathrm{diag}(\varepsilon,-\varepsilon)\) equals the project's
+\(i\gamma^2\gamma^0\). Dictionary: Lord's \(\Gamma_a\) = spinor
+connection \(\Sigma_a\); \(g\) = \(g_{\rm L}\); \(a_{abc}\) = Yang-Mills
+fields of the local SL(2,C); \(C_{ba}{}^e\) = frame connection
+coefficients \(\mathcal C_{ba}{}^e\); \(h_a^\mu\) = tetrad
+\(e_a{}^\mu\); \(\Gamma_{\mu\nu}{}^\rho\) = affine connection with the
+first index the slot of the vector and the second the direction.
+Corrected equations: F1, (4.2) needs \(\sigma^a(x)=S\sigma^aS^\dagger\)
+for the Clifford relation with \(\eta\); F2, (4.14) and (4.31):
+\(\Sigma_a\to\mathbb S\Sigma_a\mathbb S^{-1}+(d_a\mathbb S)\mathbb S^{-1}\);
+F3, (4.16) and (4.32):
+\(a_{abc}\to a_{abc}-\frac1{4g_{\rm L}}\mathrm{tr}[\gamma'_{bc}(d_a\mathbb S)\mathbb S^{-1}]\);
+F4, (4.20):
+\(\mathcal C_{ba}{}^e=2g_{\rm L}a_{ab}{}^e+\frac14\mathrm{tr}[(d_a\gamma_b)\gamma^e]\);
+F5, (4.48): \(\Omega_{\mu\nu}=\frac14
+R_{\mu\nu\rho\sigma}\gamma^{\rho\sigma}\) with the full sum, and
+\(\Sigma_\mu=-\frac14\omega_{\mu ab}\gamma^{ab}\); F6, misprints of
+indices in (4.37), (4.38). Verified as printed: (4.3)-(4.5), (4.24),
+(4.25), (4.43), (4.45), (4.46). Association: Lord's group of changes of
+representation, in the gauge of constant Dirac matrices, is the local
+SL(2,C) acting on the spinor index of the dark spinor and on the frame
+index of the tetrad, i.e.~the Lorentz part of ncg = SU(2,2) (theorem in
+S2, Section 9).
+
+\textbf{Checks at this delivery:} Rust 12 of 12, Python 12 of 12,
+Wolfram 12 of 12 (ALL PASS each); the document built with no error and
+no line in the margin; its pages were looked at.
+
+\textbf{Not yet made:} the gravitational coupling of the dark spinor
+(item \href{v}{7}, (vi)); the remaining items.
+
 \section{5. Errors and their repair}\label{errors-and-their-repair}
 
 {\def\LTcaptype{none} % do not increment counter
