@@ -20,6 +20,9 @@ appears and again in the appendix "Definitions"; every symbol is listed in the a
 check every computed statement, in the Rust language, in Python and in the Wolfram Language, and their reports, are
 in the repository named in the Data Availability statement.
 
+The algebraic constructions behind the space-time M31 and the spinor charges go back to earlier work [9-12]; every
+result that this article uses is derived here in full.
+
 The plan is as follows. Section II defines the space-time M31 and its algebraic origin. Section III defines the dark
 spinor and its gauge group. Section IV gives the Lagrangian, the self-interaction Vds and the field equations. Section V
 shows the first breaking of the symmetry, at the level of the zeugon. Section VI computes the superfluid by three
@@ -372,3 +375,11 @@ https://github.com/once-ere/qg.
 [7] Y. Nambu and G. Jona-Lasinio, Phys. Rev. 122, 345 (1961).
 
 [8] J. Bardeen, L. N. Cooper and J. R. Schrieffer, Phys. Rev. 108, 1175 (1957).
+
+[9] P. L. Nash, "Identities satisfied by the generators of the Dirac algebra", J. Math. Phys. 25, 204 (1984).
+
+[10] P. L. Nash, "A new spin-1/2 wave equation", J. Math. Phys. 26, 1363 (1985).
+
+[11] P. L. Nash, "On the structure of the split octonion algebra", Nuovo Cimento B 105, 31 (1990).
+
+[12] P. L. Nash, "Second gravity", J. Math. Phys. 51, 042501 (2010).
