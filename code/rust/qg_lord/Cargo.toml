@@ -1,0 +1,8 @@
+[package]
+name = "qg_lord"
+version = "0.1.0"
+edition = "2021"
+description = "Exact checks of the equations of Section 4 of E. A. Lord (1971) against Lord's own definitions"
+license = "GPL-3.0"
+
+[dependencies]
