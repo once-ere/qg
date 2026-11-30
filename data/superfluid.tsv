@@ -40,3 +40,6 @@ E_bind	-1.4295e-5
 E_coul	-1.4817e-5
 E_contact_shift	3.74e-7
 inv_m_W	13.65
+T_quench	25.626187
+T_small	24.536077
+x1_quench	1.422621

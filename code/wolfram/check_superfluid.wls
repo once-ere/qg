@@ -9,7 +9,8 @@
    X05 figures written;
    X06 the gauge share of the pair coupling with computed masses; X07 the window of low density where the zeugon dominates;
    X08 the bound spin-zero pair in the vacuum;
-   X09 the stiffness Z_s of the twisted condensate, Z_t, the phase-mode speed and the pair masses.
+   X09 the stiffness Z_s of the twisted condensate, Z_t, the phase-mode speed and the pair masses;
+   X10 the evolution after a quench, with the IDA method (differential-algebraic), and its figure.
    Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
    (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
 
@@ -122,6 +123,23 @@ check["X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the p
   Abs[zsW/num["Z_s"] - 1] < 5*^-3 && Abs[ztW/num["Z_t"] - 1] < 1*^-3 && Abs[Sqrt[zsW/ztW]/num["v_s"] - 1] < 5*^-3 &&
    Abs[Sqrt[2 zsW gI^2] d0v/num["m_W_pair"] - 1] < 5*^-3 && Abs[Sqrt[2 zsW (2 gN)^2] d0v/num["m_B"] - 1] < 5*^-3,
   "Z_s = " <> ToString[N[zsW, 6]] <> ", Z_t = " <> ToString[N[ztW, 6]] <> ", v_s = " <> ToString[N[Sqrt[zsW/ztW], 6]]];
+(* X10 evolution after a quench to Delta0/2, solved as a differential-algebraic system with the IDA method of
+   SUNDIALS (NDSolve, Method -> "IDA"): x' = v, 2 Z_t v' = -f, f = V'(x) (algebraic), V'(x) = 2 x/G - 8 x sum(1/E_- + 1/E_+)
+   tabulated at 61 points and interpolated; the period from the returns to the lower turning point (WhenEvent); figure. *)
+vpTab = Table[{x, 2 x/gg - 8 x sinv[x]}, {x, Subdivide[0.45 d0v, 1.5 d0v, 60]}];
+vpI = Interpolation[vpTab, InterpolationOrder -> 5];
+ret = {};
+solE = NDSolve[{xq'[t] == vq[t], 2 ztW vq'[t] == -fq[t], fq[t] == vpI[xq[t]], xq[0] == d0v/2, vq[0] == 0, fq[0] == vpI[d0v/2],
+     WhenEvent[vq[t] == 0 && xq[t] < d0v, AppendTo[ret, t]]}, {xq, vq, fq}, {t, 0, 3.2 num["T_quench"]},
+   Method -> {"IDA"}, AccuracyGoal -> 12, PrecisionGoal -> 12, MaxStepSize -> num["T_quench"]/400];
+tIDA = If[Length[ret] >= 2, (Last[ret] - First[ret])/(Length[ret] - 1), Indeterminate];
+fig4 = Plot[Evaluate[xq[t]/d0v /. First[solE]], {t, 0, 3 num["T_quench"]}, PlotStyle -> {blue, Thickness[0.005]}, Frame -> True,
+   FrameLabel -> {"time  (units of 1/\[CapitalLambda])", "\[CapitalDelta](t) / \[CapitalDelta]0"}, GridLines -> {None, {1}},
+   PlotLabel -> "Amplitude oscillation after a quench to \[CapitalDelta]0/2 (IDA)", ImageSize -> 520, BaseStyle -> {FontSize -> 12}];
+Export["figures/superfluid_quench.pdf", fig4]; Export["figures/superfluid_quench.png", fig4, ImageResolution -> 200];
+check["X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written",
+  NumericQ[tIDA] && Abs[tIDA/num["T_quench"] - 1] < 1*^-4 && FileExistsQ["figures/superfluid_quench.pdf"],
+  "period " <> ToString[N[tIDA, 8]] <> " (Rust " <> v["T_quench"] <> ")"];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];

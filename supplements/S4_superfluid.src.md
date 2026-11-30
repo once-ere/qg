@@ -243,15 +243,28 @@ kinetic term then contains $Z_s\,Q^2g^2A^2\Delta_0^2=\tfrac12m^2A^2$, a mass $m^
   $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$.
 
 Because $\mathrm U(1)_{\rm N}$ is gauged, the phase mode is absorbed by the fermion-number boson (it becomes its third
-polarization) and is not a massless particle. The mass of the dilation field, and the evolution of the superfluid in
-time, are not yet computed.
+polarization) and is not a massless particle. The mass of the dilation field is not yet computed.
+
+**Evolution in time.** The Euler-Lagrange equation of $\mathcal L_{\rm eff}$ for a homogeneous, real pair field is
+$$2Z_t\,\ddot\Delta=-V'_{\rm eff}(\Delta),\qquad V'_{\rm eff}(\Delta)=\frac{2\Delta}{G}-8\Delta\sum_k\Big(\frac1{E_-}+\frac1{E_+}\Big),$$
+and it conserves the energy $Z_t\dot\Delta^2+V_{\rm eff}(\Delta)$. After a sudden change (a **quench**) that leaves the pair
+field at $\Delta_0/2$ at rest, the field oscillates between $\Delta_0/2$ and {{value: data/superfluid.tsv : x1_quench}}$\,\Delta_0$
+with the period $T$={{value: data/superfluid.tsv : T_quench}}$\,\Lambda^{-1}$, longer than the period of small oscillations,
+$2\pi/\omega_A$={{value: data/superfluid.tsv : T_small}}$\,\Lambda^{-1}$, because the potential is softer above $\Delta_0$.
+The three programs solve the equation by different methods (Runge-Kutta; velocity Verlet with an interpolated force;
+the IDA solver of SUNDIALS for differential-algebraic systems, through NDSolve) and compare the period with the
+integral $T=2\int\sqrt{Z_t/(E-V_{\rm eff})}\,d\Delta$ between the turning points. With $Z_t$ held at its value at
+$\Delta_0$ and without the decay of the oscillation into pairs of quasiparticles (both beyond the mean field used here),
+the oscillation does not damp; in the full theory it decays slowly, as the amplitude mode of a BCS superfluid does.
+
+![The pair field after a quench to $\Delta_0/2$, solved with the IDA method; the horizontal line is the ground state.](../figures/superfluid_quench.pdf){width=80%}
 
 # 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
 of the pair field are neglected. For the contact model at this level CJT and KS coincide; they would differ with a
 better exchange-correlation functional or with the momentum dependence of the zeugon exchange. Not established here:
-the evolution in time; the mass of the dilation field; the values of $\mu$, $\Lambda$ and the couplings that cosmology
+the damping of the evolution in time; the mass of the dilation field; the values of $\mu$, $\Lambda$ and the couplings that cosmology
 would require.
 
 # 10. Programs and their reports
@@ -291,6 +304,7 @@ would require.
 | $\Omega_0$ | energy density of the ground state relative to the unpaired gas |
 | $\mathcal L_{\rm eff}$, $V_{\rm eff}$, $Z_t$, $Z_s$, $v_s$, $\omega_A$, $\omega$, $q$, $\hat z$ | effective Lagrangian, its potential part, stiffness coefficients, phase-mode speed, amplitude-mode frequency, a frequency, a wave number, the unit vector along $z$ |
 | $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
+| $t$, $\dot\Delta$, $\ddot\Delta$, $T$, $E$ (evolution) | time, first and second time derivatives, period of the oscillation, its conserved energy |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
 | $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |

@@ -243,15 +243,28 @@ kinetic term then contains $Z_s\,Q^2g^2A^2\Delta_0^2=\tfrac12m^2A^2$, a mass $m^
   $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$.
 
 Because $\mathrm U(1)_{\rm N}$ is gauged, the phase mode is absorbed by the fermion-number boson (it becomes its third
-polarization) and is not a massless particle. The mass of the dilation field, and the evolution of the superfluid in
-time, are not yet computed.
+polarization) and is not a massless particle. The mass of the dilation field is not yet computed.
+
+**Evolution in time.** The Euler-Lagrange equation of $\mathcal L_{\rm eff}$ for a homogeneous, real pair field is
+$$2Z_t\,\ddot\Delta=-V'_{\rm eff}(\Delta),\qquad V'_{\rm eff}(\Delta)=\frac{2\Delta}{G}-8\Delta\sum_k\Big(\frac1{E_-}+\frac1{E_+}\Big),$$
+and it conserves the energy $Z_t\dot\Delta^2+V_{\rm eff}(\Delta)$. After a sudden change (a **quench**) that leaves the pair
+field at $\Delta_0/2$ at rest, the field oscillates between $\Delta_0/2$ and 1.422621$\,\Delta_0$
+with the period $T$=25.626187$\,\Lambda^{-1}$, longer than the period of small oscillations,
+$2\pi/\omega_A$=24.536077$\,\Lambda^{-1}$, because the potential is softer above $\Delta_0$.
+The three programs solve the equation by different methods (Runge-Kutta; velocity Verlet with an interpolated force;
+the IDA solver of SUNDIALS for differential-algebraic systems, through NDSolve) and compare the period with the
+integral $T=2\int\sqrt{Z_t/(E-V_{\rm eff})}\,d\Delta$ between the turning points. With $Z_t$ held at its value at
+$\Delta_0$ and without the decay of the oscillation into pairs of quasiparticles (both beyond the mean field used here),
+the oscillation does not damp; in the full theory it decays slowly, as the amplitude mode of a BCS superfluid does.
+
+![The pair field after a quench to $\Delta_0/2$, solved with the IDA method; the horizontal line is the ground state.](../figures/superfluid_quench.pdf){width=80%}
 
 # 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
 of the pair field are neglected. For the contact model at this level CJT and KS coincide; they would differ with a
 better exchange-correlation functional or with the momentum dependence of the zeugon exchange. Not established here:
-the evolution in time; the mass of the dilation field; the values of $\mu$, $\Lambda$ and the couplings that cosmology
+the damping of the evolution in time; the mass of the dilation field; the values of $\mu$, $\Lambda$ and the couplings that cosmology
 would require.
 
 # 10. Programs and their reports
@@ -282,7 +295,8 @@ S12 pair contributions to the masses: W1 = W2 (adds to the stage-I mass) and B (
 S13 gauge share of the pair coupling with computed masses (Debye m_D, m_W from stage I and the pair, axial coupling of W1, W2): computed; the net gauge exchange REPELS at this benchmark: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441; G_D + net = 2.4559; longitudinal contact (not added) -11.65)
 S14 zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 1, g_N = 0.3): PASS (k_F* = 0.014887, mu* = 0.365907; net share at k_F*/2 = 26.077, at 2 k_F* = -9.550)
 S15 in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair; the W1, W2 core and contact change little: PASS (alpha_net = 0.012732, Bohr radius = 429.64, 1/m_W = 13.65; E_bind = -1.429513e-5 (Coulomb -1.481739e-5); contact shift +3.74e-7)
-verdict: 15 of 15 checks pass: ALL PASS
+S16 evolution after a quench to Delta = Delta0/2: energy conserved, period of the numerical solution = quadrature period: PASS (period 25.626187 (Runge-Kutta), 25.626187 (quadrature); small-oscillation period 2 pi/omega_A = 24.536077; largest energy error 1.7e-17; turning points 0.500000 and 1.422621 Delta0)
+verdict: 16 of 16 checks pass: ALL PASS
 ```
 
 ```text
@@ -296,7 +310,8 @@ P06 gauge share with computed masses (axial factor 3 + k^2/m^2 from the singlet 
 P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_F* = 0.014887 (Rust 0.014887))
 P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust: PASS (E_bind = -1.429513e-05 (h = 1: -1.429529e-05, h = 0.5: -1.429517e-05); Rust -1.4295e-05)
 P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x gap agree with Rust: PASS (Z_t = 1.802051, omega_A = 0.256082 = 2.0000 x the gap (Rust 0.256079))
-verdict: 9 of 9 checks pass: ALL PASS
+P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust: PASS (period 25.626188 (Rust 25.626187; small oscillations 24.536077))
+verdict: 10 of 10 checks pass: ALL PASS
 ```
 
 ```text
@@ -310,7 +325,8 @@ X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye masses
 X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* = 0.0148867)
 X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust: PASS (E_bind = -0.00001429512754118943, Coulomb -0.000014817387998232082)
 X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair masses agree with Rust: PASS (Z_s = 0.539835, Z_t = 1.80205, v_s = 0.547327)
-verdict: 9 of 9 checks pass: ALL PASS
+X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written: PASS (period 25.6262 (Rust 25.626187))
+verdict: 10 of 10 checks pass: ALL PASS
 ```
 
 # 11. Symbols used in this document
@@ -333,6 +349,7 @@ verdict: 9 of 9 checks pass: ALL PASS
 | $\Omega_0$ | energy density of the ground state relative to the unpaired gas |
 | $\mathcal L_{\rm eff}$, $V_{\rm eff}$, $Z_t$, $Z_s$, $v_s$, $\omega_A$, $\omega$, $q$, $\hat z$ | effective Lagrangian, its potential part, stiffness coefficients, phase-mode speed, amplitude-mode frequency, a frequency, a wave number, the unit vector along $z$ |
 | $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
+| $t$, $\dot\Delta$, $\ddot\Delta$, $T$, $E$ (evolution) | time, first and second time derivatives, period of the oscillation, its conserved energy |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
 | $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |

@@ -28,7 +28,7 @@
 //! any attraction when mu > M (Cooper instability), none in the vacuum (mu = 0) for the same weak coupling; S08 the
 //! zeugon contribution to G and the screened exchanges of the massive vectors (assumed masses); S13 the same with computed
 //! masses and the axial coupling of W1, W2; S14 the window of low density in which the zeugon dominates; S15 the bound
-//! spin-zero pair in the vacuum (zeugon-mediated binding).
+//! spin-zero pair in the vacuum (zeugon-mediated binding); S16 the evolution in time after a quench.
 //!
 //! HOW TO RUN (from code/rust):
 //!   cargo run --release -p qg_superfluid -- ../../reports/superfluid_rust.txt ../../data/superfluid.tsv
@@ -447,6 +447,69 @@ fn main() {
         r.val("E_coul", format!("{:.4e}", e_coul));
         r.val("E_contact_shift", format!("{:.2e}", shift));
         r.val("inv_m_W", format!("{:.2}", 1.0 / mw1));
+    }
+
+    // S16 evolution in time of a homogeneous pair field after a sudden change (a quench). From L_eff = Z_t |d_t Delta|^2
+    // - V(|Delta|) with V = Omega_HS and Z_t fixed at its value at Delta0: 2 Z_t Delta'' = -V'(Delta), V'(Delta) =
+    // 2 Delta/G - 8 Delta sum_k (1/E_- + 1/E_+). Start at Delta = 0.5 Delta0 at rest; classical fourth-order Runge-Kutta.
+    // Checks: the energy Z_t Delta'^2 + V is conserved; the period (from the turning points of the numerical solution)
+    // equals T = 2 int sqrt(Z_t/(E - V)) dDelta between the turning points (Gauss-Legendre in the angle variable).
+    {
+        let vp = |x: f64| 2.0 * x / g - 8.0 * x * sinv(x, &p);
+        let x0 = 0.5 * d0;
+        let e_tot = omega_hs(x0, g, &p);
+        let (mut lo, mut hi) = (d0, 3.0 * d0);
+        for _ in 0..100 { let mid = 0.5 * (lo + hi); if omega_hs(mid, g, &p) < e_tot { lo = mid } else { hi = mid } }
+        let x1 = 0.5 * (lo + hi);
+        let gl16: Vec<(f64, f64)> = {
+            let n = 32usize; let mut v = vec![];
+            for i in 1..=n {
+                let mut x = (PI * (i as f64 - 0.25) / (n as f64 + 0.5)).cos();
+                let mut dp = 1.0;
+                for _ in 0..100 {
+                    let (mut p0, mut p1) = (1.0f64, x);
+                    for k in 2..=n { let p2 = ((2 * k - 1) as f64 * x * p1 - (k - 1) as f64 * p0) / k as f64; p0 = p1; p1 = p2; }
+                    dp = n as f64 * (x * p1 - p0) / (x * x - 1.0);
+                    let dx = p1 / dp; x -= dx; if dx.abs() < 1e-15 { break; }
+                }
+                v.push((x, 2.0 / ((1.0 - x * x) * dp * dp)));
+            }
+            v
+        };
+        let mut t_quad = 0.0;
+        for &(xg, wg) in gl16.iter() {
+            let th = 0.5 * PI * (xg + 1.0);
+            let x = 0.5 * (x0 + x1) - 0.5 * (x1 - x0) * th.cos();
+            let dxdth = 0.5 * (x1 - x0) * th.sin();
+            t_quad += 0.5 * PI * wg * dxdth * (zt / (e_tot - omega_hs(x, g, &p))).sqrt();
+        }
+        t_quad *= 2.0;
+        let dt = t_quad / 4000.0;
+        let (mut x, mut v, mut t) = (x0, 0.0f64, 0.0f64);
+        let acc = |x: f64| -vp(x) / (2.0 * zt);
+        let mut crossings = vec![];
+        let mut traj = String::from("t\tDelta_over_Delta0\n");
+        let mut emax: f64 = 0.0;
+        for step in 0..12000 {
+            let (k1x, k1v) = (v, acc(x));
+            let (k2x, k2v) = (v + 0.5 * dt * k1v, acc(x + 0.5 * dt * k1x));
+            let (k3x, k3v) = (v + 0.5 * dt * k2v, acc(x + 0.5 * dt * k2x));
+            let (k4x, k4v) = (v + dt * k3v, acc(x + dt * k3x));
+            let vn = v + dt / 6.0 * (k1v + 2.0 * k2v + 2.0 * k3v + k4v);
+            let xn = x + dt / 6.0 * (k1x + 2.0 * k2x + 2.0 * k3x + k4x);
+            if v < 0.0 && vn >= 0.0 { crossings.push(t + dt * (-v) / (vn - v)); }
+            x = xn; v = vn; t += dt;
+            emax = emax.max(((zt * v * v + omega_hs(x, g, &p)) - e_tot).abs());
+            if step % 20 == 0 { traj.push_str(&format!("{:.6}\t{:.8}\n", t, x / d0)); }
+        }
+        let t_num = if crossings.len() >= 2 { (crossings[crossings.len() - 1] - crossings[0]) / (crossings.len() - 1) as f64 } else { f64::NAN };
+        fs::write(dir.join("superfluid_evolution.tsv"), traj).expect("write");
+        let t_small = 2.0 * PI / omega_a;
+        r.check("S16", "evolution after a quench to Delta = Delta0/2: energy conserved, period of the numerical solution = quadrature period", emax / e_tot.abs() < 1e-8 && (t_num / t_quad - 1.0).abs() < 1e-6,
+            format!("period {:.6} (Runge-Kutta), {:.6} (quadrature); small-oscillation period 2 pi/omega_A = {:.6}; largest energy error {:.1e}; turning points {:.6} and {:.6} Delta0", t_num, t_quad, t_small, emax, x0 / d0, x1 / d0));
+        r.val("T_quench", format!("{:.6}", t_quad));
+        r.val("T_small", format!("{:.6}", t_small));
+        r.val("x1_quench", format!("{:.6}", x1 / d0));
     }
 
     // curves for the figures

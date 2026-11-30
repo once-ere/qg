@@ -259,6 +259,37 @@ def main(out):
     check("P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x gap agree with Rust",
           abs(ztp / vals["Z_t"] - 1) < 1e-4 and abs(wA / vals["omega_A"] - 1) < 1e-3 and abs(wA / (2 * D) / 2 - 1) < 1e-2,
           f"Z_t = {ztp:.6f}, omega_A = {wA:.6f} = {wA / (2 * D):.4f} x the gap (Rust {vals['omega_A']:.6f})")
+    # (10) evolution after a quench to Delta0/2. Route: V'(Delta) = 2 Delta/G - 8 Delta sum(1/E_- + 1/E_+) evaluated at
+    # 48 Chebyshev nodes on [0.45, 1.5] Delta0 and interpolated by a Chebyshev series; velocity-Verlet integration of
+    # 2 Z_t Delta'' = -V'(Delta); the period from successive returns to the lower turning point.
+    def sinvp(d):
+        return sumk(lambda k: 1 / Em(k, d) + 1 / Ep(k, d), M, mu)
+    a_, b_ = 0.45 * D, 1.5 * D
+    nC = 48
+    nodes = [math.cos(math.pi * (j + 0.5) / nC) for j in range(nC)]
+    fvals = [(lambda x: 2 * x / G - 8 * x * sinvp(x))(0.5 * (a_ + b_) + 0.5 * (b_ - a_) * t) for t in nodes]
+    coef = [2 / nC * sum(fvals[j] * math.cos(math.pi * m_ * (j + 0.5) / nC) for j in range(nC)) for m_ in range(nC)]
+    def vprime(x):
+        t = (2 * x - a_ - b_) / (b_ - a_)
+        b1 = b2 = 0.0
+        for c_ in reversed(coef[1:]):
+            b1, b2 = 2 * t * b1 - b2 + c_, b1
+        return t * b1 - b2 + coef[0] / 2
+    x, v = 0.5 * D, 0.0
+    dtv = vals["T_quench"] / 20000
+    acc = lambda x: -vprime(x) / (2 * ztp)
+    ac = acc(x); tt = 0.0; cross = []
+    for _ in range(61000):
+        v_half = v + 0.5 * dtv * ac
+        x += dtv * v_half
+        ac = acc(x)
+        vn = v_half + 0.5 * dtv * ac
+        if v < 0 <= vn:
+            cross.append(tt + dtv * (-v) / (vn - v))
+        v = vn; tt += dtv
+    Tq = (cross[-1] - cross[0]) / (len(cross) - 1)
+    check("P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust",
+          abs(Tq / vals["T_quench"] - 1) < 1e-5 and Tq > vals["T_small"], f"period {Tq:.6f} (Rust {vals['T_quench']:.6f}; small oscillations {vals['T_small']:.6f})")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

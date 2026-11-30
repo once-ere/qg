@@ -266,6 +266,17 @@ Rust results S09 to S12: P09 (Python: $Z_t$ by quadrature, the amplitude mode by
 
 **Not yet made.** The evolution in time (Wolfram NDSolve with the IDA method); the mass of the dilation field.
 
+## Q16. Evolution of the pair field in time (30 November 2026, 06:28 PST)
+
+Delivered: S16 (Rust, Runge-Kutta), P10 (Python, velocity Verlet with a Chebyshev-interpolated force), X10 (Wolfram,
+NDSolve with the IDA method of SUNDIALS on the differential-algebraic form): the oscillation of a homogeneous pair field
+after a quench to $\Delta_0/2$; energy conservation; the period equals the turning-point integral. Figure
+superfluid_quench; S4 Section 8.
+
+**Checks at this delivery.** qg_superfluid 16/16, check_superfluid.py 10/10, check_superfluid.wls 10/10, ALL PASS.
+
+**Not yet made.** Damping (decay into quasiparticle pairs); evolution with spatial structure.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |
