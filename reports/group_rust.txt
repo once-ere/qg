@@ -19,4 +19,6 @@ G11 dimensions of the unbroken algebras of six condensates: PASS (11, 11, 11, 7,
 G12 chosen condensate: unbroken algebra = Lorentz + T3, i.e. SL(2,C) x U(1)_T3: PASS (7 generators: L1, L2, L3, L4, L5, L6, T3)
 G13 isospin charge products in the T3 = 0 triplet pair: PASS (<t1 t1> = 1/4, <t2 t2> = 1/4, <t3 t3> = -1/4)
 G14 UNK: g = i (1 x i s1) keeps the condensate, reverses T3, and g^2 = +1: PASS (keeps: true, reverses T3: true, g^2 = +1: true)
-verdict: 14 of 14 checks pass: ALL PASS
+G15 stage I: <psi-bar i g5 psi> leaves Lorentz + D + cg (dimension 11); psi-bar psi leaves all 19: PASS (11: L1, L2, L3, L4, L5, L6, D, T1, T2, T3, N)
+G16 stage I + stage II (C g5 x i s2 s3): unbroken algebra = Lorentz + T3 (dimension 7): PASS (7: L1, L2, L3, L4, L5, L6, T3)
+verdict: 16 of 16 checks pass: ALL PASS

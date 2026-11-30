@@ -12,7 +12,9 @@
      W08 unbroken dimensions 11, 11, 11, 7, 7, 7 for the six condensates;
      W09 the chosen condensate (C + i C g5) x (isovector along 3) leaves exactly L1..L6 and T3;
      W10 isospin charge products +1/4, +1/4, -1/4 in the T3 = 0 triplet pair;
-     W11 the discrete element g = i (1 x i s1) keeps the condensate, reverses T3, g^2 = +1.
+     W11 the discrete element g = i (1 x i s1) keeps the condensate, reverses T3, g^2 = +1;
+     W12 stage I: <psi-bar i g5 psi> leaves Lorentz + D + cg (dimension 11);
+     W13 stage I + stage II (pair C g5 x i s2 s3): Lorentz + T3 (dimension 7).
 
    HOW TO RUN (from the top folder of the repository):
        wolframscript -file code/wolfram/check_group.wls
@@ -75,6 +77,15 @@ check["W10 isospin charge products in the T3 = 0 pair", prods == {1/4, 1/4, -1/4
 gU = I KroneckerProduct[id4, I s[[1]]]; mC = KroneckerProduct[cc + I cg5, iso3]; t3g = iso[[3]];
 check["W11 UNK: g = i (1 x i s1) keeps the condensate, reverses T3, g^2 = +1",
   Transpose[gU].mC.gU == mC && Inverse[gU].t3g.gU == -t3g && gU.gU == IdentityMatrix[8], "discrete unbroken element"];
+
+phStab[G_] := NullSpace[Transpose[rv[#.G - G.#] & /@ gens]];
+ig5 = KroneckerProduct[I g5, s0];
+st1 = RowReduce[phStab[ig5]]; exp1 = Table[UnitVector[19, k], {k, {1, 2, 3, 4, 5, 6, 15, 16, 17, 18, 19}}];
+check["W12 stage I: <psi-bar i g5 psi> leaves Lorentz + D + cg (11); psi-bar psi leaves 19",
+  Sort[st1] == Sort[exp1] && Length[phStab[IdentityMatrix[8]]] == 19, "dimension " <> ToString[Length[st1]]];
+mP = KroneckerProduct[cc.g5, iso3];
+st2 = RowReduce[NullSpace[Join[Transpose[rv[#.ig5 - ig5.#] & /@ gens], Transpose[rv[Transpose[#].mP + mP.#] & /@ gens]]]];
+check["W13 stage I + stage II (C g5 x i s2 s3): Lorentz + T3 (7)", Sort[st2] == Sort[expected], "dimension " <> ToString[Length[st2]]];
 
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";

@@ -24,7 +24,10 @@ Checks (each prints PASS or FAIL; the last line is the verdict):
        so only the antisymmetric part of M survives; checked on M = (antisymmetric) x (symmetric) and on
        M = (antisymmetric) x (antisymmetric) for a 4 x 4 spinor matrix and 2 x 2 isospin matrices;
   V07  the discrete group UNK: the isospin rotation by pi about axis 1 together with the phase i of fermion number
-       keeps the condensate and reverses T3 (computed on isovectors, not on spinors).
+       keeps the condensate and reverses T3 (computed on isovectors, not on spinors);
+  V08  stage I of the two-stage breaking: the centralizer of the generator J45 (the image of the pseudoscalar density)
+       in so(4,2) has dimension 7, so the unbroken dimension with the compact factor is 11;
+  V09  stage I + stage II: commuting with J45 and annihilating the pair vector (e5 x isovector along 3) leaves 7.
 
 HOW TO RUN (from the top folder of the repository):  python3 code/python/check_group.py reports/group_python.txt
 Python 3.9 or later, standard library only.
@@ -255,6 +258,44 @@ def main(out):
     conj = matmul(matmul(rot, t3m), rot)                      # R t3 R^-1, with R^-1 = R
     check("V07 UNK: rotation by pi about isospin axis 1 times the phase i keeps the condensate and reverses T3",
           keeps and conj == [[-y for y in row] for row in t3m], f"keeps {keeps}, reverses T3 {conj == [[-y for y in row] for row in t3m]}")
+
+    # V08 stage I in the vector route: the pseudoscalar density corresponds to the generator J45 of the plane of the two
+    # extra directions (the dilation); its centralizer in so(4,2) is so(3,1) + span(J45) (dimension 7), so with the 4
+    # generators of the compact factor, which it does not touch, the unbroken dimension is 11.
+    j45 = so42[names.index("J45")]
+    cent = 15 - rank([[e for r in (lambda c: [[c[i][j] for j in range(N6)] for i in range(N6)])(
+        [[sum(x[i][t] * j45[t][j] - j45[i][t] * x[t][j] for t in range(N6)) for j in range(N6)] for i in range(N6)]) for e in r]
+        for x in so42])
+    check("V08 stage I: centralizer of J45 in so(4,2) has dimension 7; with cg the unbroken dimension is 11",
+          cent == 7, f"centralizer dimension {cent}, unbroken {cent + 4}")
+
+    # V09 stage II: the unbroken elements must commute with J45 and annihilate the pair vector; take the pair vector
+    # along e5 (one of the two Lorentz-scalar directions) times the isovector e3 with fermion-number charge 2.
+    # Unknowns: 15 so(4,2) coefficients + 3 isospin + 1 N; conditions: [X, J45] = 0 and X (v x w) = 0.
+    cols = []
+    w3c = [(F(0), F(0)), (F(0), F(0)), (F(1), F(0))]
+    v5 = list(zip(e5, z6))
+    eps3 = {(0, 1, 2): 1, (1, 2, 0): 1, (2, 0, 1): 1, (0, 2, 1): -1, (2, 1, 0): -1, (1, 0, 2): -1}
+
+    def tens(v, w):
+        o_re, o_im = [], []
+        for (a, b) in v:
+            for (c, d) in w:
+                o_re.append(a * c - b * d)
+                o_im.append(a * d + b * c)
+        return o_re + o_im
+    for x in so42:
+        comm = [sum(x[i][t] * j45[t][j] - j45[i][t] * x[t][j] for t in range(N6)) for i in range(N6) for j in range(N6)]
+        jv = [(sum(x[i][j] * v5[j][0] for j in range(N6)), sum(x[i][j] * v5[j][1] for j in range(N6))) for i in range(N6)]
+        cols.append(comm + tens(jv, w3c))
+    for a in range(3):
+        tw = [(sum(F(eps3.get((a, b, c), 0)) * w3c[c][0] for c in range(3)),
+               sum(F(eps3.get((a, b, c), 0)) * w3c[c][1] for c in range(3))) for b in range(3)]
+        cols.append([F(0)] * 36 + tens(v5, tw))
+    cols.append([F(0)] * 36 + tens([(-2 * b, 2 * a) for (a, b) in v5], w3c))
+    dim2 = len(cols) - rank(transpose(cols))
+    check("V09 stage I + stage II (pair along e5, isovector along 3): unbroken dimension 7 (Lorentz + T3)",
+          dim2 == 7, f"found {dim2}")
 
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"

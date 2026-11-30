@@ -10,4 +10,6 @@ W08 unbroken dimensions of six condensates: PASS (found {11, 11, 11, 7, 7, 7})
 W09 chosen condensate leaves L1..L6 and T3: PASS (1 L1, 1 L2, 1 L3, 1 L4, 1 L5, 1 L6, 1 T3)
 W10 isospin charge products in the T3 = 0 pair: PASS (found {1/4, 1/4, -1/4})
 W11 UNK: g = i (1 x i s1) keeps the condensate, reverses T3, g^2 = +1: PASS (discrete unbroken element)
-verdict: 11 of 11 checks pass: ALL PASS
+W12 stage I: <psi-bar i g5 psi> leaves Lorentz + D + cg (11); psi-bar psi leaves 19: PASS (dimension 11)
+W13 stage I + stage II (C g5 x i s2 s3): Lorentz + T3 (7): PASS (dimension 7)
+verdict: 13 of 13 checks pass: ALL PASS
