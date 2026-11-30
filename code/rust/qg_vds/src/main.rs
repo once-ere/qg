@@ -25,7 +25,9 @@
 //!        a maximum along pi (the double well, a Mexican hat tilted toward pi); the sigma direction is stable there;
 //!   B04  m = 0.02 Lambda: the minimum (sigma0, pi0) found by Newton's method still has pi0 != 0 (pseudoscalar
 //!        condensate, stage I) and is a minimum (positive Hessian);
-//!   B05  with G_S and G_P exchanged the minimum lies on the sigma axis (no breaking of SU(2,2)): stage I needs G_P > G_S.
+//!   B05  with G_S and G_P exchanged the minimum lies on the sigma axis (no breaking of SU(2,2)): stage I needs G_P > G_S;
+//!   B06  the SU(2,2)-invariant Hermitian form on the six spin pairs (C, C g5, C g^mu g5) is diag(-1, 1, 1, -1, -1, -1):
+//!        an invariant pair interaction that attracts in the C g5 channel repels in the C channel.
 //!
 //! HOW TO RUN (from code/rust):  cargo run --release -p qg_vds -- ../../reports/vds_rust.txt ../../data/vds.tsv
 #![allow(non_snake_case)]
@@ -443,6 +445,53 @@ fn main() {
     let ok5 = v_sigma < v_pi && hs[1][1] > 0.0 && hs[0][0] > 0.0;
     r.check("B05", "with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S)", ok5,
         format!("V(sigma axis) = {:.6e} < V(pi axis) = {:.6e}", v_sigma, v_pi));
+
+    // B06 the SU(2,2)-invariant Hermitian form on the six pair channels. A pair matrix M goes to X^T M + M X under the
+    // generator X; in the basis b = (C, C g5, C g^0 g5, C g^1 g5, C g^2 g5, C g^3 g5), which is orthogonal for
+    // tr(A^dagger B) with norm 4, its matrix is rho(X)_{jk} = tr(b_j^dagger (X^T b_k + b_k X))/4. The form
+    // H = diag(-1, 1, 1, -1, -1, -1) is invariant: rho(X)^dagger H + H rho(X) = 0 for all 15 generators of su(2,2).
+    {
+        let id4 = vec![vec![o, z, z, z], vec![z, o, z, z], vec![z, z, o, z], vec![z, z, z, o]];
+        let half = C(Q(1, 2), Q(0, 1));
+        let sub = |a: &M, b: &M| -> M { a.iter().zip(b).map(|(x, y)| x.iter().zip(y).map(|(p, q)| p.add(q.mul(C::r(-1)))).collect()).collect() };
+        let addm = |a: &M, b: &M| -> M { a.iter().zip(b).map(|(x, y)| x.iter().zip(y).map(|(p, q)| p.add(*q)).collect()).collect() };
+        let tr = |a: &M| -> M { (0..a.len()).map(|i| (0..a.len()).map(|j| a[j][i]).collect()).collect() };
+        let trace = |a: &M| -> C { (0..a.len()).fold(C::r(0), |s, k| s.add(a[k][k])) };
+        let pmin = scal(&sub(&id4, &g5), half);
+        let pplus = scal(&addm(&id4, &g5), half);
+        let gl = [g0.clone(), g1.clone(), g2.clone(), g3.clone()];
+        let mut gens: Vec<M> = vec![];
+        for a in 0..4 {
+            for b in (a + 1)..4 {
+                gens.push(scal(&sub(&mm(&gl[a], &gl[b]), &mm(&gl[b], &gl[a])), C(Q(1, 4), Q(0, 1))));
+            }
+        }
+        for a in 0..4 {
+            gens.push(scal(&mm(&gl[a], &pmin), C::i(1)));
+            gens.push(scal(&mm(&gl[a], &pplus), C::i(1)));
+        }
+        gens.push(scal(&g5, half));
+        let mut basis = vec![cc.clone(), mm(&cc, &g5)];
+        for a in 0..4 {
+            basis.push(mm(&mm(&cc, &gl[a]), &g5));
+        }
+        let hdiag = [-1i128, 1, 1, -1, -1, -1];
+        let mut inv = true;
+        for x in &gens {
+            let rho: Vec<Vec<C>> = (0..6)
+                .map(|j| (0..6).map(|k| trace(&mm(&dag(&basis[j]), &addm(&mm(&tr(x), &basis[k]), &mm(&basis[k], x)))).mul(C(Q(1, 4), Q(0, 1)))).collect())
+                .collect();
+            for j in 0..6 {
+                for k in 0..6 {
+                    // (rho^dagger H)_{jk} + (H rho)_{jk} = conj(rho_{kj}) h_k + h_j rho_{jk}
+                    let v = rho[k][j].conj().mul(C::r(hdiag[k])).add(C::r(hdiag[j]).mul(rho[j][k]));
+                    inv &= v.z();
+                }
+            }
+        }
+        r.check("B06", "the Hermitian form diag(-1,1,1,-1,-1,-1) on the pairs (C, C g5, C g^mu g5) is invariant under su(2,2)", inv,
+            "C and C g5 have opposite signs; C + C g5 is null".into());
+    }
 
     // the curves for the figures: V(0, pi) and V(sigma, 0) on [-0.8, 0.8]
     let mut curve = String::from("x\tV_pi_axis\tV_sigma_axis\n");

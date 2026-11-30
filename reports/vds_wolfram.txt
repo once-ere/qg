@@ -5,4 +5,5 @@ W03 gap root M0: PASS (M0 = 0.365604394550)
 W04 minimum with m = 0.02: PASS (sigma0 = 0.0400000000000, pi0 = 0.360647436306)
 W05 end of the pseudoscalar phase at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.121868131517)
 W06 figures written: PASS (figures/vds_axes, figures/vds_contour)
-verdict: 6 of 6 checks pass: ALL PASS
+W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1): PASS (free parameters: 1)
+verdict: 7 of 7 checks pass: ALL PASS

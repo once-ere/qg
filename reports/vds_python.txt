@@ -7,4 +7,5 @@ C05 critical coupling and the gap root agree with Rust: PASS (G_c = 4.9348022005
 C06 V at the minimum agrees with Rust: PASS (V_min = -4.581435e-04 (Rust -4.581435e-04))
 C07 with m = 0.02: sigma0 = m G_S/(G_P - G_S), M unchanged, agrees with Rust: PASS (sigma0 = 0.0400000000 (analytic 0.0400000000), pi0 = 0.3606474363)
 C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.1218681315; pi0^2 = 2.5397e-02 at 0.9 m_c and -2.8070e-02 at 1.1 m_c)
-verdict: 8 of 8 checks pass: ALL PASS
+C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant: PASS (invariant True, positive form rejected True)
+verdict: 9 of 9 checks pass: ALL PASS

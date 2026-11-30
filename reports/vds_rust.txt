@@ -8,4 +8,5 @@ B02 critical coupling G_c = pi^2/(N_I Lambda^2); no non-zero root below it: PASS
 B03 m = 0, G_P > G_c > G_S: minimum on the pi axis, V < 0, origin a maximum along pi: PASS (pi0 = M0 = 0.3656043945, V_min = -4.581435e-4, V_ss = 0.042217, V_pp = 0.021453, V_pp(origin) = -0.016887)
 B04 m = 0.02: Newton minimum keeps pi0 != 0 and is a minimum: PASS (sigma0 = 0.0400000000, pi0 = 0.3606474363, M = 0.3656043945, V = -5.088041e-4)
 B05 with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S): PASS (V(sigma axis) = -4.581435e-4 < V(pi axis) = 0.000000e0)
-verdict: 9 of 9 checks pass: ALL PASS
+B06 the Hermitian form diag(-1,1,1,-1,-1,-1) on the pairs (C, C g5, C g^mu g5) is invariant under su(2,2): PASS (C and C g5 have opposite signs; C + C g5 is null)
+verdict: 10 of 10 checks pass: ALL PASS

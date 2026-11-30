@@ -9,7 +9,8 @@ derivative moves the generator to the front. The Dirac matrices are built from t
 never by the closed form; the gap equation is solved by the secant method, and the minimum with a small mass by a
 damped fixed-point iteration of the two gap equations. The results are compared with the analytic results of the
 document: M is independent of m, sigma0 = m G_S/(G_P - G_S), and the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P).
-Values of the Rust program are read from data/vds.tsv and must agree to 1e-9.
+Values of the Rust program are read from data/vds.tsv and must agree to 1e-9. C09 checks the invariant Hermitian form on
+the six spin pairs with this program's own matrices.
 
 HOW TO RUN (from the top folder):  python3 code/python/check_vds.py reports/vds_python.txt
 """
@@ -287,6 +288,46 @@ def main(out):
         vals_mc.append(M0 ** 2 - (mm_ + s_) ** 2)
     check("C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P)", vals_mc[0] > 0 > vals_mc[1],
           f"m_c = {mc:.10f}; pi0^2 = {vals_mc[0]:.4e} at 0.9 m_c and {vals_mc[1]:.4e} at 1.1 m_c")
+    # C09: the SU(2,2)-invariant Hermitian form on the six pairs, checked with this program's own matrices; also a
+    # negative control: the positive-definite form diag(1,1,1,1,1,1) is NOT invariant.
+    def madd(a, b):
+        return [[(x[0] + y[0], x[1] + y[1]) for x, y in zip(r, s)] for r, s in zip(a, b)]
+    def mT(a):
+        return [list(r) for r in zip(*a)]
+    def tr(a):
+        s = (F(0), F(0))
+        for k in range(len(a)):
+            s = (s[0] + a[k][k][0], s[1] + a[k][k][1])
+        return s
+    e4 = cm([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+    half = (F(1, 2), F(0))
+    PLm = scal(madd(e4, neg(g5)), half); PRm = scal(madd(e4, g5), half)
+    gl = [g0, g1, g2, g3]
+    gens = []
+    for a in range(4):
+        for b in range(a + 1, 4):
+            gens.append(scal(madd(mmul(gl[a], gl[b]), neg(mmul(gl[b], gl[a]))), (F(1, 4), F(0))))
+    for a in range(4):
+        gens.append(scal(mmul(gl[a], PLm), I1)); gens.append(scal(mmul(gl[a], PRm), I1))
+    gens.append(scal(g5, half))
+    basis = [C, mmul(C, g5)] + [mmul(mmul(C, gl[a]), g5) for a in range(4)]
+    def invariant(h):
+        for X in gens:
+            rho = [[None] * 6 for _ in range(6)]
+            for j in range(6):
+                for k in range(6):
+                    v = tr(mmul(dag(basis[j]), madd(mmul(mT(X), basis[k]), mmul(basis[k], X))))
+                    rho[j][k] = (v[0] / 4, v[1] / 4)
+            for j in range(6):
+                for k in range(6):
+                    a_ = (rho[k][j][0] * h[k], -rho[k][j][1] * h[k])
+                    b_ = (h[j] * rho[j][k][0], h[j] * rho[j][k][1])
+                    if (a_[0] + b_[0], a_[1] + b_[1]) != (F(0), F(0)):
+                        return False
+        return True
+    ok_h = invariant([-1, 1, 1, -1, -1, -1]); ok_neg = not invariant([1, 1, 1, 1, 1, 1])
+    check("C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant",
+          ok_h and ok_neg, f"invariant {ok_h}, positive form rejected {ok_neg}")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

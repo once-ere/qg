@@ -6,7 +6,8 @@
    W02 the critical coupling G_c = Pi^2/N_I (N_I = 2) from J(0) = 1/(4 Pi^2);
    W03 FindRoot of the gap equation 1/(2 G_P) = 2 N_I J(M) at G_P = 1.2 G_c gives the M0 of the Rust program (to 1e-9);
    W04 FindMinimum of V(sigma, pi) with m = 0.02 gives sigma0 = m G_S/(G_P - G_S) and the pi0 of the Rust program;
-   W05 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P) (pi0^2 changes sign there).
+   W05 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P) (pi0^2 changes sign there);
+   W07 the SU(2,2)-invariant Hermitian form on the six spin pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1).
    Figures (written to figures/): vds_axes.pdf and .png, the potential along the pi axis and along the sigma axis;
    vds_contour.pdf and .png, the contour map of V(sigma, pi) for m = 0.
    Units: the momentum cutoff Lambda = 1; V in units of Lambda^4.
@@ -55,6 +56,22 @@ cont = ContourPlot[1000 vF[s, p, 0], {s, -0.6, 0.6}, {p, -0.6, 0.6}, Contours ->
    Epilog -> {PointSize[0.02], Black, Point[{{0, m0}, {0, -m0}}]}, PlotLegends -> Automatic, ImageSize -> 480, BaseStyle -> {FontSize -> 12}];
 Export["figures/vds_contour.pdf", cont]; Export["figures/vds_contour.png", cont, ImageResolution -> 200];
 check["W06 figures written", FileExistsQ["figures/vds_axes.pdf"] && FileExistsQ["figures/vds_contour.pdf"], "figures/vds_axes, figures/vds_contour"];
+
+s1 = {PauliMatrix[1], PauliMatrix[2], PauliMatrix[3]}; s0 = IdentityMatrix[2];
+sg = {s0, s1[[1]], s1[[2]], s1[[3]]}; sgb = {s0, -s1[[1]], -s1[[2]], -s1[[3]]};
+gm = Table[ArrayFlatten[{{0, sg[[k]]}, {sgb[[k]], 0}}], {k, 4}]; g5 = I gm[[1]].gm[[2]].gm[[3]].gm[[4]]; id4 = IdentityMatrix[4];
+cc = I gm[[3]].gm[[1]];
+lor = Flatten[Table[(gm[[a]].gm[[b]] - gm[[b]].gm[[a]])/4, {a, 4}, {b, a + 1, 4}], 1];
+su22 = Join[lor, Table[I gm[[k]].(id4 - g5)/2, {k, 4}], Table[I gm[[k]].(id4 + g5)/2, {k, 4}], {g5/2}];
+basis = Join[{cc, cc.g5}, Table[cc.gm[[k]].g5, {k, 4}]];
+rho[X_] := Table[Tr[ConjugateTranspose[basis[[j]]].(Transpose[X].basis[[k]] + basis[[k]].X)]/4, {j, 6}, {k, 6}];
+Hm = Array[hh, {6, 6}];
+eqs = Flatten[Table[ConjugateTranspose[rho[X]].Hm + Hm.rho[X], {X, su22}]];
+solH = Solve[Join[Thread[ComplexExpand[Re[eqs]] == 0], Thread[ComplexExpand[Im[eqs]] == 0]], Flatten[Hm]];
+Hs = Hm /. solH[[1]]; fr = Variables[Hs];
+check["W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1)",
+  Length[fr] == 1 && ((Hs /. fr[[1]] -> 1) == DiagonalMatrix[{-1, 1, 1, -1, -1, -1}] || (Hs /. fr[[1]] -> -1) == DiagonalMatrix[{-1, 1, 1, -1, -1, -1}]),
+  "free parameters: " <> ToString[Length[fr]]];
 
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
