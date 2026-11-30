@@ -307,42 +307,104 @@ correction \(\lambda F^4\), the freedom to change the Kohn-Sham
 potential that the task allows. The Kohn-Sham equation (stationarity) is
 \[\Delta_s=-G F+2\lambda F^3 .\] For \(\lambda=0\) the KS functional is
 identical to the CJT one and gives the same gap; for \(\lambda\)=200 the
-KS gap parameter is \(\Delta_s\)=0.07834448, smaller than the HS value:
+KS gap parameter is \(\Delta_s\)=0.05650284, smaller than the HS value:
 the quartic correction weakens the pairing, as the figure shows.
 
 \section{6. The zeugon in the pairing}\label{the-zeugon-in-the-pairing}
 
-The exchange of a vector boson of mass \(m_V\) between two dark spinors
-with charges \(q_1,q_2\) gives the potential
-\(g^2q_1q_2e^{-m_Vr}/(4\pi r)\); averaged over the directions on the
-Fermi surface (the s-wave part that acts in the pair channel) it gives a
-contact strength
-\(-g^2q_1q_2\,\frac{1}{8k_F^2}\ln\big(1+4k_F^2/m_V^2\big)\) (positive
-means attractive). For the \(\mathrm{u}\)-\(\mathrm{d}\) pair:
+\textbf{From a potential to a contact strength.} The exchange of a
+vector boson of mass \(m_V\) between two dark spinors with charges
+\(q_1,q_2\) gives the static potential \(g^2q_1q_2e^{-m_Vr}/(4\pi r)\),
+whose Fourier transform is \(V(q)=g^2q_1q_2/(q^2+m_V^2)\). In the s-wave
+pair channel it acts with the BCS strength
+\(\lambda=-\langle V\rangle\), the average over the Fermi surface,
+\(\langle 1/(q^2+m_V^2)\rangle=\ln(1+4k_F^2/m_V^2)/(4k_F^2)\) (two
+points of the Fermi surface at angle \(\theta\) are separated by
+\(q^2=2k_F^2(1-\cos\theta)\)). The potential
+\(\Omega_{\rm HS}=\Delta_g^2/(4G)-2\sum_k(E-\xi)+\dots\) (with
+\(\Delta_g=2\Delta\)) is that of two standard BCS channels
+(\(\mathrm u\!\uparrow\mathrm d\!\downarrow\) and
+\(\mathrm u\!\downarrow\mathrm d\!\uparrow\)),
+\(2[\Delta_g^2/\lambda-\sum_k(E-\xi)]\), when \(\lambda=8G\). Hence the
+contact strength (positive means attractive)
+\[G_V=-\frac{g^2q_1q_2}{32k_F^2}\ln\Big(1+\frac{4k_F^2}{m_V^2}\Big).\]
+(An earlier version of this document had \(1/(8k_F^2)\) in place of
+\(1/(32k_F^2)\); the factor 4 is corrected here, and all numbers below
+are computed with the corrected formula.)
+
+\textbf{First estimate, with assumed masses.} For the
+\(\mathrm{u}\)-\(\mathrm{d}\) pair:
 
 \begin{itemize}
 \tightlist
 \item
-  the zeugon (\(T_3\): \(q_1q_2=-\tfrac14\)) attracts, \(G_Z\)=0.623624
-  (with \(g_{\rm I}\)=1 and a screening mass \(m_D\)=0.1 that the medium
-  gives to the static zeugon field);
+  the zeugon (\(T_3\): \(q_1q_2=-\tfrac14\)) attracts, \(G_Z\)=0.155906
+  (with \(g_{\rm I}\)=1 and an assumed screening mass \(m_D\)=0.1);
 \item
-  \(W^1\), \(W^2\) (\(q_1q_2=+\tfrac14\) each) repel, \(G_W\)=-0.663642
-  (mass \(m_W\)=0.3);
+  \(W^1\), \(W^2\) (\(q_1q_2=+\tfrac14\) each) repel, \(G_W\)=-0.165910
+  (assumed mass \(m_W\)=0.3);
 \item
-  the fermion-number boson (\(q_1q_2=+1\)) repels, \(G_B\)=-0.119455.
+  the fermion-number boson (\(q_1q_2=+1\)) repels, \(G_B\)=-0.029864.
 \end{itemize}
 
-\textbf{The zeugon is the only gauge boson that attracts the two dark
-spinors of the pair.} In this benchmark the pair strength is
-\(G=G_D+G_Z\)=3.623624 with \(G_D\)=3.0000 from Vds: the zeugon supplies
-about one sixth of the attraction, and the repulsion of the other
-vectors, with the masses chosen, nearly cancels it. Whether the zeugon
-alone could bind the pairs depends on the masses of the other vectors,
-which part 2 computes from the second breaking; with the numbers here,
-\textbf{the pairing is driven by Vds, and the zeugon helps but does not
-dominate.} The values of \(g_{\rm I}\), \(m_D\), \(m_W\) are model
-inputs, stated as such.
+The benchmark of Section 7 uses \(G=G_D+G_Z\)=3.155906 with
+\(G_D\)=3.0000 from Vds. \textbf{The zeugon is the only gauge boson that
+attracts the two dark spinors of the pair.}
+
+\textbf{Second estimate, with computed masses.} The masses need not be
+assumed:
+
+\begin{itemize}
+\tightlist
+\item
+  the static zeugon field is screened by the Fermi sea (Debye
+  screening): \(m_D^2=g_{\rm I}^2\sum_f t_{3,f}^2\,dn_f/d\mu\) with
+  \(dn_f/d\mu=\mu k_F/\pi^2\) for each Dirac field, so
+  \(m_D^2=g_{\rm I}^2\mu k_F/(2\pi^2)\), \(m_D\)=0.1203;
+\item
+  \(W^1\), \(W^2\) have the mass of the first breaking (computed in the
+  document on field theory) plus the pair contribution of the pair
+  condensate (its Meissner effect, \(m_{W,\rm pair}\)=0.066526, from the
+  stiffness of the condensate under a twist, computed by the same
+  programs): \(m_W^2=m_{W,\rm I}^2+m_{W,\rm pair}^2\), \(m_W\)=0.0989;
+\item
+  the fermion-number boson (\(g_N=0.3\), pair part
+  \(m_{B,\rm pair}\)=0.039916):
+  \(m_B^2=m_{B,\rm pair}^2+2g_N^2\mu k_F/\pi^2\), \(m_B\)=0.0825.
+\end{itemize}
+
+\textbf{The axial coupling of \(W^1\), \(W^2\).} In the variables
+\(\chi\) of ordinary mass, \(W^1\) and \(W^2\) couple to the
+\textbf{axial} currents \(\mp\bar\chi\gamma^\mu\gamma_5\tau_{2,1}\chi\),
+whose static part is the spin \(\vec\Sigma\). For the spin-zero pair,
+\(\langle\Sigma_1^i\Sigma_2^j\rangle=-\delta^{ij}\), and the exchange of
+a massive vector (propagator \((\delta_{ij}+k_ik_j/m^2)/(k^2+m^2)\))
+gives
+\[V(k)=g_{\rm I}^2\,(t\cdot t)\,\frac{3+k^2/m_W^2}{k^2+m_W^2}=g_{\rm I}^2(t\cdot t)\frac{2}{k^2+m_W^2}+\frac{t\cdot t}{f_W^2},\]
+with \(m_W^2=g_{\rm I}^2f_W^2\): a Yukawa part \textbf{twice} as strong
+as for a vector coupling, and a \textbf{contact} part from the
+longitudinal polarization, i.e.~from the exchange of the absorbed
+Goldstone mode. With these: \(G_Z\)=0.1433, \(G_W\)=-0.6265,
+\(G_B\)=-0.0609; the gauge bosons together give -0.5441: \textbf{at this
+benchmark the net gauge exchange repels}, and the pairing (\(G_D\) plus
+the gauge share = 2.4559, still attractive) is driven by Vds. The
+contact part, -11.65 in the same units, is \textbf{not} added: in this
+model the absorbed Goldstone mode is itself the resummed four-fermion
+term of Vds, so adding its exchange would count Vds twice. This is an
+open point, not a result.
+
+\textbf{A window where the zeugon dominates.} At lower density the
+zeugon share grows, because its screening mass falls with \(k_F\) and
+the Fermi-surface average approaches \(\ln(4k_F^2/m_D^2)/(32k_F^2)\),
+while the share of \(W^1\), \(W^2\) approaches the constant
+\(-1/(16f_W^2)\). With the stage-I mass of \(W^1\), \(W^2\) and the
+Debye screening of the fermion-number boson alone (the pair
+contributions, which would reduce the repulsion, are left out, so the
+estimate is conservative), the net gauge share attracts for
+\(k_F<k_F^*\)=0.014887\(\,\Lambda\),
+i.e.~\(\mu<\mu^*\)=0.365907\(\,\Lambda\). In that dilute window the
+zeugon mediates the pairing, as the hypothesis requires; the gap there
+is exponentially small and is not yet computed.
 
 \section{7. Results: ground state, first excited state,
 gap}\label{results-ground-state-first-excited-state-gap}
@@ -352,12 +414,12 @@ All three methods give the same ground state:
 \begin{itemize}
 \tightlist
 \item
-  trial-gap parameter at the minimum \(\Delta_0\)=0.09053289; the
+  trial-gap parameter at the minimum \(\Delta_0\)=0.06402055; the
   \textbf{gap} (the smallest energy needed to create a quasiparticle) is
-  \(2\Delta_0\)=0.18106578;
+  \(2\Delta_0\)=0.12804111;
 \item
   \textbf{ground state}: the paired state, with energy density
-  \(\Omega_0\)=-4.826847e-4 below the unpaired gas (units
+  \(\Omega_0\)=-2.409218e-4 below the unpaired gas (units
   \(\Lambda^4\)): condensation lowers the energy;
 \item
   \textbf{first excited state}: one quasiparticle at the Fermi momentum,
@@ -444,37 +506,43 @@ reports}\label{programs-and-their-reports}
 qg_superfluid: stage II, the spin-zero superfluid by HS, CJT and KS
 S01 BdG spectrum: 4 x E_- and 4 x E_+ with E = sqrt((eps -+ mu)^2 + 4 Delta^2): PASS (largest deviation 5.55e-15)
 S02 anomalous density F = (1/2) dE_g/dDelta = -4 Delta sum(1/E_- + 1/E_+): PASS (finite difference -2.1441986301e-2, closed form -2.1441986329e-2)
-S08 zeugon exchange attracts (G_Z > 0); W1, W2 and B exchanges repel: PASS (G_Z = 0.62362, G_W = -0.66364, G_B = -0.11946 (g_I = 1, m_D = 0.1, m_W = 0.3, g_N = 0.3, m_B = 0.3))
-S03 HS: the gap equation has a root; Omega_HS < 0 there and is a minimum: PASS (Delta0 = 0.09053289, gap Delta_g = 2 Delta0 = 0.18106578, Omega_HS = -4.826847e-4, curvature 0.2353)
-S04 CJT: Gamma_CJT <= Omega_HS, equal and stationary at Delta0: PASS (|Gamma - Omega| at Delta0 = 0.00e0, slope -1.17e-9)
-S05 KS: with lambda = 0 the functional equals CJT and the KS gap equals the HS gap; lambda > 0 lowers it: PASS (Delta_s(lambda=0) = 0.09053289, Delta_s(lambda=200) = 0.07834448)
-S06 first excited state: the lowest quasiparticle energy is Delta_g at k = k_F: PASS (E_min = 0.1810657808, at k = 0.475745, k_F = 0.475745)
+S08 zeugon exchange attracts (G_Z > 0); W1, W2 and B exchanges repel: PASS (G_Z = 0.15591, G_W = -0.16591, G_B = -0.02986 (g_I = 1, m_D = 0.1, m_W = 0.3, g_N = 0.3, m_B = 0.3))
+S03 HS: the gap equation has a root; Omega_HS < 0 there and is a minimum: PASS (Delta0 = 0.06402055, gap Delta_g = 2 Delta0 = 0.12804111, Omega_HS = -2.409218e-4, curvature 0.2363)
+S04 CJT: Gamma_CJT <= Omega_HS, equal and stationary at Delta0: PASS (|Gamma - Omega| at Delta0 = 0.00e0, slope -7.33e-10)
+S05 KS: with lambda = 0 the functional equals CJT and the KS gap equals the HS gap; lambda > 0 lowers it: PASS (Delta_s(lambda=0) = 0.06402055, Delta_s(lambda=200) = 0.05650284)
+S06 first excited state: the lowest quasiparticle energy is Delta_g at k = k_F: PASS (E_min = 0.1280411071, at k = 0.475745, k_F = 0.475745)
 S07 mu > M: a gap exists even for weak attraction (Cooper); vacuum (mu = 0): none for the same G: PASS (Delta(G = 0.5, mu = 0.6) = 1.638e-7; vacuum root: None)
-S09 Z_t = sum_k(1/E_-^3 + 1/E_+^3) equals -(d^2 Omega/d mu^2)/(8 Delta0^2): PASS (closed form 0.897143, finite difference 0.897143)
-S10 Z_s from the twisted condensate: positive (the uniform state is stable) and consistent at two twists: PASS (Z_s(q=0.01) = 0.321011, Z_s(q=0.02) = 0.320857, extrapolated 0.321062)
-S11 phase-mode speed sqrt(Z_s/Z_t) is below 1 (causal); the weak-coupling value v_F/sqrt(3) is printed for reference only (this benchmark is not weakly coupled): PASS (v_s = 0.598224, v_F/sqrt(3) = 0.457786)
-S12 pair contributions to the masses: W1 = W2 (adds to the stage-I mass) and B (second Higgs mechanism), zeugon massless; amplitude mode: PASS (m_W1 = m_W2 = 0.072546, m_B = 0.043528, m_zeugon = 0, omega_A = 0.362129 (2.000 x the gap))
-verdict: 12 of 12 checks pass: ALL PASS
+S09 Z_t = sum_k(1/E_-^3 + 1/E_+^3) equals -(d^2 Omega/d mu^2)/(8 Delta0^2): PASS (closed form 1.802051, finite difference 1.802052)
+S10 Z_s from the twisted condensate: positive (the uniform state is stable) and consistent at two twists: PASS (Z_s(q=0.01) = 0.539796, Z_s(q=0.02) = 0.539476, extrapolated 0.539903)
+S11 phase-mode speed sqrt(Z_s/Z_t) is below 1 (causal); the weak-coupling value v_F/sqrt(3) is printed for reference only (this benchmark is not weakly coupled): PASS (v_s = 0.547361, v_F/sqrt(3) = 0.457786)
+S12 pair contributions to the masses: W1 = W2 (adds to the stage-I mass) and B (second Higgs mechanism), zeugon massless; amplitude mode: PASS (m_W1 = m_W2 = 0.066526, m_B = 0.039916, m_zeugon = 0, omega_A = 0.256079 (2.000 x the gap))
+S13 gauge share of the pair coupling with computed masses (Debye m_D, m_W from stage I and the pair, axial coupling of W1, W2): computed; the net gauge exchange REPELS at this benchmark: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441; G_D + net = 2.4559; longitudinal contact (not added) -11.65)
+S14 zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 1, g_N = 0.3): PASS (k_F* = 0.014887, mu* = 0.365907; net share at k_F*/2 = 26.077, at 2 k_F* = -9.550)
+verdict: 14 of 14 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
 check_superfluid.py: independent check of qg_superfluid
 P01 H_BdG - E has a 4-dimensional null space for E = E_- and E = E_+ (no diagonalization): PASS (null-space dimensions [4, 4, 4, 4, 4, 4, 4, 4])
-P02 gap equation (Newton, Gauss-Legendre) agrees with Rust: PASS (Delta0 = 0.09053288 (Rust 0.09053289), Omega = -4.826846e-04 (Rust -4.826847e-04))
+P02 gap equation (Newton, Gauss-Legendre) agrees with Rust: PASS (Delta0 = 0.06402055 (Rust 0.06402055), Omega = -2.409218e-04 (Rust -2.409218e-04))
 P03 Omega_HS - Gamma_CJT = (Delta + G F)^2 / G: PASS (five values of Delta)
-P04 lowest quasiparticle energy 2 Delta0 at k_F = sqrt(mu^2 - M^2): PASS (k_F = 0.47574513, gap = 0.18106576)
-P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 0.07834447 (Rust 0.07834448))
-verdict: 5 of 5 checks pass: ALL PASS
+P04 lowest quasiparticle energy 2 Delta0 at k_F = sqrt(mu^2 - M^2): PASS (k_F = 0.47574513, gap = 0.12804110)
+P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 0.05650283 (Rust 0.05650284))
+P06 gauge share with computed masses (axial factor 3 + k^2/m^2 from the singlet spin sum; Debye masses; Fermi-surface quadrature) agrees with Rust: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441)
+P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_F* = 0.014887 (Rust 0.014887))
+verdict: 7 of 7 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
 check_superfluid.wls: the superfluid by HS, CJT and KS (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
-X01 gap equation (NIntegrate, FindRoot): PASS (Delta0 = 0.09053288236)
-X02 HS potential at the gap: PASS (Omega = -0.0004826846254521503)
+X01 gap equation (NIntegrate, FindRoot): PASS (Delta0 = 0.06402055171)
+X02 HS potential at the gap: PASS (Omega = -0.00024092181240101154)
 X03 CJT equals HS at the gap and lies below elsewhere: PASS (five points)
 X04 Nambu-Gorkov eigenvalues +-E_-, +-E_+ (four times each): PASS (largest deviation 1.1102230246251565e-15)
 X05 figures written: PASS (three figures)
-verdict: 5 of 5 checks pass: ALL PASS
+X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye masses, NIntegrate) agrees with Rust: PASS (G_Z = 0.14334, G_W = -0.62654, G_B = -0.060876, net -0.54407)
+X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* = 0.0148867)
+verdict: 7 of 7 checks pass: ALL PASS
 \end{Verbatim}
 
 \section{10. Symbols used in this
@@ -527,6 +595,16 @@ unpaired gas \\
 \(g\), \(g_{\rm I}\), \(q_1\), \(q_2\), \(m_V\), \(m_D\), \(m_W\), \(r\)
 & gauge coupling, charges, vector mass, screening mass, mass of
 \(W^{1,2}\), distance \\
+\(V(q)\), \(\lambda\), \(\theta\), \(G_V\), \(\xi\) & potential in
+momentum space, BCS strength, angle on the Fermi surface, contact
+strength of an exchange, \(\varepsilon_k-\mu\) \\
+\(m_{W,\rm I}\), \(m_{W,\rm pair}\), \(m_{B,\rm pair}\), \(m_B\),
+\(g_N\), \(n_f\), \(t_{3,f}\) & masses from the first breaking and from
+the pair; coupling of the fermion-number boson; density and charge of a
+Dirac field \\
+\(\vec\Sigma\), \(\Sigma^i\), \(t\cdot t\), \(f_W\), \(k_F^*\),
+\(\mu^*\) & spin, isospin factor, decay constant of the first breaking,
+edge of the zeugon-dominated window \\
 \end{longtable}
 }
 

@@ -1,7 +1,9 @@
 check_superfluid.wls: the superfluid by HS, CJT and KS (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
-X01 gap equation (NIntegrate, FindRoot): PASS (Delta0 = 0.09053288236)
-X02 HS potential at the gap: PASS (Omega = -0.0004826846254521503)
+X01 gap equation (NIntegrate, FindRoot): PASS (Delta0 = 0.06402055171)
+X02 HS potential at the gap: PASS (Omega = -0.00024092181240101154)
 X03 CJT equals HS at the gap and lies below elsewhere: PASS (five points)
 X04 Nambu-Gorkov eigenvalues +-E_-, +-E_+ (four times each): PASS (largest deviation 1.1102230246251565e-15)
 X05 figures written: PASS (three figures)
-verdict: 5 of 5 checks pass: ALL PASS
+X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye masses, NIntegrate) agrees with Rust: PASS (G_Z = 0.14334, G_W = -0.62654, G_B = -0.060876, net -0.54407)
+X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* = 0.0148867)
+verdict: 7 of 7 checks pass: ALL PASS

@@ -232,8 +232,13 @@ dilations, and the fermion-number boson acquires the mass $m_B$={{value: data/su
 $g_N=0.3$) by the second Higgs mechanism; the pair also adds $m_{W,\rm pair}$={{value: data/superfluid.tsv : m_W_pair}}
 $\Lambda$ to the masses of $W^{1,2}$. The surviving group is $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$, and
 the zeugon remains massless. In the benchmark the zeugon supplies $G_Z$={{value: data/superfluid.tsv : G_Z}} of the pair
-strength $G$; the pairing is driven mainly by Vds. A self-consistent determination of the screening of all exchanged
-vectors is not yet made.
+strength $G$ (assumed masses of the other vectors). With computed masses (Debye screening of the zeugon,
+$m_D$={{value: data/superfluid.tsv : m_D_derived}} $\Lambda$; $m_W$={{value: data/superfluid.tsv : m_W_total}} $\Lambda$) and the axial coupling
+of $W^{1,2}$, whose exchange in the spin-zero pair is twice as strong as that of a vector-coupled boson, the gauge bosons
+together repel ({{value: data/superfluid.tsv : G_gauge_net}} against $G_D$={{value: data/superfluid.tsv : G_D}}): at this density the pairing is
+driven by Vds. The zeugon dominates only at low density, $k_F<k_F^*$={{value: data/superfluid.tsv : kF_star}} $\Lambda$, where its
+attraction grows while the repulsion of $W^{1,2}$ saturates. The exchange of the absorbed Goldstone mode adds a contact
+term whose relation to Vds (double counting) is not yet settled.
 
 # Gravitation: Lord's gauge theory
 
@@ -367,7 +372,7 @@ https://github.com/once-ere/qg.
 * $\Delta$, $\Delta_0$, $\Delta_t$, $\Delta_s$, $F$, $\lambda$: pair field, its value, trial gap, KS potential, anomalous density, KS parameter
 * $\Omega_{\rm HS}$, $\Gamma_{\rm CJT}$, $E_g$, $T_s$, $\Omega_0$: the three functionals; ground-state energy
 * $Z_t$, $Z_s$, $v_s$, $V_{\rm eff}$: kinetic coefficients, Goldstone speed, effective potential of the superfluid
-* $m_B$, $m_{W,\rm pair}$, $m_V$, $r$: vector masses; distance
+* $m_B$, $m_{W,\rm pair}$, $m_V$, $r$, $m_D$, $m_W$, $k_F^*$: vector masses; distance; screening mass of the zeugon; total mass of $W^{1,2}$; edge of the zeugon-dominated window
 * $f_W$, $m_{W^{1,2}}$, $k$: decay constant of the would-be Goldstone mode of the first breaking; mass of $W^1$, $W^2$; momentum
 * $e_a{}^\mu$, $\omega_{\mu ab}$, $\Sigma_\mu$, $R_{\mu\nu\rho\sigma}$, $\mathbb S$: tetrad, spin connection, spinor connection, curvature, change of representation
 * $G^A_\mu$, $W'^a_\mu$, $B'_\mu$, $t^A$, $\tau^a$, $Y$, $f$: gluon, weak and hypercharge fields, generators, hypercharge, a Standard Model field

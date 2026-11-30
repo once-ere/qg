@@ -1,7 +1,9 @@
 check_superfluid.py: independent check of qg_superfluid
 P01 H_BdG - E has a 4-dimensional null space for E = E_- and E = E_+ (no diagonalization): PASS (null-space dimensions [4, 4, 4, 4, 4, 4, 4, 4])
-P02 gap equation (Newton, Gauss-Legendre) agrees with Rust: PASS (Delta0 = 0.09053288 (Rust 0.09053289), Omega = -4.826846e-04 (Rust -4.826847e-04))
+P02 gap equation (Newton, Gauss-Legendre) agrees with Rust: PASS (Delta0 = 0.06402055 (Rust 0.06402055), Omega = -2.409218e-04 (Rust -2.409218e-04))
 P03 Omega_HS - Gamma_CJT = (Delta + G F)^2 / G: PASS (five values of Delta)
-P04 lowest quasiparticle energy 2 Delta0 at k_F = sqrt(mu^2 - M^2): PASS (k_F = 0.47574513, gap = 0.18106576)
-P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 0.07834447 (Rust 0.07834448))
-verdict: 5 of 5 checks pass: ALL PASS
+P04 lowest quasiparticle energy 2 Delta0 at k_F = sqrt(mu^2 - M^2): PASS (k_F = 0.47574513, gap = 0.12804110)
+P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 0.05650283 (Rust 0.05650284))
+P06 gauge share with computed masses (axial factor 3 + k^2/m^2 from the singlet spin sum; Debye masses; Fermi-surface quadrature) agrees with Rust: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441)
+P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_F* = 0.014887 (Rust 0.014887))
+verdict: 7 of 7 checks pass: ALL PASS

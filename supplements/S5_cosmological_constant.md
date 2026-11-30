@@ -100,7 +100,7 @@ $$V_{\min}=-4.581435e-4\ \Lambda^4<0:$$
 the condensation lowers the energy of the vacuum.
 
 The second breaking (stage II, the spin-zero superfluid) lowers the energy of a gas of dark spinors at a nonzero
-density, by $\Omega_0=-4.826847e-4\,\Lambda^4$ at the chemical potential
+density, by $\Omega_0=-2.409218e-4\,\Lambda^4$ at the chemical potential
 $\mu=0.60\,\Lambda$. That gas also carries a positive energy density of its own (its rest
 mass and kinetic energy), so this term belongs to the matter content of the universe, not to the vacuum, and it is not
 added to the vacuum energy here.

@@ -190,7 +190,7 @@ In the vacuum of the first breaking, $\psi=e^{-i\pi\gamma_5\tau_3/4}\chi$ with $
 leaves the $\mathrm u$-$\mathrm d$ pairs unchanged. At finite density (chemical potential $\mu>M$, Fermi momentum
 $k_F=\sqrt{\mu^2-M^2}$=0.4757451279 $\Lambda$ for $\mu$=0.60 $\Lambda$)
 the attraction in the pair channel $\Phi=\chi^{\rm T}(C\gamma_5\otimes i\sigma_2\sigma_3)\chi$ (spin zero, s wave, $T_3=0$),
-with strength $G=G_D+G_Z$=3.623624 $\Lambda^{-2}$, binds **Cooper pairs**, and the pairs
+with strength $G=G_D+G_Z$=3.155906 $\Lambda^{-2}$, binds **Cooper pairs**, and the pairs
 condense: **Fermi-Dirac condensation**. The **order parameter** is the pair field $\Delta\propto\langle\Phi\rangle$; its
 size measures the condensate.
 
@@ -208,9 +208,9 @@ same value. (iii) **Kohn-Sham** [4]: the energy as a functional of $F$, $T_s[F]-
 $\Delta_s=-GF+2\lambda F^3$; for $\lambda=0$ it coincides with CJT, and $\lambda$ (a change of the Kohn-Sham potential)
 lowers the gap.
 
-**Results.** All three methods give the ground state with $\Delta_0$=0.09053289, energy
-density $\Omega_0$=-4.826847e-4 $\Lambda^4$ below the unpaired gas, and the **gap**
-$2\Delta_0$=0.18106578 $\Lambda$: the first excited state is one quasiparticle at $k_F$ with this
+**Results.** All three methods give the ground state with $\Delta_0$=0.06402055, energy
+density $\Omega_0$=-2.409218e-4 $\Lambda^4$ below the unpaired gas, and the **gap**
+$2\Delta_0$=0.12804111 $\Lambda$: the first excited state is one quasiparticle at $k_F$ with this
 energy. For $\mu>M$ any attraction pairs the dark spinors (the Cooper instability). The **effective Lagrangian** of the
 superfluid, to second order in derivatives, is
 
@@ -219,21 +219,26 @@ $$\mathcal L_{\rm eff}=Z_t|D_t\Delta|^2-Z_s|D_i\Delta|^2-V_{\rm eff}(|\Delta|),$
 \end{widetext}
 
 
-the **kinetic part** with $Z_t=\sum_k(E_-^{-3}+E_+^{-3})$=0.897143 and $Z_s$
-=0.321062 (from the energy of a phase-twisted condensate), and the **potential part**
+the **kinetic part** with $Z_t=\sum_k(E_-^{-3}+E_+^{-3})$=1.802051 and $Z_s$
+=0.539903 (from the energy of a phase-twisted condensate), and the **potential part**
 $V_{\rm eff}=\Omega_{\rm HS}$, with its minimum on the circle $|\Delta|=\Delta_0$: a Mexican hat. The phase oscillation (the
-Goldstone mode) travels at $v_s=\sqrt{Z_s/Z_t}$=0.598224; the oscillation of the size of the
-condensate, the **amplitude mode**, has frequency 0.362129 $\Lambda$, twice the gap. At the
+Goldstone mode) travels at $v_s=\sqrt{Z_s/Z_t}$=0.547361; the oscillation of the size of the
+condensate, the **amplitude mode**, has frequency 0.256079 $\Lambda$, twice the gap. At the
 level of the mean field the three effective Lagrangians share their kinetic parts at the minimum and differ in their
 potential parts away from it.
 
 **The second breaking.** The pair has $N=2$ and is moved by $D$; it has $T_3=0$. It breaks $\mathrm U(1)_{\rm N}$ and the
-dilations, and the fermion-number boson acquires the mass $m_B$=0.043528 $\Lambda$ (for
-$g_N=0.3$) by the second Higgs mechanism; the pair also adds $m_{W,\rm pair}$=0.072546
+dilations, and the fermion-number boson acquires the mass $m_B$=0.039916 $\Lambda$ (for
+$g_N=0.3$) by the second Higgs mechanism; the pair also adds $m_{W,\rm pair}$=0.066526
 $\Lambda$ to the masses of $W^{1,2}$. The surviving group is $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$, and
-the zeugon remains massless. In the benchmark the zeugon supplies $G_Z$=0.623624 of the pair
-strength $G$; the pairing is driven mainly by Vds. A self-consistent determination of the screening of all exchanged
-vectors is not yet made.
+the zeugon remains massless. In the benchmark the zeugon supplies $G_Z$=0.155906 of the pair
+strength $G$ (assumed masses of the other vectors). With computed masses (Debye screening of the zeugon,
+$m_D$=0.1203 $\Lambda$; $m_W$=0.0989 $\Lambda$) and the axial coupling
+of $W^{1,2}$, whose exchange in the spin-zero pair is twice as strong as that of a vector-coupled boson, the gauge bosons
+together repel (-0.5441 against $G_D$=3.0000): at this density the pairing is
+driven by Vds. The zeugon dominates only at low density, $k_F<k_F^*$=0.014887 $\Lambda$, where its
+attraction grows while the repulsion of $W^{1,2}$ saturates. The exchange of the absorbed Goldstone mode adds a contact
+term whose relation to Vds (double counting) is not yet settled.
 
 # Gravitation: Lord's gauge theory
 
@@ -367,7 +372,7 @@ https://github.com/once-ere/qg.
 * $\Delta$, $\Delta_0$, $\Delta_t$, $\Delta_s$, $F$, $\lambda$: pair field, its value, trial gap, KS potential, anomalous density, KS parameter
 * $\Omega_{\rm HS}$, $\Gamma_{\rm CJT}$, $E_g$, $T_s$, $\Omega_0$: the three functionals; ground-state energy
 * $Z_t$, $Z_s$, $v_s$, $V_{\rm eff}$: kinetic coefficients, Goldstone speed, effective potential of the superfluid
-* $m_B$, $m_{W,\rm pair}$, $m_V$, $r$: vector masses; distance
+* $m_B$, $m_{W,\rm pair}$, $m_V$, $r$, $m_D$, $m_W$, $k_F^*$: vector masses; distance; screening mass of the zeugon; total mass of $W^{1,2}$; edge of the zeugon-dominated window
 * $f_W$, $m_{W^{1,2}}$, $k$: decay constant of the would-be Goldstone mode of the first breaking; mass of $W^1$, $W^2$; momentum
 * $e_a{}^\mu$, $\omega_{\mu ab}$, $\Sigma_\mu$, $R_{\mu\nu\rho\sigma}$, $\mathbb S$: tetrad, spin connection, spinor connection, curvature, change of representation
 * $G^A_\mu$, $W'^a_\mu$, $B'_\mu$, $t^A$, $\tau^a$, $Y$, $f$: gluon, weak and hypercharge fields, generators, hypercharge, a Standard Model field

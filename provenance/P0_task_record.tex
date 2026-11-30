@@ -540,6 +540,30 @@ D, NIntegrate) agree on \(f_W^2\) to better than \(10^{-6}\).
 coupling with these masses (S08 of the superfluid program still uses an
 assumed \(m_W\)); the screening mass of the zeugon.
 
+\subsection{Q13. The gauge share of the pairing with computed masses (30
+November 2026, 06:18
+PST)}\label{q13.-the-gauge-share-of-the-pairing-with-computed-masses-30-november-2026-0618-pst}
+
+Delivered: checks S13, S14 (Rust), P06, P07 (Python), X06, X07
+(Wolfram): the screening mass of the zeugon derived (Debye), the masses
+of \(W^{1,2}\) from the first breaking plus the pair, the axial coupling
+of \(W^{1,2}\) (Yukawa part twice as strong in the spin-zero pair, plus
+a contact part from the absorbed Goldstone mode, reported and not
+added), and the window of low density where the zeugon dominates. Error
+E5 corrected (below). S4 Section 6 and the manuscript revised.
+
+\textbf{Checks at this delivery.} qg\_superfluid 14/14,
+check\_superfluid.py 7/7, check\_superfluid.wls 7/7, ALL PASS.
+
+\textbf{Result.} At the benchmark density the gauge bosons together
+repel and the pairing is driven by Vds; the zeugon dominates only for
+\(k_F<k_F^*\). This bears on the author's requirement that the zeugon
+mediate the pairing.
+
+\textbf{Not yet made.} The gap in the zeugon-dominated window; the
+status of the contact term (double counting with Vds); the screening of
+\(W^{1,2}\) by the axial charge of the medium.
+
 \section{5. Errors and their repair}\label{errors-and-their-repair}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -597,6 +621,16 @@ unchanged; the s-wave pair is then
 correction made in E2 had to be reverted & the programs B07, C10, W08
 rewritten for the isovector rotation & the pair term of Vds attracts the
 \(C\gamma_5\) channel again; S1 and S3 revised \\
+E5 & 30 Nov 2026, 06:18 & The contact strength of a Yukawa exchange in
+the pair channel was written \(-g^2q_1q_2\ln(1+4k_F^2/m^2)/(8k_F^2)\)
+without derivation; the derivation (Fermi-surface average
+\(\ln(1+4k_F^2/m^2)/(4k_F^2)\), and \(\lambda=8G\) for the two BCS
+channels of \(\Omega_{\rm HS}\)) gives \(1/(32k_F^2)\) & the independent
+Python check P06, which averages over the Fermi surface by quadrature,
+disagreed by a factor 4 with the closed form used in Rust before the
+factor \(1/8\) was derived & the factor derived and corrected in all
+three programs and in S4; \(G_Z\) and the benchmark \(G\), gap and
+masses recomputed (all numbers come from the programs) \\
 \end{longtable}
 }
 

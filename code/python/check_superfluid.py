@@ -155,6 +155,63 @@ def main(out):
         if abs(b - a) < 1e-14:
             break
     check("P05 KS gap with the quartic correction lambda agrees with Rust", abs(b - vals["Delta_KS_lambda"]) < 1e-7, f"Delta_s = {b:.8f} (Rust {vals['Delta_KS_lambda']:.8f})")
+    # (6) gauge share with computed masses. Route: the s-wave average over the Fermi surface is done by quadrature of
+    # 1/(q^2 + m^2) with q^2 = 2 k_F^2 (1 - cos theta) (not the closed logarithm); the Debye masses from the density of a
+    # Dirac field n = k_F^3/(3 pi^2) differentiated numerically in mu; the axial factor from the spin sum
+    # -sum_ij <s1_i s2_j> D_ij over the singlet with D_ij = (delta_ij + k_i k_j/m^2)/(k^2 + m^2), evaluated with explicit
+    # Pauli matrices on the singlet state.
+    vds = {}
+    for line in open("data/vds.tsv", encoding="utf-8"):
+        k, v = line.rstrip("\n").split("\t")
+        vds[k] = float(v)
+    gI, gN, GD = vals["g_I"], 0.3, vals["G_D"]
+    def avg(kfx, m):
+        # Fermi-surface average of 1/(q^2 + m^2), divided by 8: G = lambda/8 (two BCS channels; Delta_g = 2 Delta)
+        return integ(lambda c: 1.0 / (2 * kfx * kfx * (1 - c) + m * m), -1.0, 1.0, 64) / 2 / 8
+    def dndmu(mux):
+        n = lambda u: (u * u - M * M) ** 1.5 / (3 * math.pi ** 2)
+        h = 1e-6
+        return (n(mux + h) - n(mux - h)) / (2 * h)
+    # singlet spin sum: |s> = (|ud> - |du>)/sqrt2 ; <s| s1_i s2_j |s> = -delta_ij
+    pa = [[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]]
+    sing = [0, 1 / math.sqrt(2), -1 / math.sqrt(2), 0]
+    def exp2(i, j):
+        tot = 0
+        for a in range(2):
+            for b in range(2):
+                for c in range(2):
+                    for d in range(2):
+                        tot += sing[2 * a + b].conjugate() * pa[i][a][c] * pa[j][b][d] * sing[2 * c + d] if isinstance(sing[0], complex) else sing[2 * a + b] * pa[i][a][c] * pa[j][b][d] * sing[2 * c + d]
+        return tot
+    def axial_factor(kv, m):  # -sum_ij <s1_i s2_j> D_ij (k^2 + m^2)
+        k2 = sum(x * x for x in kv)
+        return -sum(exp2(i, j) * ((1 if i == j else 0) + kv[i] * kv[j] / (m * m)) for i in range(3) for j in range(3)).real
+    mwt = math.sqrt(vds["m_W_stage1"] ** 2 + vals["m_W_pair"] ** 2)
+    okf = all(abs(axial_factor(kv, mwt) - (3 + sum(x * x for x in kv) / mwt ** 2)) < 1e-9 for kv in ([0.1, 0, 0], [0.2, 0.3, 0.1], [0, 0, 0.5]))
+    mD = gI * math.sqrt(0.25 * 2 * dndmu(mu))
+    mB = math.sqrt(vals["m_B"] ** 2 + gN * gN * 2 * dndmu(mu))
+    GZ = gI * gI * 0.25 * avg(kf, mD)
+    GW = -2 * gI * gI * 0.25 * 2 * avg(kf, mwt)
+    GB = -gN * gN * avg(kf, mB)
+    ok6 = okf and all(abs(a - vals[b]) < 2e-4 for a, b in ((mD, "m_D_derived"), (mwt, "m_W_total"), (mB, "m_B_total"), (GZ, "G_Z_c"), (GW, "G_W_c"), (GB, "G_B_c")))
+    check("P06 gauge share with computed masses (axial factor 3 + k^2/m^2 from the singlet spin sum; Debye masses; Fermi-surface quadrature) agrees with Rust",
+          ok6 and GZ + GW + GB < 0, f"m_D = {mD:.4f}, m_W = {mwt:.4f}, m_B = {mB:.4f}; G_Z = {GZ:.4f}, G_W = {GW:.4f}, G_B = {GB:.4f}, net {GZ + GW + GB:.4f}")
+    # (7) the window: regula falsi on log k_F
+    def net(kfx):
+        mux = math.sqrt(M * M + kfx * kfx)
+        md = gI * math.sqrt(0.5 * dndmu(mux)); mb = gN * math.sqrt(2 * dndmu(mux))
+        return gI * gI * 0.25 * avg(kfx, md) - gI * gI * avg(kfx, vds["m_W_stage1"]) - gN * gN * avg(kfx, mb)
+    a, b = math.log(1e-3), math.log(0.1)
+    fa, fb = net(math.exp(a)), net(math.exp(b))
+    for _ in range(100):
+        c = b - fb * (b - a) / (fb - fa)
+        fc = net(math.exp(c))
+        if abs(fc) < 1e-10: break
+        if fa * fc < 0: b, fb = c, fc; fa /= 2
+        else: a, fa = c, fc; fb /= 2
+    ks = math.exp(c)
+    check("P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust", abs(ks / vals["kF_star"] - 1) < 1e-4,
+          f"k_F* = {ks:.6f} (Rust {vals['kF_star']:.6f})")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

@@ -225,6 +225,21 @@ Wolfram (Eigenvalues of the Hamiltonian, D, NIntegrate) agree on $f_W^2$ to bett
 **Not yet made.** The self-consistent zeugon share of the pair coupling with these masses (S08 of the superfluid program
 still uses an assumed $m_W$); the screening mass of the zeugon.
 
+## Q13. The gauge share of the pairing with computed masses (30 November 2026, 06:18 PST)
+
+Delivered: checks S13, S14 (Rust), P06, P07 (Python), X06, X07 (Wolfram): the screening mass of the zeugon derived
+(Debye), the masses of $W^{1,2}$ from the first breaking plus the pair, the axial coupling of $W^{1,2}$ (Yukawa part twice
+as strong in the spin-zero pair, plus a contact part from the absorbed Goldstone mode, reported and not added), and the
+window of low density where the zeugon dominates. Error E5 corrected (below). S4 Section 6 and the manuscript revised.
+
+**Checks at this delivery.** qg_superfluid 14/14, check_superfluid.py 7/7, check_superfluid.wls 7/7, ALL PASS.
+
+**Result.** At the benchmark density the gauge bosons together repel and the pairing is driven by Vds; the zeugon
+dominates only for $k_F<k_F^*$. This bears on the author's requirement that the zeugon mediate the pairing.
+
+**Not yet made.** The gap in the zeugon-dominated window; the status of the contact term (double counting with Vds);
+the screening of $W^{1,2}$ by the axial charge of the medium.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |
@@ -233,3 +248,4 @@ still uses an assumed $m_W$); the screening mass of the zeugon.
 | E2 | 29 Nov 2026, 19:50 | In S3 (commit aad01f5, not yet pushed) the pair term of Vds had the sign that attracts $\psi^{\rm T}C\gamma_5\psi$, and S1 named $C\gamma_5\otimes i\sigma_2\sigma_3$ as the stage II pair. In the stage-I vacuum, $\psi=e^{-i\pi\gamma_5/4}\chi$ with $\chi$ of ordinary mass, and $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$: the ordinary s-wave pair of massive fermions is $\psi^{\rm T}C\psi$ | found while setting up stage II, confirmed by a Wolfram computation of the rotated pair matrices | the sign of the pair term in Vds and the field equation in S3 corrected; S1 now names $C\otimes i\sigma_2\sigma_3$ (the group programs had already verified that both choices leave SL(2,C) x U(1)_T3); delivery Q5b |
 | E3 | 29 Nov 2026, 19:59 | The times of the entries Q4, Q5 and E2 (and Q3, rounded) were estimated instead of read from the clock, against the author's rule | noticed while writing the entry Q6 | corrected to the times of the corresponding commits, which git takes from the clock; every later time is read with `TZ=America/Los_Angeles date` first |
 | E4 | 30 Nov 2026, 04:48 | With the redesign D10 the rotation to ordinary mass is $e^{-i\pi\gamma_5\tau_3/4}$, which leaves the u-d pairs unchanged; the s-wave pair is then $\Upsilon^{\rm T}(C\gamma_5\otimes i\sigma_2\sigma_3)\Upsilon$ and the correction made in E2 had to be reverted | the programs B07, C10, W08 rewritten for the isovector rotation | the pair term of Vds attracts the $C\gamma_5$ channel again; S1 and S3 revised |
+| E5 | 30 Nov 2026, 06:18 | The contact strength of a Yukawa exchange in the pair channel was written $-g^2q_1q_2\ln(1+4k_F^2/m^2)/(8k_F^2)$ without derivation; the derivation (Fermi-surface average $\ln(1+4k_F^2/m^2)/(4k_F^2)$, and $\lambda=8G$ for the two BCS channels of $\Omega_{\rm HS}$) gives $1/(32k_F^2)$ | the independent Python check P06, which averages over the Fermi surface by quadrature, disagreed by a factor 4 with the closed form used in Rust before the factor $1/8$ was derived | the factor derived and corrected in all three programs and in S4; $G_Z$ and the benchmark $G$, gap and masses recomputed (all numbers come from the programs) |

@@ -26,7 +26,8 @@
 //! CHECKS: S01 BdG spectrum; S02 F by differentiation; S03 HS minimum and gap; S04 CJT below HS, equal and stationary at the
 //! gap; S05 KS (lambda = 0) = CJT and its gap; KS with lambda; S06 first excited state = Delta_g at k_F; S07 pairing for
 //! any attraction when mu > M (Cooper instability), none in the vacuum (mu = 0) for the same weak coupling; S08 the
-//! zeugon contribution to G and the screened exchanges of the massive vectors.
+//! zeugon contribution to G and the screened exchanges of the massive vectors (assumed masses); S13 the same with computed
+//! masses and the axial coupling of W1, W2; S14 the window of low density in which the zeugon dominates.
 //!
 //! HOW TO RUN (from code/rust):
 //!   cargo run --release -p qg_superfluid -- ../../reports/superfluid_rust.txt ../../data/superfluid.tsv
@@ -204,7 +205,12 @@ fn main() {
         format!("finite difference {:.10e}, closed form {:.10e}", fnum, fcl));
     // S08: the zeugon contribution (s-wave average over the Fermi surface of a screened exchange)
     let (gi, md, mw, gn, mb) = (1.0, 0.1, 0.3, 0.3, 0.3);
-    let fs_avg = |mass: f64| (1.0 + 4.0 * kf * kf / (mass * mass)).ln() / (8.0 * kf * kf);
+    // Contact strength G of a Yukawa exchange in the pair channel. A potential with Fourier transform V(q) acts in the
+    // s-wave pair channel with the BCS strength lambda = -<V(q)>_FS, the average over the Fermi surface
+    // <1/(q^2 + m^2)> = ln(1 + 4 k_F^2/m^2)/(4 k_F^2). Omega_HS = Delta_g^2/(4G) - 2 sum (E - xi) (Delta_g = 2 Delta) equals
+    // two standard BCS channels (u-up d-down and u-down d-up) 2 [Delta_g^2/lambda - sum (E - xi)] when lambda = 8 G, so
+    // G = lambda/8 = -g^2 q1 q2 ln(1 + 4 k_F^2/m^2)/(32 k_F^2). (Before delivery Q13 the factor was 1/(8 k_F^2): error E5.)
+    let fs_avg = |mass: f64| (1.0 + 4.0 * kf * kf / (mass * mass)).ln() / (32.0 * kf * kf);
     let gz = gi * gi * 0.25 * fs_avg(md);
     let gw = -2.0 * gi * gi * 0.25 * fs_avg(mw);
     let gb = -gn * gn * fs_avg(mb);
@@ -339,6 +345,58 @@ fn main() {
     r.val("m_B", format!("{:.6}", m_b));
     r.val("omega_A", format!("{:.6}", omega_a));
     r.val("omega_A_over_gap", format!("{:.4}", omega_a / (2.0 * d0)));
+
+    // S13 the gauge-boson share of the pair coupling with COMPUTED masses (replaces the assumed masses of S08).
+    // Screening of the static zeugon and B fields by the Fermi sea (Debye): m^2 = g^2 sum_f q_f^2 dn_f/dmu with
+    // dn_f/dmu = mu k_F/pi^2 per Dirac field (two spin states): zeugon (t3 = +-1/2): m_D^2 = g_I^2 (1/2) mu k_F/pi^2;
+    // B (charge 1 for u and d): m_B^2 = m_B,pair^2 + g_N^2 (2) mu k_F/pi^2. W1, W2: m_W^2 = m_W,stage1^2 + m_W,pair^2.
+    // In the variables chi of ordinary mass W1, W2 couple to AXIAL currents chi-bar g^mu g5 tau chi, whose static
+    // (non-relativistic) part is the spin; for the spin-singlet pair the exchange of a massive vector of mass m is
+    // V(k) = g^2 (t.t) (3 + k^2/m^2)/(k^2 + m^2) = g^2 (t.t) 2/(k^2 + m^2) + (t.t)/f^2  (with m^2 = g^2 f^2):
+    // a Yukawa part twice as strong as for a vector coupling, plus a CONTACT part (t.t)/f^2 from the longitudinal
+    // polarization (the exchange of the absorbed Goldstone mode). The contact part is reported, not added: in this
+    // model the Goldstone mode is itself the resummed four-fermion term of Vds, so adding it would count Vds twice;
+    // this is an open point. Contact strengths as in S08: G = -g^2 q1 q2 <1/(k^2 + m^2)>_FS / 8.
+    let mw1: f64 = vds.lines().find(|l| l.starts_with("m_W_stage1\t")).and_then(|l| l.split('\t').nth(1)).and_then(|s| s.parse().ok()).unwrap_or(f64::NAN);
+    let avg_k = |kfx: f64, mass: f64| (1.0 + 4.0 * kfx * kfx / (mass * mass)).ln() / (32.0 * kfx * kfx); // = <1/(q^2+m^2)>_FS / 8, see S08
+    let shares = |mux: f64, kfx: f64, mwx: f64, mbpair: f64| -> (f64, f64, f64, f64, f64) {
+        let md_x = (gi * gi * 0.5 * mux * kfx / (PI * PI)).sqrt();
+        let mb_x = (mbpair * mbpair + gn * gn * 2.0 * mux * kfx / (PI * PI)).sqrt();
+        let gz_x = gi * gi * 0.25 * avg_k(kfx, md_x);
+        let gw_x = -2.0 * gi * gi * 0.25 * 2.0 * avg_k(kfx, mwx);
+        let gb_x = -gn * gn * avg_k(kfx, mb_x);
+        (gz_x, gw_x, gb_x, md_x, mb_x)
+    };
+    let mw_tot = (mw1 * mw1 + m_w * m_w).sqrt();
+    let (gz13, gw13, gb13, md13, mb13) = shares(p.mu, kf, mw_tot, m_b);
+    let contact = -2.0 * 0.25 * gi * gi / (mw1 * mw1) / 8.0;
+    // the identity behind the axial factor, at sample momenta: (3 + k^2/m^2)/(k^2 + m^2) = 2/(k^2 + m^2) + 1/m^2
+    let ident = [0.01, 0.1, 0.5, 0.9].iter().all(|&k: &f64| { let m = mw_tot; ((3.0 + k * k / (m * m)) / (k * k + m * m) - 2.0 / (k * k + m * m) - 1.0 / (m * m)).abs() < 1e-9 * (1.0 / (m * m)) });
+    let net13 = gz13 + gw13 + gb13;
+    r.check("S13", "gauge share of the pair coupling with computed masses (Debye m_D, m_W from stage I and the pair, axial coupling of W1, W2): computed; the net gauge exchange REPELS at this benchmark", ident && net13 < 0.0 && gd + net13 > 0.0,
+        format!("m_D = {:.4}, m_W = {:.4}, m_B = {:.4}; G_Z = {:.4}, G_W = {:.4}, G_B = {:.4}, net {:.4}; G_D + net = {:.4}; longitudinal contact (not added) {:.2}", md13, mw_tot, mb13, gz13, gw13, gb13, net13, gd + net13, contact));
+    r.val("m_D_derived", format!("{:.4}", md13));
+    r.val("m_W_total", format!("{:.4}", mw_tot));
+    r.val("m_B_total", format!("{:.4}", mb13));
+    r.val("G_Z_c", format!("{:.4}", gz13));
+    r.val("G_W_c", format!("{:.4}", gw13));
+    r.val("G_B_c", format!("{:.4}", gb13));
+    r.val("G_gauge_net", format!("{:.4}", net13));
+    r.val("G_D_plus_gauge", format!("{:.4}", gd + net13));
+    r.val("G_contact", format!("{:.2}", contact));
+    // S14 the zeugon-dominated window: at lower density the zeugon share grows (its screening mass falls with k_F)
+    // while the W1, W2 share saturates at -1/(2 f_W^2). Scan k_F (mu = sqrt(M^2 + k_F^2)), with m_W = m_W,stage1 and the
+    // B screening by the Fermi sea only (the pair parts of m_W and m_B, which reduce the repulsion, are left out, so the
+    // window found is conservative), and find k_F* where the net gauge share changes sign (bisection).
+    let net_at = |kfx: f64| { let mux = (p.m * p.m + kfx * kfx).sqrt(); let (a1, a2, a3, _, _) = shares(mux, kfx, mw1, 0.0); a1 + a2 + a3 };
+    let (mut lo, mut hi) = (1e-3, 0.1);
+    let bracket = net_at(lo) > 0.0 && net_at(hi) < 0.0;
+    for _ in 0..200 { let mid = (lo * hi).sqrt(); if net_at(mid) > 0.0 { lo = mid } else { hi = mid } }
+    let kfstar = (lo * hi).sqrt();
+    r.check("S14", "zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 1, g_N = 0.3)", bracket && net_at(0.5 * kfstar) > 0.0 && net_at(2.0 * kfstar) < 0.0,
+        format!("k_F* = {:.6}, mu* = {:.6}; net share at k_F*/2 = {:.3}, at 2 k_F* = {:.3}", kfstar, (p.m * p.m + kfstar * kfstar).sqrt(), net_at(0.5 * kfstar), net_at(2.0 * kfstar)));
+    r.val("kF_star", format!("{:.6}", kfstar));
+    r.val("mu_star", format!("{:.6}", (p.m * p.m + kfstar * kfstar).sqrt()));
 
     // curves for the figures
     let mut pot = String::from("Delta\tOmega_HS\tGamma_CJT\tE_KS0\tE_KSlam\n");

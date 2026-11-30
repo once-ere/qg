@@ -6,7 +6,8 @@
    X02 the HS potential at the gap equals the Rust value;
    X03 the CJT functional equals the HS potential at the gap and lies below it elsewhere (five points);
    X04 the 16 x 16 Nambu-Gorkov matrix has eigenvalues +-E_- and +-E_+, each four times (Eigenvalues, one momentum);
-   X05 figures written.
+   X05 figures written;
+   X06 the gauge share of the pair coupling with computed masses; X07 the window of low density where the zeugon dominates.
    Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
    (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
 
@@ -64,6 +65,25 @@ f3 = ListLinePlot[gsc, PlotStyle -> {blue, Thickness[0.006]}, PlotMarkers -> {Au
 Export["figures/superfluid_gap.pdf", f3]; Export["figures/superfluid_gap.png", f3, ImageResolution -> 200];
 check["X05 figures written", And @@ (FileExistsQ /@ {"figures/superfluid_potentials.pdf", "figures/superfluid_spectrum.pdf", "figures/superfluid_gap.pdf"}), "three figures"];
 
+(* X06, X07: the gauge share of the pair coupling with computed masses, and the zeugon-dominated window.
+   G = -g^2 q1 q2 <1/(q^2 + m^2)>_FS / 8 (two BCS channels, Delta_g = 2 Delta); Debye masses m^2 = g^2 sum q^2 mu k_F/pi^2;
+   W1, W2 couple axially: singlet spin sum 3 + k^2/m^2 = 2 (k^2+m^2)/(k^2+m^2)... i.e. Yukawa factor 2 plus a contact. *)
+vdsv = readTsv["data/vds.tsv"]; nv[k_] := ToExpression[StringReplace[vdsv[k], "e" -> "*10^"]];
+gI = num["g_I"]; gN = 3/10;
+avgFS[kx_, m_] := NIntegrate[1/(2 kx^2 (1 - c) + m^2), {c, -1, 1}, WorkingPrecision -> 20]/2/8;
+mWt = Sqrt[nv["m_W_stage1"]^2 + num["m_W_pair"]^2];
+mDx = Sqrt[gI^2 (1/2) mu kf/Pi^2]; mBx = Sqrt[num["m_B"]^2 + gN^2 2 mu kf/Pi^2];
+sp = {{0, 1/Sqrt[2], -1/Sqrt[2], 0}};
+spin = Table[(Conjugate[sp].KroneckerProduct[PauliMatrix[i], PauliMatrix[j]].Transpose[sp])[[1, 1]], {i, 3}, {j, 3}];
+kvv = {k1, k2, k3};
+axf = Simplify[-Sum[spin[[i, j]] (KroneckerDelta[i, j] + kvv[[i]] kvv[[j]]/mm2), {i, 3}, {j, 3}]];
+gz6 = gI^2/4 avgFS[kf, mDx]; gw6 = -2 gI^2/4 2 avgFS[kf, mWt]; gb6 = -gN^2 avgFS[kf, mBx];
+check["X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye masses, NIntegrate) agrees with Rust",
+  Simplify[axf - (3 + (k1^2 + k2^2 + k3^2)/mm2)] === 0 && Max[Abs[{gz6 - num["G_Z_c"], gw6 - num["G_W_c"], gb6 - num["G_B_c"], mDx - num["m_D_derived"]}]] < 2*^-4 && gz6 + gw6 + gb6 < 0,
+  "G_Z = " <> ToString[N[gz6, 5]] <> ", G_W = " <> ToString[N[gw6, 5]] <> ", G_B = " <> ToString[N[gb6, 5]] <> ", net " <> ToString[N[gz6 + gw6 + gb6, 5]]];
+netW[x_?NumericQ] := Module[{mux = Sqrt[mm^2 + x^2]}, gI^2/4 avgFS[x, Sqrt[gI^2 (1/2) mux x/Pi^2]] - gI^2 avgFS[x, nv["m_W_stage1"]] - gN^2 avgFS[x, Sqrt[gN^2 2 mux x/Pi^2]]];
+ksW = Exp[lk /. FindRoot[netW[Exp[lk]] == 0, {lk, Log[0.005], Log[0.05]}, Method -> "Brent", WorkingPrecision -> 20]];
+check["X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust", Abs[ksW/num["kF_star"] - 1] < 10^-4, "k_F* = " <> ToString[N[ksW, 6]]];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];

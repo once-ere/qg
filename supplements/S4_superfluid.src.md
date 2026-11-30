@@ -106,22 +106,58 @@ quartic correction weakens the pairing, as the figure shows.
 
 # 6. The zeugon in the pairing
 
-The exchange of a vector boson of mass $m_V$ between two dark spinors with charges $q_1,q_2$ gives the potential
-$g^2q_1q_2e^{-m_Vr}/(4\pi r)$; averaged over the directions on the Fermi surface (the s-wave part that acts in the
-pair channel) it gives a contact strength $-g^2q_1q_2\,\frac{1}{8k_F^2}\ln\big(1+4k_F^2/m_V^2\big)$ (positive means
-attractive). For the $\mathrm{u}$-$\mathrm{d}$ pair:
+**From a potential to a contact strength.** The exchange of a vector boson of mass $m_V$ between two dark spinors with
+charges $q_1,q_2$ gives the static potential $g^2q_1q_2e^{-m_Vr}/(4\pi r)$, whose Fourier transform is
+$V(q)=g^2q_1q_2/(q^2+m_V^2)$. In the s-wave pair channel it acts with the BCS strength $\lambda=-\langle V\rangle$, the average
+over the Fermi surface, $\langle 1/(q^2+m_V^2)\rangle=\ln(1+4k_F^2/m_V^2)/(4k_F^2)$ (two points of the Fermi surface at angle
+$\theta$ are separated by $q^2=2k_F^2(1-\cos\theta)$). The potential $\Omega_{\rm HS}=\Delta_g^2/(4G)-2\sum_k(E-\xi)+\dots$
+(with $\Delta_g=2\Delta$) is that of two standard BCS channels ($\mathrm u\!\uparrow\mathrm d\!\downarrow$ and
+$\mathrm u\!\downarrow\mathrm d\!\uparrow$), $2[\Delta_g^2/\lambda-\sum_k(E-\xi)]$, when $\lambda=8G$. Hence the contact
+strength (positive means attractive)
+$$G_V=-\frac{g^2q_1q_2}{32k_F^2}\ln\Big(1+\frac{4k_F^2}{m_V^2}\Big).$$
+(An earlier version of this document had $1/(8k_F^2)$ in place of $1/(32k_F^2)$; the factor 4 is corrected here, and all
+numbers below are computed with the corrected formula.)
+
+**First estimate, with assumed masses.** For the $\mathrm{u}$-$\mathrm{d}$ pair:
 
 * the zeugon ($T_3$: $q_1q_2=-\tfrac14$) attracts, $G_Z$={{value: data/superfluid.tsv : G_Z}} (with $g_{\rm I}$={{value: data/superfluid.tsv : g_I}}
-  and a screening mass $m_D$={{value: data/superfluid.tsv : m_D}} that the medium gives to the static zeugon field);
-* $W^1$, $W^2$ ($q_1q_2=+\tfrac14$ each) repel, $G_W$={{value: data/superfluid.tsv : G_W}} (mass $m_W$={{value: data/superfluid.tsv : m_W_assumed}});
+  and an assumed screening mass $m_D$={{value: data/superfluid.tsv : m_D}});
+* $W^1$, $W^2$ ($q_1q_2=+\tfrac14$ each) repel, $G_W$={{value: data/superfluid.tsv : G_W}} (assumed mass $m_W$={{value: data/superfluid.tsv : m_W_assumed}});
 * the fermion-number boson ($q_1q_2=+1$) repels, $G_B$={{value: data/superfluid.tsv : G_B}}.
 
-**The zeugon is the only gauge boson that attracts the two dark spinors of the pair.** In this benchmark the pair
-strength is $G=G_D+G_Z$={{value: data/superfluid.tsv : G}} with $G_D$={{value: data/superfluid.tsv : G_D}} from Vds:
-the zeugon supplies about one sixth of the attraction, and the repulsion of the other vectors, with the masses
-chosen, nearly cancels it. Whether the zeugon alone could bind the pairs depends on the masses of the other vectors,
-which part 2 computes from the second breaking; with the numbers here, **the pairing is driven by Vds, and the zeugon
-helps but does not dominate.** The values of $g_{\rm I}$, $m_D$, $m_W$ are model inputs, stated as such.
+The benchmark of Section 7 uses $G=G_D+G_Z$={{value: data/superfluid.tsv : G}} with $G_D$={{value: data/superfluid.tsv : G_D}}
+from Vds. **The zeugon is the only gauge boson that attracts the two dark spinors of the pair.**
+
+**Second estimate, with computed masses.** The masses need not be assumed:
+
+* the static zeugon field is screened by the Fermi sea (Debye screening): $m_D^2=g_{\rm I}^2\sum_f t_{3,f}^2\,dn_f/d\mu$ with
+  $dn_f/d\mu=\mu k_F/\pi^2$ for each Dirac field, so $m_D^2=g_{\rm I}^2\mu k_F/(2\pi^2)$, $m_D$={{value: data/superfluid.tsv : m_D_derived}};
+* $W^1$, $W^2$ have the mass of the first breaking (computed in the document on field theory) plus the pair contribution
+  of the pair condensate (its Meissner effect, $m_{W,\rm pair}$={{value: data/superfluid.tsv : m_W_pair}}, from the stiffness of
+  the condensate under a twist, computed by the same programs): $m_W^2=m_{W,\rm I}^2+m_{W,\rm pair}^2$, $m_W$={{value: data/superfluid.tsv : m_W_total}};
+* the fermion-number boson ($g_N=0.3$, pair part $m_{B,\rm pair}$={{value: data/superfluid.tsv : m_B}}): $m_B^2=m_{B,\rm pair}^2+2g_N^2\mu k_F/\pi^2$, $m_B$={{value: data/superfluid.tsv : m_B_total}}.
+
+**The axial coupling of $W^1$, $W^2$.** In the variables $\chi$ of ordinary mass, $W^1$ and $W^2$ couple to the **axial**
+currents $\mp\bar\chi\gamma^\mu\gamma_5\tau_{2,1}\chi$, whose static part is the spin $\vec\Sigma$. For the spin-zero pair,
+$\langle\Sigma_1^i\Sigma_2^j\rangle=-\delta^{ij}$, and the exchange of a massive vector (propagator
+$(\delta_{ij}+k_ik_j/m^2)/(k^2+m^2)$) gives
+$$V(k)=g_{\rm I}^2\,(t\cdot t)\,\frac{3+k^2/m_W^2}{k^2+m_W^2}=g_{\rm I}^2(t\cdot t)\frac{2}{k^2+m_W^2}+\frac{t\cdot t}{f_W^2},$$
+with $m_W^2=g_{\rm I}^2f_W^2$: a Yukawa part **twice** as strong as for a vector coupling, and a **contact** part from the
+longitudinal polarization, i.e. from the exchange of the absorbed Goldstone mode. With these:
+$G_Z$={{value: data/superfluid.tsv : G_Z_c}}, $G_W$={{value: data/superfluid.tsv : G_W_c}}, $G_B$={{value: data/superfluid.tsv : G_B_c}};
+the gauge bosons together give {{value: data/superfluid.tsv : G_gauge_net}}: **at this benchmark the net gauge exchange
+repels**, and the pairing ($G_D$ plus the gauge share = {{value: data/superfluid.tsv : G_D_plus_gauge}}, still attractive)
+is driven by Vds. The contact part, {{value: data/superfluid.tsv : G_contact}} in the same units, is **not** added: in this
+model the absorbed Goldstone mode is itself the resummed four-fermion term of Vds, so adding its exchange would count
+Vds twice. This is an open point, not a result.
+
+**A window where the zeugon dominates.** At lower density the zeugon share grows, because its screening mass falls with
+$k_F$ and the Fermi-surface average approaches $\ln(4k_F^2/m_D^2)/(32k_F^2)$, while the share of $W^1$, $W^2$ approaches
+the constant $-1/(16f_W^2)$. With the stage-I mass of $W^1$, $W^2$ and the Debye screening of the fermion-number boson
+alone (the pair contributions, which would reduce the repulsion, are left out, so the estimate is conservative), the net
+gauge share attracts for $k_F<k_F^*$={{value: data/superfluid.tsv : kF_star}}$\,\Lambda$, i.e. $\mu<\mu^*$={{value: data/superfluid.tsv : mu_star}}$\,\Lambda$.
+In that dilute window the zeugon mediates the pairing, as the hypothesis requires; the gap there is exponentially small
+and is not yet computed.
 
 # 7. Results: ground state, first excited state, gap
 
@@ -194,6 +230,9 @@ of $\mu$, $\Lambda$ and the couplings that cosmology would require.
 | $\lambda$ | quartic correction of the KS exchange-correlation functional |
 | $\Omega_0$ | energy density of the ground state relative to the unpaired gas |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
+| $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
+| $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |
+| $\vec\Sigma$, $\Sigma^i$, $t\cdot t$, $f_W$, $k_F^*$, $\mu^*$ | spin, isospin factor, decay constant of the first breaking, edge of the zeugon-dominated window |
 
 # References
 
