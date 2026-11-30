@@ -1,0 +1,8 @@
+check_vds.wls: the stage-I potential of Vds (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
+W01 closed form of I(M): PASS (symbolic at five values)
+W02 critical coupling G_c = Pi^2/N_I: PASS (G_c = 4.93480220054)
+W03 gap root M0: PASS (M0 = 0.365604394550)
+W04 minimum with m = 0.02: PASS (sigma0 = 0.0400000000000, pi0 = 0.360647436306)
+W05 end of the pseudoscalar phase at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.121868131517)
+W06 figures written: PASS (figures/vds_axes, figures/vds_contour)
+verdict: 6 of 6 checks pass: ALL PASS

@@ -1,0 +1,8 @@
+[package]
+name = "qg_vds"
+version = "0.1.0"
+edition = "2021"
+description = "Field equations of the dark spinor (Grassmann checks) and the stage-I effective potential of Vds"
+license = "GPL-3.0"
+
+[dependencies]

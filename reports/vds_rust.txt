@@ -1,0 +1,11 @@
+qg_vds: field equations (Grassmann) and the stage-I potential of Vds
+A01 d/d(bar psi) (bar psi psi)^2 = 2 (bar psi psi) psi: PASS (8 components, exact Grassmann algebra)
+A02 d/d(bar psi) (bar psi i g5 psi)^2 = 2 (bar psi i g5 psi) (i g5 psi): PASS (8 components)
+A03 d/d(bar psi) (Phi^dagger Phi) = 2 (A bar psi^T) Phi for the pair (C g5) x (i s2 s3): PASS (A antisymmetric: true)
+A04 psi^T((C g5) x i s2 s3)psi = -2 psi_u^T (C g5) psi_d; psi^T (C x i s2) psi = 0: PASS (spin-zero pairs are isospin triplets)
+B01 closed forms of I(M) and J(M) agree with Simpson quadrature: PASS (largest difference 7.98e-17)
+B02 critical coupling G_c = pi^2/(N_I Lambda^2); no non-zero root below it: PASS (G_c Lambda^2 = 4.9348022005)
+B03 m = 0, G_P > G_c > G_S: minimum on the pi axis, V < 0, origin a maximum along pi: PASS (pi0 = M0 = 0.3656043945, V_min = -4.581435e-4, V_ss = 0.042217, V_pp = 0.021453, V_pp(origin) = -0.016887)
+B04 m = 0.02: Newton minimum keeps pi0 != 0 and is a minimum: PASS (sigma0 = 0.0400000000, pi0 = 0.3606474363, M = 0.3656043945, V = -5.088041e-4)
+B05 with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S): PASS (V(sigma axis) = -4.581435e-4 < V(pi axis) = 0.000000e0)
+verdict: 9 of 9 checks pass: ALL PASS
