@@ -10,5 +10,5 @@ S07 mu > M: a gap exists even for weak attraction (Cooper); vacuum (mu = 0): non
 S09 Z_t = sum_k(1/E_-^3 + 1/E_+^3) equals -(d^2 Omega/d mu^2)/(8 Delta0^2): PASS (closed form 0.897143, finite difference 0.897143)
 S10 Z_s from the twisted condensate: positive (the uniform state is stable) and consistent at two twists: PASS (Z_s(q=0.01) = 0.321011, Z_s(q=0.02) = 0.320857, extrapolated 0.321062)
 S11 phase-mode speed sqrt(Z_s/Z_t) is below 1 (causal); the weak-coupling value v_F/sqrt(3) is printed for reference only (this benchmark is not weakly coupled): PASS (v_s = 0.598224, v_F/sqrt(3) = 0.457786)
-S12 second Higgs mechanism: W1 = W2 and B massive, zeugon massless; amplitude mode frequency: PASS (m_W1 = m_W2 = 0.072546, m_B = 0.043528, m_zeugon = 0, omega_A = 0.362129 (2.000 x the gap))
+S12 pair contributions to the masses: W1 = W2 (adds to the stage-I mass) and B (second Higgs mechanism), zeugon massless; amplitude mode: PASS (m_W1 = m_W2 = 0.072546, m_B = 0.043528, m_zeugon = 0, omega_A = 0.362129 (2.000 x the gap))
 verdict: 12 of 12 checks pass: ALL PASS

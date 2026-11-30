@@ -113,7 +113,7 @@ attractive). For the $\mathrm{u}$-$\mathrm{d}$ pair:
 
 * the zeugon ($T_3$: $q_1q_2=-\tfrac14$) attracts, $G_Z$={{value: data/superfluid.tsv : G_Z}} (with $g_{\rm I}$={{value: data/superfluid.tsv : g_I}}
   and a screening mass $m_D$={{value: data/superfluid.tsv : m_D}} that the medium gives to the static zeugon field);
-* $W^1$, $W^2$ ($q_1q_2=+\tfrac14$ each) repel, $G_W$={{value: data/superfluid.tsv : G_W}} (mass $m_W$={{value: data/superfluid.tsv : m_W}});
+* $W^1$, $W^2$ ($q_1q_2=+\tfrac14$ each) repel, $G_W$={{value: data/superfluid.tsv : G_W}} (mass $m_W$={{value: data/superfluid.tsv : m_W_assumed}});
 * the fermion-number boson ($q_1q_2=+1$) repels, $G_B$={{value: data/superfluid.tsv : G_B}}.
 
 **The zeugon is the only gauge boson that attracts the two dark spinors of the pair.** In this benchmark the pair

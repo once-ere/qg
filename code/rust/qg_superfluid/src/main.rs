@@ -217,7 +217,7 @@ fn main() {
     r.val("G", format!("{:.6}", g));
     r.val("g_I", format!("{}", gi));
     r.val("m_D", format!("{}", md));
-    r.val("m_W", format!("{}", mw));
+    r.val("m_W_assumed", format!("{}", mw));
     r.check("S08", "zeugon exchange attracts (G_Z > 0); W1, W2 and B exchanges repel", gz > 0.0 && gw < 0.0 && gb < 0.0,
         format!("G_Z = {:.5}, G_W = {:.5}, G_B = {:.5} (g_I = {}, m_D = {}, m_W = {}, g_N = {}, m_B = {})", gz, gw, gb, gi, md, mw, gn, mb));
     // S03
@@ -333,9 +333,9 @@ fn main() {
     let omega_a = (vpp / (2.0 * zt)).sqrt();
     let m_w = (2.0 * zs * gi * gi * d0 * d0).sqrt();
     let m_b = (2.0 * zs * (2.0 * gn) * (2.0 * gn) * d0 * d0).sqrt();
-    r.check("S12", "second Higgs mechanism: W1 = W2 and B massive, zeugon massless; amplitude mode frequency", m_w > 0.0 && m_b > 0.0 && omega_a > 0.0,
+    r.check("S12", "pair contributions to the masses: W1 = W2 (adds to the stage-I mass) and B (second Higgs mechanism), zeugon massless; amplitude mode", m_w > 0.0 && m_b > 0.0 && omega_a > 0.0,
         format!("m_W1 = m_W2 = {:.6}, m_B = {:.6}, m_zeugon = 0, omega_A = {:.6} ({:.3} x the gap)", m_w, m_b, omega_a, omega_a / (2.0 * d0)));
-    r.val("m_W", format!("{:.6}", m_w));
+    r.val("m_W_pair", format!("{:.6}", m_w));
     r.val("m_B", format!("{:.6}", m_b));
     r.val("omega_A", format!("{:.6}", omega_a));
     r.val("omega_A_over_gap", format!("{:.4}", omega_a / (2.0 * d0)));
