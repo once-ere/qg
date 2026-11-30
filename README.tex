@@ -1,0 +1,290 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% doc_header.tex: the LaTeX preamble of every document of PROJECT qg (Toward Quantum Gravity).
+% It is given to pandoc with --include-in-header by code/scripts/build_doc.py; it is not a document of its own.
+%
+% What it sets:
+%   * the page (letter paper, margins of 2.2 cm) and a running head with the name of the project;
+%   * program reports and source code: printed verbatim in a small monospaced font (DejaVu Sans Mono, scaled to the
+%     height of the small letters of the text, because it also has the Greek letters that some listings quote); a
+%     line that is still too long is broken instead of running into the margin;
+%   * tables: a smaller font and more room between the rows; long tables continue on the next page;
+%   * figures stay where the text puts them;
+%   * line breaking: TeX may stretch the spaces of a line a little more than usual, so that no line of text
+%     sticks out into the margin;
+%   * the italic capital gamma \varGamma: the package amsmath makes it a character of a font of the older kind,
+%     which can carry no accent in the mathematical font of these documents (XeLaTeX stops with an internal error
+%     at \hat\varGamma); here it is the italic capital gamma of the mathematical font itself.
+\usepackage[letterpaper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{etoolbox}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\AtBeginEnvironment{longtable}{\footnotesize\renewcommand{\arraystretch}{1.3}}
+\usepackage{fvextra}
+% On macOS, Core Text may not see the DejaVu fonts supplied by TeX Live.
+\IfFontExistsTF{DejaVu Sans Mono}{%
+  \setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]%
+}{%
+  \setmonofont{DejaVuSansMono}[
+    Extension=.ttf, UprightFont=*, BoldFont=*-Bold,
+    ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique,
+    Scale=MatchLowercase
+  ]%
+}
+\usepackage{graphicx}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PROJECT QuantumGravity}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\AtBeginDocument{\tolerance=3000 \emergencystretch=6em \hbadness=3000 \vbadness=10000}
+% A matrix may have up to 16 columns (the 8 x 8 and 6 x 6 matrices of the text need it).
+\setcounter{MaxMatrixCols}{16}
+% The italic capital gamma, as a character of the mathematical font (see above).
+\AtBeginDocument{\renewcommand{\varGamma}{{\symit{\Gamma}}}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={PROJECT QuantumGravity{,} repository qg: Toward Quantum Gravity},
+  pdfauthor={Patrick Lee Nash, Ph.D.~(PROJECT QuantumGravity)},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{PROJECT QuantumGravity, repository qg: Toward Quantum Gravity}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{README: what the project is, its folders, its documents, and
+how to build and run them}
+\author{Patrick Lee Nash, Ph.D.~(PROJECT QuantumGravity)}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{1. What this project is}\label{what-this-project-is}
+
+This repository holds a research project in theoretical physics. It
+studies one hypothesis:
+
+\begin{quote}
+A field of fermions on space-time, called the \textbf{dark spinor}, can
+form pairs of total spin zero; the pairs can condense into a superfluid
+(a state in which a macroscopic number of pairs share one quantum
+state); and this superfluid, or the massive particles that appear when
+it forms, can be the dark matter or the dark energy of the universe, or
+both.
+\end{quote}
+
+The words in this statement are defined in the documents of the project,
+each of which is complete in itself. In brief, for a reader of this
+README only:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{space-time} here is M31, the flat four-dimensional space-time
+  with three space directions and one time direction, built from the
+  algebra of the complexified quaternions (the documents define it in
+  full);
+\item
+  a \textbf{fermion} is a particle that obeys the Pauli exclusion
+  principle; its quantum field is built from operators that anticommute
+  (Grassmann-valued operators);
+\item
+  a \textbf{gauge group} is a group of transformations that may be
+  chosen independently at every point of space-time; requiring that the
+  laws of physics do not change under it forces the existence of
+  \textbf{gauge bosons} (force carriers);
+\item
+  the gauge boson that attracts the two dark spinors of a pair is called
+  the \textbf{zeugon}, from the Greek word zeugos, ``a yoked pair''.
+\end{itemize}
+
+The work is organized as items {[}1{]} to {[}8{]} of the author's task
+(the task record of the project states each item in full): the dark
+spinor; its gauge group, the product of a compact group named cg and a
+non-compact group named ncg that contains the Poincare group; a
+self-interaction named Vds with spontaneous symmetry breaking; the
+pairing and the condensation of the dark spinor computed by three
+methods (Cornwall-Jackiw-Tomboulis, Hubbard-Stratonovich, Kohn-Sham);
+the effective Lagrangians and the effective potential of the superfluid;
+the coupling to gravitation after E. A. Lord's gauge theory of
+gravitation (1971); the identifications of dark matter and dark energy;
+and the research article ``Toward Quantum Gravity'' for Physical Review
+D.
+
+\section{2. Folders}\label{folders}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+folder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+what it holds
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{provenance/} & the task record (every decision, deviation and
+error, with times) and, later, the MASTER provenance of the symbols with
+its registry \\
+\texttt{supplements/} & the supplementary documents, each complete in
+itself \\
+\texttt{paper/} & the research article, the cover letter and the
+submission information \\
+\texttt{code/rust/} & the exact programs, in the Rust language (standard
+library only) \\
+\texttt{code/python/} & the independent checks, in Python 3 (standard
+library only) \\
+\texttt{code/wolfram/} & the checks in the Wolfram Language, run with
+WolframScript on the author's computer \\
+\texttt{code/scripts/} & the scripts that build the documents \\
+\texttt{data/}, \texttt{reports/}, \texttt{figures/} & the outputs of
+the programs: named values, reports with their verdicts, figures \\
+\end{longtable}
+}
+
+Every document exists in three formats: Markdown (\texttt{.md}), LaTeX
+(\texttt{.tex}) and PDF (\texttt{.pdf}). Where a file
+\texttt{NAME.src.md} exists, it is the source: \texttt{NAME.md} is
+assembled from it by replacing each placeholder by the output of a
+program, so that no computed number is typed by hand.
+
+\section{3. Documents}\label{documents}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+document
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+files
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+state
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+README & \texttt{README.md}, \texttt{.tex}, \texttt{.pdf} & this file \\
+Task record & \texttt{provenance/P0\_task\_record.md}, \texttt{.tex},
+\texttt{.pdf} & started 29 November 2026 \\
+S1: The gauge group cg x ncg of the dark spinor, and its breaking &
+\texttt{supplements/S1\_gauge\_group.md}, \texttt{.tex}, \texttt{.pdf} &
+29 November 2026; programs \texttt{code/rust/qg\_group},
+\texttt{code/python/check\_group.py},
+\texttt{code/wolfram/check\_group.wls}; reports
+\texttt{reports/group\_*.txt}; values \texttt{data/group.tsv} \\
+\end{longtable}
+}
+
+The list grows with every delivery; the task record says what each
+delivery holds.
+
+\section{4. How to build the
+documents}\label{how-to-build-the-documents}
+
+Needed: Python 3.9 or later (standard library only), pandoc 3.x, and
+XeLaTeX (TeX Live 2023 or later) with the REVTeX 4.2 class for the
+article. From the top folder of the repository:
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
+python3 code/scripts/build_doc.py README provenance/P0_task_record
+python3 code/scripts/build_doc.py --all
+\end{Verbatim}
+
+The script assembles each \texttt{.md}, converts it to \texttt{.tex}
+with pandoc, typesets the \texttt{.pdf} with XeLaTeX, and stops with an
+error if the log reports an error, a line that runs into the margin, an
+undefined reference or a missing character.
+
+\section{5. How to run the programs}\label{how-to-run-the-programs}
+
+Each program is described, with the command that compiles and runs it,
+in the document that uses its results and in the task record. The Rust
+programs need Cargo (Rust 1.70 or later); the Python checks need Python
+3.9 or later; the Wolfram Language checks need WolframScript 14 or
+later.
+
+\section{6. License}\label{license}
+
+GNU General Public License, version 3 (the file \texttt{LICENSE}).
+
+\end{document}

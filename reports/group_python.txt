@@ -1,0 +1,9 @@
+check_group.py: independent check of the gauge group (vector route, so(4,2))
+V01 so(4,2): dimension 15, trace form (8 positive, 7 negative): PASS (rank 15, inertia (8, 7))
+V02 stabilizer of a null vector is the Poincare algebra (dimension 10, 4 commuting translations): PASS (dimension 10, translations found 4, commute True)
+V03 so(4,2) stabilizers: e4, e5, e4+e5 -> 10; e4 + i lam e5 -> 6 (Lorentz): PASS (e4: 10, e5: 10, e4+e5: 10, e4+i e5: 6, e4+2i e5: 6)
+V04 unbroken dimensions with su(2) x u(1): PASS (found [11, 11, 11, 7, 7, 7])
+V05 isospin charge products in the T3 = 0 triplet pair: PASS (<t1 t1> = <t2 t2> = 1/4, <t3 t3> = -1/4)
+V06 Grassmann pairs: antisym x sym survives, antisym x antisym vanishes: PASS (surviving monomials 4 and 0)
+V07 UNK: rotation by pi about isospin axis 1 times the phase i keeps the condensate and reverses T3: PASS (keeps True, reverses T3 True)
+verdict: 7 of 7 checks pass: ALL PASS

@@ -1,0 +1,112 @@
+---
+title: "Task record (provenance P0) of PROJECT QuantumGravity, repository qg"
+subtitle: "The author's task in plain words; every decision, deviation and error, with the time read from the clock"
+author: "PROJECT QuantumGravity"
+date: "started 29 November 2026"
+---
+
+# 1. What this record is
+
+This record is the provenance of the whole project: it states the author's task, and records, for every delivery, what
+was done, why, what was checked, and every error found and how it was repaired. Every time in it was read from the
+clock of the author's computer, in Pacific Standard Time (PST, which is UTC minus 8 hours).
+
+# 2. The task, in plain words
+
+The author (Patrick Lee Nash, Ph.D.) asked on 29 November 2026 for the following, items [1] to [8]; short quotations are
+the author's words.
+
+* **[1] The dark spinor.** Define on M31 (the flat space-time with three space directions and one time direction) a
+  spinor field called the "dark spinor": a quantized fermion field with 4 spinor components, each component a
+  complex-valued Grassmann (anticommuting) operator; massive ("although the mass may be set to 0") and
+  self-interacting.
+* **[2] The gauge group.** A gauge group under which the dark spinor transforms, the direct product of a compact Lie
+  group named cg and a "non-unitary non-compact Lie group" named ncg "that contains the Poincare group" (the Poincare
+  group is the group of the translations and the Lorentz transformations of M31).
+* **[3] The self-interaction and its symmetry breaking.** Find cg, ncg and a potential Vds for the dark spinor, with
+  quadratic and quartic terms, that exhibits spontaneous symmetry breaking: the gauge group must break to
+  SL(2,C) x UNK x U(1)_custodial, where UNK is a group to be determined and U(1)_custodial is a custodial symmetry
+  that protects the mass of a spin-1 gauge boson that appears through a Higgs mechanism. The new gauge boson must
+  mediate the pairing of two dark spinors and their condensation to a spin-zero (S = 0) boson field, "the superfluid
+  solution". It is named the zeugon.
+* **[4] Three methods.** Describe the condensation, mediated by the zeugon, by the method of Cornwall, Jackiw and
+  Tomboulis (CJT; Phys. Rev. D 10, 2428 (1974)), by the Hubbard-Stratonovich (HS) transformation, and by the
+  Kohn-Sham (KS) method of density functional theory; compute the ground state, the first excited state and the gap.
+* **[5] Effective field equations and Lagrangians.** Change the potential (and the parameters of HS and the potential of
+  KS) until all three methods admit the superfluid solution; then define the effective Lagrangians of the three
+  methods, split each into a kinetic and a potential part, compute them in the Wolfram Language, in Rust and in Python,
+  with figures. The Wolfram programs must run with WolframScript and Wolfram on the author's computer.
+* **[6] The effective potential Veff.** Identify the effective potential of the superfluid solution; it must also show
+  spontaneous symmetry breaking; break the symmetry, find the vectors that become massive through a second Higgs
+  mechanism, the evolution of the superfluid solution, the surviving symmetry group, and all identifications of dark
+  matter and dark energy with the fields that become massive.
+* **[7] Lord's paper.** Read E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423
+  (1971) (the author's copy; it is copyrighted and is never committed); write the document "Lord's gauge theory of
+  gravitation, read and understood"; check every equation of its Section 4 with programs; associate Lord's group of
+  the changes of representation of the Dirac matrices with the SL(2,C) of the gauge group; couple the dark spinor to
+  gravitation (covariant derivative, curved space-time, energy-momentum tensor, Einstein's equations, the flat
+  Friedmann-Lemaitre-Robertson-Walker universe and one static example, torsion).
+* **[8] The article.** The research article "Toward Quantum Gravity" for Physical Review D (REVTeX 4.2, two columns,
+  table of contents), with appendices "Definitions" and "Symbols", worked examples of every technical object,
+  generous supplementary documents, figures, a Data Availability statement, a cover letter and a file of submission
+  information. Never log in to the server of the American Physical Society and never submit anything.
+
+The rules of the author that bind every file (the author's "HARD RULES"): write for clever first-year Ph.D. students
+who do not know the solution; never lie and never take shortcuts; every document in Markdown, LaTeX and PDF; every
+file complete in itself (no file refers the reader to another, the README excepted); push every completed object at
+once; commented source code for every computed value, executed as a check; one meaning for every symbol.
+
+# 3. Decisions
+
+| no. | time (PST) | decision | reason |
+|:--|:--|:------|:------|
+| D1 | 29 Nov 2026, 18:50 | The project lives in the folder qg on the author's computer, with the repository `https://github.com/once-ere/qg.git` (branch main), which held one commit (the license) | the author named the repository on 29 Nov 2026 |
+| D2 | 29 Nov 2026, 18:50 | Every file that was in the folder before this record (notebooks, published papers as PDF, the author's private text files, the author's `.gitignore`, and the earlier context files) is an input of the author: it is listed in the local exclusion file of git and is never committed | the author's rule on input files; Lord's paper is copyrighted |
+| D3 | 29 Nov 2026, 18:50 | The checksum SHA-256 of the author's copy of Lord's paper was computed and equals the value that the author gave (printed below the table) | the author asked for this check |
+
+| D4 | 29 Nov 2026, 19:01 | ncg = SU(2,2), the group of $4\times4$ complex matrices of determinant 1 that keep the form $\bar\psi\psi$; it acts on the 4 Dirac components, is not compact, and contains the (double cover of the identity component of the) Poincare group | the smallest simple group acting on 4-component spinors that contains the Poincare group; the earlier choice Spin(3,3) of the author's previous revision does not contain it |
+| D5 | 29 Nov 2026, 19:01 | cg = SU(2)_I x U(1)_N; the dark spinor is an isodoublet of 4-component Dirac fields | with one Dirac field no compact U(1) survives any pair condensate; open question Q-A1 to the author |
+| D6 | 29 Nov 2026, 19:01 | The condensate is the spin-zero isotriplet pair $(C+iC\gamma_5)\otimes i\sigma_2\sigma_3$; it breaks $G$ to SL(2,C) x (U(1)_T3 x| Z2): UNK = Z2 | exact computation by three programs |
+| D7 | 29 Nov 2026, 19:01 | U(1)_custodial = U(1)_T3, whose gauge boson (the zeugon) is the only attractive exchange in the pair and stays massless | reading of "protects the mass" as "holds it at zero"; open question Q-A2 to the author |
+| D8 | 29 Nov 2026, 19:01 | The reflections of O(3,1) act as discrete symmetries, not as gauge transformations; "cg $\rtimes$ ncg ... direct product" is read as the direct product | a gauge group acts through its Lie algebra; the two factors commute |
+
+**Open questions to the author** (put to the author in the thread on 29 Nov 2026 at about 19:00 PST; work continues
+with the recommended answers): Q-A1, is an isodoublet of 4-component Dirac fields acceptable as the dark spinor?
+Q-A2, is the zeugon meant to be massless (held at zero by U(1)_custodial) or massive? Q-A3, confirm ncg = SU(2,2)
+(alternative: the Poincare group alone in the same 4-component representation).
+
+The checksum of D3: `c928b11e5721bb37093f9b19b19e8e9d`
+`4a743fcd3f8f4779e804845fcaff2275` (one string of 64 hexadecimal digits, printed in two halves).
+
+# 4. Deliveries
+
+## Q1. Stage 0 (29 November 2026, 18:50 PST)
+
+The repository, the exclusions, the README and this task record; the scripts that build the documents. Checks: every
+document built with no error and no line in the margin; no input file of the author is staged.
+
+**Not yet made:** everything else of items [1] to [8].
+
+## Q2. The gauge group cg x ncg (29 November 2026, 19:01 PST)
+
+The supplementary document S1 "The gauge group cg x ncg of the dark spinor, and its breaking to SL(2,C) x UNK x
+U(1)_custodial" (.md, .tex, .pdf) and its three programs: the Rust program `qg_group` (14 checks, exact rational
+arithmetic), the independent Python check `check_group.py` (7 checks, through the six-dimensional vectors of
+so(4,2) instead of spinors), and the Wolfram Language script `check_group.wls` (11 checks), run with WolframScript
+15.0.1 on the author's computer. Results: SU(2,2) has dimension 15, keeps $\bar\psi\psi$, contains the Poincare
+algebra; the trace form has 8 positive and 7 negative directions (not compact), cg is compact; of six spin-zero
+condensates, $(C+iC\gamma_5)\otimes i\sigma_2\sigma_3$ leaves exactly the 6 Lorentz generators and $T_3$, plus the
+discrete element $g=i(\mathbb 1_4\otimes i\sigma_1)$ with $g^2=\mathbb 1$; in the $T_3=0$ pair only the $T_3$ boson
+attracts.
+
+**Checks at this delivery:** the three programs end with ALL PASS (Rust 14 of 14, Python 7 of 7, Wolfram 11 of 11);
+the document built with no error and no line in the margin; its pages were looked at.
+
+**Not yet made:** Vds and its symmetry breaking; the dynamics of the non-compact gauge fields; that the unbroken group
+has no further discrete elements; the registry of the symbols.
+
+# 5. Errors and their repair
+
+| no. | time (PST) | error | how found | repair |
+|:--|:--|:------|:------|:------|
+| E1 | 29 Nov 2026, 18:59 | The first version of check G14 (Rust) and W11 (Wolfram) claimed $g^2=-\mathbb 1$ for $g=i(\mathbb 1_4\otimes i\sigma_1)$; in fact $g=-(\mathbb 1_4\otimes\sigma_1)$ and $g^2=+\mathbb 1$ | both programs reported FAIL on that part of the check | the statement was corrected to $g^2=+\mathbb 1$ ($g$ generates a group $\mathbb Z_2$) in the programs and the document; all checks pass |

@@ -1,0 +1,8 @@
+[package]
+name = "qg_group"
+version = "0.1.0"
+edition = "2021"
+description = "Exact checks of the gauge group cg x ncg = (SU(2) x U(1)) x SU(2,2) of the dark spinor"
+license = "GPL-3.0"
+
+[dependencies]

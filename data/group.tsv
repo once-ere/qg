@@ -1,0 +1,15 @@
+dim_ncg	15
+dim_poincare	10
+ncg_positive	8
+ncg_negative	7
+dim_cg_ncg	19
+unbroken_case1	11
+unbroken_case2	11
+unbroken_case3	11
+unbroken_case4	7
+unbroken_case5	7
+unbroken_case6	7
+dim_unbroken	7
+dim_broken	12
+t1t1	1/4
+t3t3	-1/4

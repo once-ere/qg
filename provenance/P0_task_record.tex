@@ -1,0 +1,381 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% doc_header.tex: the LaTeX preamble of every document of PROJECT qg (Toward Quantum Gravity).
+% It is given to pandoc with --include-in-header by code/scripts/build_doc.py; it is not a document of its own.
+%
+% What it sets:
+%   * the page (letter paper, margins of 2.2 cm) and a running head with the name of the project;
+%   * program reports and source code: printed verbatim in a small monospaced font (DejaVu Sans Mono, scaled to the
+%     height of the small letters of the text, because it also has the Greek letters that some listings quote); a
+%     line that is still too long is broken instead of running into the margin;
+%   * tables: a smaller font and more room between the rows; long tables continue on the next page;
+%   * figures stay where the text puts them;
+%   * line breaking: TeX may stretch the spaces of a line a little more than usual, so that no line of text
+%     sticks out into the margin;
+%   * the italic capital gamma \varGamma: the package amsmath makes it a character of a font of the older kind,
+%     which can carry no accent in the mathematical font of these documents (XeLaTeX stops with an internal error
+%     at \hat\varGamma); here it is the italic capital gamma of the mathematical font itself.
+\usepackage[letterpaper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{etoolbox}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\AtBeginEnvironment{longtable}{\footnotesize\renewcommand{\arraystretch}{1.3}}
+\usepackage{fvextra}
+% On macOS, Core Text may not see the DejaVu fonts supplied by TeX Live.
+\IfFontExistsTF{DejaVu Sans Mono}{%
+  \setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]%
+}{%
+  \setmonofont{DejaVuSansMono}[
+    Extension=.ttf, UprightFont=*, BoldFont=*-Bold,
+    ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique,
+    Scale=MatchLowercase
+  ]%
+}
+\usepackage{graphicx}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PROJECT QuantumGravity}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\AtBeginDocument{\tolerance=3000 \emergencystretch=6em \hbadness=3000 \vbadness=10000}
+% A matrix may have up to 16 columns (the 8 x 8 and 6 x 6 matrices of the text need it).
+\setcounter{MaxMatrixCols}{16}
+% The italic capital gamma, as a character of the mathematical font (see above).
+\AtBeginDocument{\renewcommand{\varGamma}{{\symit{\Gamma}}}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Task record (provenance P0) of PROJECT QuantumGravity{,} repository qg},
+  pdfauthor={PROJECT QuantumGravity},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Task record (provenance P0) of PROJECT QuantumGravity, repository
+qg}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{The author's task in plain words; every decision, deviation
+and error, with the time read from the clock}
+\author{PROJECT QuantumGravity}
+\date{started 29 November 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{1. What this record is}\label{what-this-record-is}
+
+This record is the provenance of the whole project: it states the
+author's task, and records, for every delivery, what was done, why, what
+was checked, and every error found and how it was repaired. Every time
+in it was read from the clock of the author's computer, in Pacific
+Standard Time (PST, which is UTC minus 8 hours).
+
+\section{2. The task, in plain words}\label{the-task-in-plain-words}
+
+The author (Patrick Lee Nash, Ph.D.) asked on 29 November 2026 for the
+following, items {[}1{]} to {[}8{]}; short quotations are the author's
+words.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}1{]} The dark spinor.} Define on M31 (the flat space-time
+  with three space directions and one time direction) a spinor field
+  called the ``dark spinor'': a quantized fermion field with 4 spinor
+  components, each component a complex-valued Grassmann (anticommuting)
+  operator; massive (``although the mass may be set to 0'') and
+  self-interacting.
+\item
+  \textbf{{[}2{]} The gauge group.} A gauge group under which the dark
+  spinor transforms, the direct product of a compact Lie group named cg
+  and a ``non-unitary non-compact Lie group'' named ncg ``that contains
+  the Poincare group'' (the Poincare group is the group of the
+  translations and the Lorentz transformations of M31).
+\item
+  \textbf{{[}3{]} The self-interaction and its symmetry breaking.} Find
+  cg, ncg and a potential Vds for the dark spinor, with quadratic and
+  quartic terms, that exhibits spontaneous symmetry breaking: the gauge
+  group must break to SL(2,C) x UNK x U(1)\_custodial, where UNK is a
+  group to be determined and U(1)\_custodial is a custodial symmetry
+  that protects the mass of a spin-1 gauge boson that appears through a
+  Higgs mechanism. The new gauge boson must mediate the pairing of two
+  dark spinors and their condensation to a spin-zero (S = 0) boson
+  field, ``the superfluid solution''. It is named the zeugon.
+\item
+  \textbf{{[}4{]} Three methods.} Describe the condensation, mediated by
+  the zeugon, by the method of Cornwall, Jackiw and Tomboulis (CJT;
+  Phys. Rev.~D 10, 2428 (1974)), by the Hubbard-Stratonovich (HS)
+  transformation, and by the Kohn-Sham (KS) method of density functional
+  theory; compute the ground state, the first excited state and the gap.
+\item
+  \textbf{{[}5{]} Effective field equations and Lagrangians.} Change the
+  potential (and the parameters of HS and the potential of KS) until all
+  three methods admit the superfluid solution; then define the effective
+  Lagrangians of the three methods, split each into a kinetic and a
+  potential part, compute them in the Wolfram Language, in Rust and in
+  Python, with figures. The Wolfram programs must run with WolframScript
+  and Wolfram on the author's computer.
+\item
+  \textbf{{[}6{]} The effective potential Veff.} Identify the effective
+  potential of the superfluid solution; it must also show spontaneous
+  symmetry breaking; break the symmetry, find the vectors that become
+  massive through a second Higgs mechanism, the evolution of the
+  superfluid solution, the surviving symmetry group, and all
+  identifications of dark matter and dark energy with the fields that
+  become massive.
+\item
+  \textbf{{[}7{]} Lord's paper.} Read E. A. Lord, ``General relativity
+  from gauge invariance'', Proc. Camb. Phil. Soc. 69, 423
+
+  \begin{enumerate}
+  \def\labelenumi{(\arabic{enumi})}
+  \setcounter{enumi}{1970}
+  \tightlist
+  \item
+    (the author's copy; it is copyrighted and is never committed); write
+    the document ``Lord's gauge theory of gravitation, read and
+    understood''; check every equation of its Section 4 with programs;
+    associate Lord's group of the changes of representation of the Dirac
+    matrices with the SL(2,C) of the gauge group; couple the dark spinor
+    to gravitation (covariant derivative, curved space-time,
+    energy-momentum tensor, Einstein's equations, the flat
+    Friedmann-Lemaitre-Robertson-Walker universe and one static example,
+    torsion).
+  \end{enumerate}
+\item
+  \textbf{{[}8{]} The article.} The research article ``Toward Quantum
+  Gravity'' for Physical Review D (REVTeX 4.2, two columns, table of
+  contents), with appendices ``Definitions'' and ``Symbols'', worked
+  examples of every technical object, generous supplementary documents,
+  figures, a Data Availability statement, a cover letter and a file of
+  submission information. Never log in to the server of the American
+  Physical Society and never submit anything.
+\end{itemize}
+
+The rules of the author that bind every file (the author's ``HARD
+RULES''): write for clever first-year Ph.D.~students who do not know the
+solution; never lie and never take shortcuts; every document in
+Markdown, LaTeX and PDF; every file complete in itself (no file refers
+the reader to another, the README excepted); push every completed object
+at once; commented source code for every computed value, executed as a
+check; one meaning for every symbol.
+
+\section{3. Decisions}\label{decisions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+no.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+time (PST)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+decision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+reason
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 & 29 Nov 2026, 18:50 & The project lives in the folder qg on the
+author's computer, with the repository
+\texttt{https://github.com/once-ere/qg.git} (branch main), which held
+one commit (the license) & the author named the repository on 29 Nov
+2026 \\
+D2 & 29 Nov 2026, 18:50 & Every file that was in the folder before this
+record (notebooks, published papers as PDF, the author's private text
+files, the author's \texttt{.gitignore}, and the earlier context files)
+is an input of the author: it is listed in the local exclusion file of
+git and is never committed & the author's rule on input files; Lord's
+paper is copyrighted \\
+D3 & 29 Nov 2026, 18:50 & The checksum SHA-256 of the author's copy of
+Lord's paper was computed and equals the value that the author gave
+(printed below the table) & the author asked for this check \\
+\end{longtable}
+}
+
+D4 \textbar{} 29 Nov 2026, 19:01 \textbar{} ncg = SU(2,2), the group of
+\(4\times4\) complex matrices of determinant 1 that keep the form
+\(\bar\psi\psi\); it acts on the 4 Dirac components, is not compact, and
+contains the (double cover of the identity component of the) Poincare
+group \textbar{} the smallest simple group acting on 4-component spinors
+that contains the Poincare group; the earlier choice Spin(3,3) of the
+author's previous revision does not contain it \textbar{}\\
+D5 \textbar{} 29 Nov 2026, 19:01 \textbar{} cg = SU(2)\_I x U(1)\_N; the
+dark spinor is an isodoublet of 4-component Dirac fields \textbar{} with
+one Dirac field no compact U(1) survives any pair condensate; open
+question Q-A1 to the author \textbar{}\\
+D6 \textbar{} 29 Nov 2026, 19:01 \textbar{} The condensate is the
+spin-zero isotriplet pair \((C+iC\gamma_5)\otimes i\sigma_2\sigma_3\);
+it breaks \(G\) to SL(2,C) x (U(1)\_T3 x\textbar{} Z2): UNK = Z2
+\textbar{} exact computation by three programs \textbar{}\\
+D7 \textbar{} 29 Nov 2026, 19:01 \textbar{} U(1)\_custodial = U(1)\_T3,
+whose gauge boson (the zeugon) is the only attractive exchange in the
+pair and stays massless \textbar{} reading of ``protects the mass'' as
+``holds it at zero''; open question Q-A2 to the author \textbar{}\\
+D8 \textbar{} 29 Nov 2026, 19:01 \textbar{} The reflections of O(3,1)
+act as discrete symmetries, not as gauge transformations; ``cg
+\(\rtimes\) ncg \ldots{} direct product'' is read as the direct product
+\textbar{} a gauge group acts through its Lie algebra; the two factors
+commute \textbar{}
+
+\textbf{Open questions to the author} (put to the author in the thread
+on 29 Nov 2026 at about 19:00 PST; work continues with the recommended
+answers): Q-A1, is an isodoublet of 4-component Dirac fields acceptable
+as the dark spinor? Q-A2, is the zeugon meant to be massless (held at
+zero by U(1)\_custodial) or massive? Q-A3, confirm ncg = SU(2,2)
+(alternative: the Poincare group alone in the same 4-component
+representation).
+
+The checksum of D3: \texttt{c928b11e5721bb37093f9b19b19e8e9d}
+\texttt{4a743fcd3f8f4779e804845fcaff2275} (one string of 64 hexadecimal
+digits, printed in two halves).
+
+\section{4. Deliveries}\label{deliveries}
+
+\subsection{Q1. Stage 0 (29 November 2026, 18:50
+PST)}\label{q1.-stage-0-29-november-2026-1850-pst}
+
+The repository, the exclusions, the README and this task record; the
+scripts that build the documents. Checks: every document built with no
+error and no line in the margin; no input file of the author is staged.
+
+\textbf{Not yet made:} everything else of items {[}1{]} to {[}8{]}.
+
+\subsection{Q2. The gauge group cg x ncg (29 November 2026, 19:01
+PST)}\label{q2.-the-gauge-group-cg-x-ncg-29-november-2026-1901-pst}
+
+The supplementary document S1 ``The gauge group cg x ncg of the dark
+spinor, and its breaking to SL(2,C) x UNK x U(1)\_custodial'' (.md,
+.tex, .pdf) and its three programs: the Rust program \texttt{qg\_group}
+(14 checks, exact rational arithmetic), the independent Python check
+\texttt{check\_group.py} (7 checks, through the six-dimensional vectors
+of so(4,2) instead of spinors), and the Wolfram Language script
+\texttt{check\_group.wls} (11 checks), run with WolframScript 15.0.1 on
+the author's computer. Results: SU(2,2) has dimension 15, keeps
+\(\bar\psi\psi\), contains the Poincare algebra; the trace form has 8
+positive and 7 negative directions (not compact), cg is compact; of six
+spin-zero condensates, \((C+iC\gamma_5)\otimes i\sigma_2\sigma_3\)
+leaves exactly the 6 Lorentz generators and \(T_3\), plus the discrete
+element \(g=i(\mathbb 1_4\otimes i\sigma_1)\) with \(g^2=\mathbb 1\); in
+the \(T_3=0\) pair only the \(T_3\) boson attracts.
+
+\textbf{Checks at this delivery:} the three programs end with ALL PASS
+(Rust 14 of 14, Python 7 of 7, Wolfram 11 of 11); the document built
+with no error and no line in the margin; its pages were looked at.
+
+\textbf{Not yet made:} Vds and its symmetry breaking; the dynamics of
+the non-compact gauge fields; that the unbroken group has no further
+discrete elements; the registry of the symbols.
+
+\section{5. Errors and their repair}\label{errors-and-their-repair}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2593}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2593}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2593}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+no.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+time (PST)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+how found
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+repair
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E1 & 29 Nov 2026, 18:59 & The first version of check G14 (Rust) and W11
+(Wolfram) claimed \(g^2=-\mathbb 1\) for
+\(g=i(\mathbb 1_4\otimes i\sigma_1)\); in fact
+\(g=-(\mathbb 1_4\otimes\sigma_1)\) and \(g^2=+\mathbb 1\) & both
+programs reported FAIL on that part of the check & the statement was
+corrected to \(g^2=+\mathbb 1\) (\(g\) generates a group
+\(\mathbb Z_2\)) in the programs and the document; all checks pass \\
+\end{longtable}
+}
+
+\end{document}

@@ -1,0 +1,22 @@
+qg_group: exact checks of the gauge group cg x ncg = (SU(2)_I x U(1)_N) x SU(2,2)
+G01 Clifford relations of the Dirac matrices: PASS (16 of 16 products)
+G02 g5 = diag(-1,-1,1,1): PASS (chiral basis, left-handed on top)
+G03 15 generators keep psi-bar psi and are traceless: PASS (X^dagger g0 + g0 X = 0)
+G04 the 15 generators are independent: PASS (real rank 15)
+G05 the commutators close in the span of the 15: PASS (105 commutators)
+G06 Lorentz + translations form the Poincare subalgebra: PASS (translations commute, turn as a vector, 10 dimensions)
+G07 trace form: ncg indefinite, cg negative definite: PASS (ncg (8,7,0), cg (0,4,0) as (positive, negative, zero))
+G08 the 6 antisymmetric pair matrices carry a representation of ncg: PASS (all antisymmetric: true, complex rank 6)
+G09 C and C g5 are Lorentz scalars (S = 0): PASS (L^T M + M L = 0 for the 6 Lorentz generators)
+G10 Grassmann pairs: spinor-antisymmetric x isospin-symmetric survives, x isospin-antisymmetric vanishes: PASS (C x (i s2 s3) is antisymmetric; C x (i s2) is symmetric)
+     case 1: C, polar isovector: unbroken dimension 11: L1; L2; L3; L4; L5; L6; P1 + K1; P2 + K2; P3 + K3; P4 + K4; T3
+     case 2: C g5, polar isovector: unbroken dimension 11: L1; L2; L3; L4; L5; L6; P1 + -1 K1; P2 + -1 K2; P3 + -1 K3; P4 + -1 K4; T3
+     case 3: C + C g5, polar isovector: unbroken dimension 11: L1; L2; L3; L4; L5; L6; K1; K2; K3; K4; T3
+     case 4: C + i C g5, polar isovector (chosen): unbroken dimension 7: L1; L2; L3; L4; L5; L6; T3
+     case 5: C + 2i C g5, polar isovector: unbroken dimension 7: L1; L2; L3; L4; L5; L6; T3
+     case 6: C + i C g5, isovector 1 + i 2: unbroken dimension 7: L1; L2; L3; L4; L5; L6; T3 + 1/2 N
+G11 dimensions of the unbroken algebras of six condensates: PASS (11, 11, 11, 7, 7, 7 expected; found 11, 11, 11, 7, 7, 7)
+G12 chosen condensate: unbroken algebra = Lorentz + T3, i.e. SL(2,C) x U(1)_T3: PASS (7 generators: L1, L2, L3, L4, L5, L6, T3)
+G13 isospin charge products in the T3 = 0 triplet pair: PASS (<t1 t1> = 1/4, <t2 t2> = 1/4, <t3 t3> = -1/4)
+G14 UNK: g = i (1 x i s1) keeps the condensate, reverses T3, and g^2 = +1: PASS (keeps: true, reverses T3: true, g^2 = +1: true)
+verdict: 14 of 14 checks pass: ALL PASS

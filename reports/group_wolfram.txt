@@ -1,0 +1,13 @@
+check_group.wls: the gauge group in the Wolfram Language (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
+W01 Clifford relations: PASS (16 products)
+W02 g5 = diag(-1,-1,1,1): PASS (chiral basis)
+W03 ncg keeps psi-bar psi, traceless: PASS (15 generators)
+W04 ncg generators independent: PASS (real rank 15)
+W05 Poincare subalgebra: PASS (translations commute and turn as a vector)
+W06 trace form: ncg (8+,7-), cg negative definite: PASS (ncg {8, 7}, cg negative 4)
+W07 C and C g5 are Lorentz scalars: PASS (6 Lorentz generators)
+W08 unbroken dimensions of six condensates: PASS (found {11, 11, 11, 7, 7, 7})
+W09 chosen condensate leaves L1..L6 and T3: PASS (1 L1, 1 L2, 1 L3, 1 L4, 1 L5, 1 L6, 1 T3)
+W10 isospin charge products in the T3 = 0 pair: PASS (found {1/4, 1/4, -1/4})
+W11 UNK: g = i (1 x i s1) keeps the condensate, reverses T3, g^2 = +1: PASS (discrete unbroken element)
+verdict: 11 of 11 checks pass: ALL PASS
