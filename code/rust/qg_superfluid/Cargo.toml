@@ -1,0 +1,8 @@
+[package]
+name = "qg_superfluid"
+version = "0.1.0"
+edition = "2021"
+description = "The spin-zero superfluid of dark spinors (stage II) by the Hubbard-Stratonovich, CJT and Kohn-Sham methods"
+license = "GPL-3.0"
+
+[dependencies]

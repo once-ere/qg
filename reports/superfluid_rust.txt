@@ -1,0 +1,10 @@
+qg_superfluid: stage II, the spin-zero superfluid by HS, CJT and KS
+S01 BdG spectrum: 4 x E_- and 4 x E_+ with E = sqrt((eps -+ mu)^2 + 4 Delta^2): PASS (largest deviation 5.55e-15)
+S02 anomalous density F = (1/2) dE_g/dDelta = -4 Delta sum(1/E_- + 1/E_+): PASS (finite difference -2.1441986301e-2, closed form -2.1441986329e-2)
+S08 zeugon exchange attracts (G_Z > 0); W1, W2 and B exchanges repel: PASS (G_Z = 0.62362, G_W = -0.66364, G_B = -0.11946 (g_I = 1, m_D = 0.1, m_W = 0.3, g_N = 0.3, m_B = 0.3))
+S03 HS: the gap equation has a root; Omega_HS < 0 there and is a minimum: PASS (Delta0 = 0.09053289, gap Delta_g = 2 Delta0 = 0.18106578, Omega_HS = -4.826847e-4, curvature 0.2353)
+S04 CJT: Gamma_CJT <= Omega_HS, equal and stationary at Delta0: PASS (|Gamma - Omega| at Delta0 = 0.00e0, slope -1.17e-9)
+S05 KS: with lambda = 0 the functional equals CJT and the KS gap equals the HS gap; lambda > 0 lowers it: PASS (Delta_s(lambda=0) = 0.09053289, Delta_s(lambda=200) = 0.07834448)
+S06 first excited state: the lowest quasiparticle energy is Delta_g at k = k_F: PASS (E_min = 0.1810657808, at k = 0.475745, k_F = 0.475745)
+S07 mu > M: a gap exists even for weak attraction (Cooper); vacuum (mu = 0): none for the same G: PASS (Delta(G = 0.5, mu = 0.6) = 1.638e-7; vacuum root: None)
+verdict: 8 of 8 checks pass: ALL PASS

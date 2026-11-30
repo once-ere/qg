@@ -1,5 +1,5 @@
 # The Rust programs of PROJECT QuantumGravity (repository qg). Standard library only.
 # Build and run one program from this folder:   cargo run --release -p qg_group
 [workspace]
-members = ["qg_group", "qg_lord", "qg_vds"]
+members = ["qg_group", "qg_lord", "qg_vds", "qg_superfluid"]
 resolver = "2"
