@@ -309,6 +309,17 @@ established. The abstract was shortened to fit the title page of REVTeX.
 **Checks at this delivery.** The manuscript builds without error, overfull box, undefined reference or missing
 character (8 pages); every number in it comes from a placeholder.
 
+## Q20. A static self-gravitating example (30 November 2026, 06:43 PST)
+
+Delivered: S19 (Rust, shooting with Runge-Kutta), P13 (Python, self-consistent relaxation with inverse iteration and
+Gauss's law), X13 (Wolfram, NDSolve shooting): the ground state of the Schroedinger-Poisson equations for condensed
+pairs, a static self-gravitating ball; the scale-free coefficient $c_{99}$ of $R_{99}=c_{99}\hbar^2/(GM_{\rm b}m^2)$ and the
+virial theorem. S4 Section 8.
+
+**Checks at this delivery.** qg_superfluid 19/19, check_superfluid.py 13/13, check_superfluid.wls 13/13, ALL PASS.
+
+**Not yet made.** The relativistic ball; the effect of the interaction between pairs (scattering length).
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |

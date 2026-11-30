@@ -647,6 +647,25 @@ density 1.0227e-2\(\,\Lambda^3\) of the paired state), and a rotation by
 source of torsion}; torsion arises only with excitations that carry
 spin, and its contact term is suppressed by Newton's constant.
 
+\textbf{A static example: a self-gravitating ball of condensed pairs.}
+When the pairs are bound (low density, as in Section 6) and the
+interaction between pairs is negligible, a cold, gravitationally bound
+cloud of condensed pairs is described in the Newtonian limit by the
+Schroedinger-Poisson equations for the condensate wave function
+\(\Psi_{\rm p}\) of the pairs (mass \(m\) of a pair, total mass
+\(M_{\rm b}\)):
+\[-\frac{\hbar^2}{2m}\nabla^2\Psi_{\rm p}+m\Phi\Psi_{\rm p}=\epsilon\Psi_{\rm p},\qquad \nabla^2\Phi=4\pi G\,m|\Psi_{\rm p}|^2,\qquad \int|\Psi_{\rm p}|^2d^3r=\frac{M_{\rm b}}m .\]
+Its ground state is a static, spherical ball. A change of scale maps
+solutions onto solutions, so the radius \(R_{99}\) that contains 99 per
+cent of the mass obeys
+\[R_{99}=c_{99}\,\frac{\hbar^2}{G\,M_{\rm b}\,m^2},\qquad c_{99}=9.948,\]
+computed here. The virial theorem \(2K+W=0\) (kinetic and gravitational
+energy) holds to -2.8e-6. Heavier balls are smaller, and the Newtonian
+description fails when \(GM_{\rm b}/(R_{99}c^2)\) approaches 1, i.e.~for
+\(M_{\rm b}\) near \(\hbar c/(Gm)\) in order of magnitude; a
+relativistic treatment, and the effect of the interaction between pairs
+(through their scattering length, not yet computed), are left open.
+
 \section{9. What is approximate, and what is not
 established}\label{what-is-approximate-and-what-is-not-established}
 
@@ -703,7 +722,8 @@ S15 in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero 
 S16 evolution after a quench to Delta = Delta0/2: energy conserved, period of the numerical solution = quadrature period: PASS (period 25.626187 (Runge-Kutta), 25.626187 (quadrature); small-oscillation period 2 pi/omega_A = 24.536077; largest energy error 1.7e-17; turning points 0.500000 and 1.422621 Delta0)
 S17 oscillating condensate: <w> -> 0 for small oscillations (dust); in FLRW rho a^3 tends to a constant: PASS (<w> = -0.02316 (quench to Delta0/2), -0.000211 (start at 0.95 Delta0); FLRW: a grows to 9.5980 in 60 periods; rho a^3 changes by 5.66e-3 over periods 0-10 and by 6.63e-6 over periods 50-60)
 S18 torsion: the axial current (spin density) of the spin-zero superfluid ground state vanishes, <J5^z> = <J5^0> = 0, so the condensate is no source of torsion: PASS (<J5^z> = -6.94e-14, <J5^0> = 0.00e0; control: the same derivative for the number density gives 1.022680e-2, the BCS density 1.022680e-2)
-verdict: 18 of 18 checks pass: ALL PASS
+S19 static example: the self-gravitating ball of condensed pairs (Schroedinger-Poisson ground state); N R99 is a pure number; virial theorem: PASS (N R99 = 9.9477 (R99 = 2.5620 and N = 3.88277 for f(0) = 1, units hbar = G = m = 1; the value 9.95 of the literature is the reference), (2K + W)/|W| = -2.8e-6)
+verdict: 19 of 19 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
@@ -720,7 +740,8 @@ P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x ga
 P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust: PASS (period 25.626188 (Rust 25.626187; small oscillations 24.536077))
 P11 oscillating condensate: <w> by turning-point integrals; FLRW scale factor after 60 periods agree with Rust: PASS (<w> = -0.02316 and -0.000211 (Rust -0.02316 and -0.000211); a = 9.5980 (Rust 9.598))
 P12 torsion: rotation and parity identities force <J5^z> = <J5^0> = 0 in the spin-zero ground state (agrees with Rust): PASS (rotation identities True, parity identities True (P^T K P = +1 K))
-verdict: 12 of 12 checks pass: ALL PASS
+P13 static example: Schroedinger-Poisson ground state by self-consistent relaxation (N = 1); N R99 agrees with Rust: PASS (N R99 = 9.940 (Rust 9.948))
+verdict: 13 of 13 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
@@ -737,7 +758,8 @@ X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair mas
 X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written: PASS (period 25.6262 (Rust 25.626187))
 X11 oscillating condensate: <w> (NIntegrate) and the FLRW scale factor (IDA) agree with Rust; figure written: PASS (<w> = -0.023155 and -0.0002106; a = 9.59797)
 X12 torsion: <J5^z> and <J5^0> vanish in the spin-zero ground state (eigenvectors); the number density as a control: PASS (largest |<Sigma_z>| = 0., largest |<g5>| = 0; control deviation 7.105427357601002e-15)
-verdict: 12 of 12 checks pass: ALL PASS
+X13 static example: Schroedinger-Poisson ground state (NDSolve shooting): N R99 and the virial theorem agree with Rust: PASS (N R99 = 9.94589, (2K + W)/|W| = -1.5515272857560975e-6)
+verdict: 13 of 13 checks pass: ALL PASS
 \end{Verbatim}
 
 \section{11. Symbols used in this
@@ -798,6 +820,11 @@ first and second time derivatives, period of the oscillation, its
 conserved energy \\
 \(J_5^\mu\), \(J_5^z\), \(J_5^0\) & axial current (spin density) and its
 components \\
+\(\Psi_{\rm p}\), \(\Phi\), \(\epsilon\), \(M_{\rm b}\), \(R_{99}\),
+\(c_{99}\), \(K\), \(W\), \(\hbar\), \(c\) & condensate wave function of
+the pairs, gravitational potential, its eigenvalue, mass of the ball,
+radius containing 99 per cent of the mass, its coefficient, kinetic and
+gravitational energy, reduced Planck constant, speed of light \\
 \(\rho\), \(p\), \(U\), \(w\), \(a(t)\), \(H\), \(G\) (Newton) & energy
 density, pressure, potential energy above the ground state, equation of
 state, scale factor, Hubble rate, Newton's constant \\

@@ -12,7 +12,8 @@
    X09 the stiffness Z_s of the twisted condensate, Z_t, the phase-mode speed and the pair masses;
    X10 the evolution after a quench, with the IDA method (differential-algebraic), and its figure;
    X11 the oscillating condensate as a source of gravity: equation of state, flat FLRW universe (IDA), figure;
-   X12 torsion: the axial current of the ground state vanishes.
+   X12 torsion: the axial current of the ground state vanishes;
+   X13 a static self-gravitating ball of condensed pairs (Schroedinger-Poisson).
    Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
    (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
 
@@ -184,6 +185,28 @@ ctrl = Table[{Re[expX[{0, 0, kk}, IdentityMatrix[8]]] + 4, 2 (1 - (eps[kk] - mu)
 check["X12 torsion: <J5^z> and <J5^0> vanish in the spin-zero ground state (eigenvectors); the number density as a control",
   sz < 10^-10 && g5e < 10^-10 && Max[Abs[ctrl[[All, 1]] - ctrl[[All, 2]]]] < 10^-9,
   "largest |<Sigma_z>| = " <> ToString[CForm[N[sz, 3]]] <> ", largest |<g5>| = " <> ToString[CForm[N[g5e, 3]]] <> "; control deviation " <> ToString[CForm[N[Max[Abs[ctrl[[All, 1]] - ctrl[[All, 2]]]], 3]]]];
+(* X13 static example: the Schroedinger-Poisson ground state (units hbar = G = m = 1) by shooting with NDSolve and
+   bisection on eps; N R99 and the virial theorem. *)
+spShoot[eps_?NumericQ] := Module[{sol, rEnd, fEnd},
+   sol = NDSolve[{f''[r] + 2 f'[r]/r == 2 (vv[r] - eps) f[r], vv''[r] + 2 vv'[r]/r == 4 Pi f[r]^2,
+      f[10^-6] == 1, f'[10^-6] == 0, vv[10^-6] == 0, vv'[10^-6] == 0,
+      WhenEvent[f[r] < 0 || f[r] > 2, "StopIntegration"]}, {f, vv}, {r, 10^-6, 12}, WorkingPrecision -> 20, MaxSteps -> 10^6];
+   rEnd = (f /. First[sol])["Domain"][[1, 2]]; fEnd = (f /. First[sol])[rEnd];
+   {If[fEnd > 1, 1, -1], First[sol]}];
+{lo, hi} = {0, 10};
+Do[With[{mid = (lo + hi)/2}, If[First[spShoot[N[mid, 20]]] > 0, lo = mid, hi = mid]], {55}];
+spSol = Last[spShoot[N[lo, 20]]];
+fS = f /. spSol; dfS = Derivative[1][f] /. spSol;
+rTurn = r /. FindMinimum[fS[r]^2 + 0 r, {r, 5, 3, (fS["Domain"][[1, 2]]) - 0.01}][[2]];
+rTurn = Min[rTurn, fS["Domain"][[1, 2]]];
+nOf[x_?NumericQ] := NIntegrate[4 Pi fS[r]^2 r^2, {r, 10^-6, x}];
+nTot = nOf[rTurn];
+r99 = rr /. FindRoot[nOf[rr] == 0.99 nTot, {rr, 2, 3}];
+kinS = NIntegrate[1/2 dfS[r]^2 4 Pi r^2, {r, 10^-6, rTurn}];
+wS = -NIntegrate[nOf[r] 4 Pi fS[r]^2 r, {r, 10^-6, rTurn}];
+check["X13 static example: Schroedinger-Poisson ground state (NDSolve shooting): N R99 and the virial theorem agree with Rust",
+  Abs[nTot r99/num["SP_NR99"] - 1] < 1*^-3 && Abs[(2 kinS + wS)/wS] < 1*^-3,
+  "N R99 = " <> ToString[N[nTot r99, 6]] <> ", (2K + W)/|W| = " <> ToString[CForm[N[(2 kinS + wS)/Abs[wS], 3]]]];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];

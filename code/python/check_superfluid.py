@@ -366,6 +366,46 @@ def main(out):
         okP = okP and meq(mm(P8, mm(h_of(kv), P8)), h_of([-x for x in kv]))
     check("P12 torsion: rotation and parity identities force <J5^z> = <J5^0> = 0 in the spin-zero ground state (agrees with Rust)",
           okR and okP and abs(vals["J5z"]) < 1e-10 and abs(vals["J50"]) < 1e-10, f"rotation identities {okR}, parity identities {okP} (P^T K P = {psign:+d} K)")
+    # (13) static example: the Schroedinger-Poisson ground state. Route: self-consistent relaxation at fixed N = 1 (not
+    # shooting): on a grid, the lowest eigenvector u = r f of -(1/2) u'' + Phi u = eps u (tridiagonal, inverse iteration),
+    # then Phi from Gauss's law, Phi(r) = -N(r)/r - 4 pi int_r^inf f^2 r' dr', mixed with the old potential, repeated.
+    hs, Rs = 0.02, 60.0
+    ng = int(Rs / hs)
+    rr = [(i + 1) * hs for i in range(ng)]
+    Phi = [-1.0 / math.sqrt(r_ * r_ + 4.0) for r_ in rr]
+    uu = [r_ * math.exp(-r_ / 4) for r_ in rr]
+    for it in range(80):
+        dg = [1.0 / (hs * hs) + Phi[i] for i in range(ng)]
+        od = -0.5 / (hs * hs)
+        shift = min(Phi) * 1.2
+        for _ in range(8):
+            a = [d - shift for d in dg]
+            cp = [0.0] * ng; dp = [0.0] * ng
+            cp[0] = od / a[0]; dp[0] = uu[0] / a[0]
+            for i in range(1, ng):
+                den = a[i] - od * cp[i - 1]
+                cp[i] = od / den; dp[i] = (uu[i] - od * dp[i - 1]) / den
+            y = [0.0] * ng; y[-1] = dp[-1]
+            for i in range(ng - 2, -1, -1):
+                y[i] = dp[i] - cp[i] * y[i + 1]
+            nrm = math.sqrt(sum(v * v for v in y) * hs * 4 * math.pi)
+            uu = [v / nrm for v in y]
+        dens = [4 * math.pi * uu[i] ** 2 * hs for i in range(ng)]        # dN in each cell, N = 1
+        Nin, outer = [0.0] * ng, [0.0] * ng
+        acc_ = 0.0
+        for i in range(ng):
+            acc_ += dens[i]; Nin[i] = acc_
+        acc_ = 0.0
+        for i in range(ng - 1, -1, -1):
+            outer[i] = acc_; acc_ += dens[i] / rr[i]
+        newPhi = [-Nin[i] / rr[i] - outer[i] for i in range(ng)]
+        Phi = [0.5 * Phi[i] + 0.5 * newPhi[i] for i in range(ng)]
+    cumN = 0.0; R99p = None
+    for i in range(ng):
+        cumN += dens[i]
+        if cumN >= 0.99 and R99p is None: R99p = rr[i]
+    check("P13 static example: Schroedinger-Poisson ground state by self-consistent relaxation (N = 1); N R99 agrees with Rust",
+          abs(R99p / vals["SP_NR99"] - 1) < 5e-3, f"N R99 = {R99p:.3f} (Rust {vals['SP_NR99']})")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

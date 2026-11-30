@@ -11,4 +11,5 @@ X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair mas
 X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written: PASS (period 25.6262 (Rust 25.626187))
 X11 oscillating condensate: <w> (NIntegrate) and the FLRW scale factor (IDA) agree with Rust; figure written: PASS (<w> = -0.023155 and -0.0002106; a = 9.59797)
 X12 torsion: <J5^z> and <J5^0> vanish in the spin-zero ground state (eigenvectors); the number density as a control: PASS (largest |<Sigma_z>| = 0., largest |<g5>| = 0; control deviation 7.105427357601002e-15)
-verdict: 12 of 12 checks pass: ALL PASS
+X13 static example: Schroedinger-Poisson ground state (NDSolve shooting): N R99 and the virial theorem agree with Rust: PASS (N R99 = 9.94589, (2K + W)/|W| = -1.5515272857560975e-6)
+verdict: 13 of 13 checks pass: ALL PASS

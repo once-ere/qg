@@ -11,4 +11,5 @@ P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x ga
 P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust: PASS (period 25.626188 (Rust 25.626187; small oscillations 24.536077))
 P11 oscillating condensate: <w> by turning-point integrals; FLRW scale factor after 60 periods agree with Rust: PASS (<w> = -0.02316 and -0.000211 (Rust -0.02316 and -0.000211); a = 9.5980 (Rust 9.598))
 P12 torsion: rotation and parity identities force <J5^z> = <J5^0> = 0 in the spin-zero ground state (agrees with Rust): PASS (rotation identities True, parity identities True (P^T K P = +1 K))
-verdict: 12 of 12 checks pass: ALL PASS
+P13 static example: Schroedinger-Poisson ground state by self-consistent relaxation (N = 1); N R99 agrees with Rust: PASS (N R99 = 9.940 (Rust 9.948))
+verdict: 13 of 13 checks pass: ALL PASS

@@ -288,6 +288,19 @@ density {{value: data/superfluid.tsv : n_BCS}}$\,\Lambda^3$ of the paired state)
 zero. **The condensate is no source of torsion**; torsion arises only with excitations that carry spin, and its contact
 term is suppressed by Newton's constant.
 
+**A static example: a self-gravitating ball of condensed pairs.** When the pairs are bound (low density, as in Section
+6) and the interaction between pairs is negligible, a cold, gravitationally bound cloud of condensed pairs is described in
+the Newtonian limit by the Schroedinger-Poisson equations for the condensate wave function $\Psi_{\rm p}$ of the pairs (mass $m$
+of a pair, total mass $M_{\rm b}$):
+$$-\frac{\hbar^2}{2m}\nabla^2\Psi_{\rm p}+m\Phi\Psi_{\rm p}=\epsilon\Psi_{\rm p},\qquad \nabla^2\Phi=4\pi G\,m|\Psi_{\rm p}|^2,\qquad \int|\Psi_{\rm p}|^2d^3r=\frac{M_{\rm b}}m .$$
+Its ground state is a static, spherical ball. A change of scale maps solutions onto solutions, so the radius $R_{99}$ that
+contains 99 per cent of the mass obeys
+$$R_{99}=c_{99}\,\frac{\hbar^2}{G\,M_{\rm b}\,m^2},\qquad c_{99}={{value: data/superfluid.tsv : SP_NR99}},$$
+computed here. The virial theorem $2K+W=0$ (kinetic and gravitational energy) holds to
+{{value: data/superfluid.tsv : SP_virial}}. Heavier balls are smaller, and the Newtonian description fails when $GM_{\rm b}/(R_{99}c^2)$
+approaches 1, i.e. for $M_{\rm b}$ near $\hbar c/(Gm)$ in order of magnitude; a relativistic treatment, and the effect of the
+interaction between pairs (through their scattering length, not yet computed), are left open.
+
 # 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
@@ -335,6 +348,7 @@ would require.
 | $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
 | $t$, $\dot\Delta$, $\ddot\Delta$, $T$, $E$ (evolution) | time, first and second time derivatives, period of the oscillation, its conserved energy |
 | $J_5^\mu$, $J_5^z$, $J_5^0$ | axial current (spin density) and its components |
+| $\Psi_{\rm p}$, $\Phi$, $\epsilon$, $M_{\rm b}$, $R_{99}$, $c_{99}$, $K$, $W$, $\hbar$, $c$ | condensate wave function of the pairs, gravitational potential, its eigenvalue, mass of the ball, radius containing 99 per cent of the mass, its coefficient, kinetic and gravitational energy, reduced Planck constant, speed of light |
 | $\rho$, $p$, $U$, $w$, $a(t)$, $H$, $G$ (Newton) | energy density, pressure, potential energy above the ground state, equation of state, scale factor, Hubble rate, Newton's constant |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |

@@ -29,7 +29,8 @@
 //! zeugon contribution to G and the screened exchanges of the massive vectors (assumed masses); S13 the same with computed
 //! masses and the axial coupling of W1, W2; S14 the window of low density in which the zeugon dominates; S15 the bound
 //! spin-zero pair in the vacuum (zeugon-mediated binding); S16 the evolution in time after a quench; S17 the
-//! oscillating condensate as a source of gravity (equation of state; dilution in a flat FLRW universe); S18 torsion.
+//! oscillating condensate as a source of gravity (equation of state; dilution in a flat FLRW universe); S18 torsion; S19 a static
+//! self-gravitating ball of condensed pairs.
 //!
 //! HOW TO RUN (from code/rust):
 //!   cargo run --release -p qg_superfluid -- ../../reports/superfluid_rust.txt ../../data/superfluid.tsv
@@ -655,6 +656,57 @@ fn main() {
         r.val("n_BCS", format!("{:.4e}", scale));
         r.val("J5z", format!("{:.1e}", res[0]));
         r.val("J50", format!("{:.1e}", res[1]));
+    }
+
+    // S19 a static self-gravitating example: a ball of condensed pairs (a Newtonian "boson star", the ground state of the
+    // Schroedinger-Poisson system) when the pair-pair interaction is negligible. Units hbar = G = m = 1 (m: mass of a
+    // pair): -(1/2) lap f + V f = eps f, lap V = 4 pi f^2; the solution with f(0) = 1, V(0) = 0 and no node is found by
+    // shooting on eps (RK4, bisection). Scale invariance (f -> l^2 f, r -> r/l, N -> l N) makes N R99 a pure number:
+    // R99 = (N R99) hbar^2/(G M m^2), with N = int f^2 d^3r = M/m and R99 the radius that contains 99 per cent of the mass.
+    // Checks: the virial theorem 2K + W = 0 (K = (1/2) int |grad f|^2, W = -int N(r) dN(r)/r).
+    {
+        let rhs = |r: f64, y: [f64; 4], eps: f64| -> [f64; 4] {
+            [y[1], -2.0 / r * y[1] + 2.0 * (y[2] - eps) * y[0], y[3], -2.0 / r * y[3] + 4.0 * PI * y[0] * y[0]]
+        };
+        let h = 1e-3;
+        let run = |eps: f64, keep: bool| -> (i32, Vec<(f64, f64, f64)>) {
+            let mut r = 1e-6; let mut y = [1.0, 0.0, 0.0, 0.0];
+            let mut prof = vec![];
+            while r < 12.0 {
+                let k1 = rhs(r, y, eps);
+                let y2: Vec<f64> = (0..4).map(|i| y[i] + 0.5 * h * k1[i]).collect();
+                let k2 = rhs(r + 0.5 * h, [y2[0], y2[1], y2[2], y2[3]], eps);
+                let y3: Vec<f64> = (0..4).map(|i| y[i] + 0.5 * h * k2[i]).collect();
+                let k3 = rhs(r + 0.5 * h, [y3[0], y3[1], y3[2], y3[3]], eps);
+                let y4: Vec<f64> = (0..4).map(|i| y[i] + h * k3[i]).collect();
+                let k4 = rhs(r + h, [y4[0], y4[1], y4[2], y4[3]], eps);
+                for i in 0..4 { y[i] += h / 6.0 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]); }
+                r += h;
+                if keep { prof.push((r, y[0], y[1])); }
+                if y[0] < 0.0 { return (-1, prof); }
+                if y[0] > 2.0 { return (1, prof); }
+                if keep && y[1] > 0.0 && r > 3.0 { return (0, prof); }
+            }
+            (0, prof)
+        };
+        let (mut lo, mut hi) = (0.0, 10.0);
+        for _ in 0..60 { let mid = 0.5 * (lo + hi); if run(mid, false).0 > 0 { lo = mid } else { hi = mid } }
+        let (_, prof) = run(lo, true);
+        let (mut n, mut kin, mut w) = (0.0, 0.0, 0.0);
+        let mut cum = vec![];
+        for &(r, f, fp) in prof.iter() {
+            let dn = 4.0 * PI * f * f * r * r * h;
+            w -= (n + 0.5 * dn) * dn / r;
+            n += dn;
+            kin += 0.5 * fp * fp * 4.0 * PI * r * r * h;
+            cum.push((r, n));
+        }
+        let r99 = cum.iter().find(|(_, c)| *c >= 0.99 * n).map(|x| x.0).unwrap_or(f64::NAN);
+        let virial = (2.0 * kin + w) / w.abs();
+        r.check("S19", "static example: the self-gravitating ball of condensed pairs (Schroedinger-Poisson ground state); N R99 is a pure number; virial theorem", virial.abs() < 2e-3 && (n * r99 - 9.95).abs() < 0.05,
+            format!("N R99 = {:.4} (R99 = {:.4} and N = {:.5} for f(0) = 1, units hbar = G = m = 1; the value 9.95 of the literature is the reference), (2K + W)/|W| = {:.1e}", n * r99, r99, n, virial));
+        r.val("SP_NR99", format!("{:.3}", n * r99));
+        r.val("SP_virial", format!("{:.1e}", virial));
     }
 
     // curves for the figures
