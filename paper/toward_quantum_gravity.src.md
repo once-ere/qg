@@ -263,14 +263,16 @@ $(i\gamma^ae_a{}^\mu\mathcal D_\mu-M)\chi=0$ with $\mathcal D_\mu=\partial_\mu-\
 $\Sigma_\mu=-\tfrac14\omega_{\mu ab}\gamma^{ab}$, which our programs confirm is the connection that keeps the Dirac
 matrices covariantly constant. In our gauge group this SL(2,C) is the Lorentz part of SU(2,2), and the gauge fields of the
 broken generators $P_\mu$, $K_\mu$ of the first breaking are candidates for the tetrad, in the manner of MacDowell and
-Mansouri [5] and Stelle and West [6]. The dynamics of this gravitational sector and a static example are not yet
-computed. Two parts are: (i) in a flat Friedmann-Lemaitre-Robertson-Walker (FLRW) universe, an oscillating condensate
+Mansouri [5] and Stelle and West [6]. The dynamics of this gravitational sector is not yet computed. Three parts are: (i) in a flat Friedmann-Lemaitre-Robertson-Walker (FLRW) universe, an oscillating condensate
 dilutes like pressureless matter (Section VIII); (ii) **torsion**: with an independent connection (Einstein-Cartan, or
 Lord's theory before its torsion-free condition) the torsion is fixed algebraically by the spin density, the axial
 current $J_5^\mu=\bar\psi\gamma^\mu\gamma_5\psi$ (unchanged by the stage-I rotation), and eliminating it adds the contact term
 $-(3\pi G/2)J_{5\mu}J_5^\mu$. In the spin-zero ground state $\langle J_5^\mu\rangle=0$ (computed from the Nambu-Gorkov
 matrix and forced by rotation and parity), so the condensate is no source of torsion; torsion appears only with
-excitations that carry spin, and its contact term is suppressed by Newton's constant.
+excitations that carry spin, and its contact term is suppressed by Newton's constant. (iii) a static example: a cold, self-gravitating ball of condensed pairs
+is, in the Newtonian limit, the ground state of the Schroedinger-Poisson equations; its radius containing 99 per cent of
+the mass is $R_{99}=c_{99}\hbar^2/(GM_{\rm b}m^2)$ with $c_{99}$={{value: data/superfluid.tsv : SP_NR99}} for a ball of mass $M_{\rm b}$
+made of pairs of mass $m$.
 
 # Dark matter and dark energy
 
@@ -313,9 +315,9 @@ theory of gravitation with corrected equations and its identification with the L
 masses of $W^{1,2}$ at the first breaking; the share of each gauge boson in the pairing with computed masses (at the
 benchmark density the gauge bosons together repel and Vds drives the pairing; the zeugon dominates at low density and
 binds spin-zero pairs in the vacuum); the evolution of the pair field in time; the dust-like dilution of an oscillating
-condensate in a flat FLRW universe; the absence of a torsion source in the ground state; and an estimate of the vacuum
+condensate in a flat FLRW universe; the absence of a torsion source in the ground state; a static self-gravitating ball of pairs (Newtonian); and an estimate of the vacuum
 energy whose magnitude matches the observed dark energy for a cutoff of order 10 meV but whose sign is negative. Not
-established: the gravitational dynamics of the broken non-compact gauge fields, a static self-gravitating example, the
+established: the gravitational dynamics of the broken non-compact gauge fields, a relativistic self-gravitating example, the
 relic abundance, the status of the contact term of the absorbed Goldstone mode, and any quantitative identification with
 dark matter or dark energy; the sign of the vacuum energy argues against the condensate as dark energy by itself.
 
@@ -397,6 +399,7 @@ https://github.com/once-ere/qg.
 * $\mathcal C_{ba}{}^e$, $a_{ab}{}^e$, $g$ (Lord): Lord's frame coefficients, Yang-Mills fields and coupling
 * $T_{\mu\nu}$, $\rho_{\rm vac}$, $w$, $a$: energy-momentum tensor, vacuum energy density, equation of state, scale factor
 * $J_5^\mu$, $G$ (Newton): axial current (spin density); Newton's constant
+* $R_{99}$, $c_{99}$, $M_{\rm b}$, $m$ (pair), $\hbar$: radius with 99 per cent of the mass of a ball of pairs, its coefficient, mass of the ball, mass of a pair, reduced Planck constant
 * $\rho_\Lambda$, $N_B$, $N_F$, $c$, $c_{\rm dark}$, $c_{\rm all}$, $\Lambda_*$: observed dark-energy density; numbers of bosonic and fermionic degrees of freedom; vacuum energy in units of $\Lambda^4$ (dark sector; with the Standard Model); cutoff that reproduces $\rho_\Lambda$
 * $e_0,\dots,e_7$, $q$, $\mathrm{i},\mathrm{j},\mathrm{k}$, $S$, $\eta$: octonion units, a quaternion and its units, unit bi-quaternion, rapidity
 
