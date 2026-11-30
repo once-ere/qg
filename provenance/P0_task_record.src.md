@@ -105,7 +105,7 @@ the document built with no error and no line in the margin; its pages were looke
 **Not yet made:** Vds and its symmetry breaking; the dynamics of the non-compact gauge fields; that the unbroken group
 has no further discrete elements; the registry of the symbols.
 
-## Q3. Lord's paper, read and checked (29 November 2026, 19:25 PST)
+## Q3. Lord's paper, read and checked (29 November 2026, 19:24 PST)
 
 The supplementary document S2 "Lord's gauge theory of gravitation, read and understood" (.md, .tex, .pdf) and three
 programs that check Lord's Section 4 against Lord's own definitions: the Rust program `qg_lord` (exact 2-jets of
@@ -135,7 +135,7 @@ no error and no line in the margin; its pages were looked at.
 
 **Not yet made:** the gravitational coupling of the dark spinor (item [7](v), (vi)); the remaining items.
 
-## Q4. The two-stage breaking (29 November 2026, 19:35 PST)
+## Q4. The two-stage breaking (29 November 2026, 19:34 PST)
 
 Decision D9: the breaking is realized in two stages (put to the author in the thread at about 19:33 PST; work continues
 with it unless the author objects). Stage I: the pseudoscalar condensate $\langle\bar\Upsilon_{\rm ds}i\gamma_5
@@ -144,7 +144,7 @@ cg). Stage II: the spin-zero pair $(C\gamma_5)\otimes(i\sigma_2\sigma_3)$ leaves
 U(1)_{T_3}$ (7), plus the discrete $\mathbb Z_2$. Programs extended: Rust qg_group 16/16, Python 9/9, Wolfram 13/13; S1
 updated (the single-stage condensate of case 4 is kept as an alternative not used).
 
-## Q5. Field theory of the dark spinor and the potential Vds (29 November 2026, 19:50 PST)
+## Q5. Field theory of the dark spinor and the potential Vds (29 November 2026, 19:47 PST)
 
 The supplementary document S3 (.md, .tex, .pdf, with two figures) and its programs: Rust qg_vds (exact Grassmann
 algebra of 16 generators for the Euler-Lagrange terms; the closed-form stage-I effective potential), Python
@@ -179,4 +179,5 @@ the gravitational coupling, the dark sector, the MASTER provenance of the symbol
 | no. | time (PST) | error | how found | repair |
 |:--|:--|:------|:------|:------|
 | E1 | 29 Nov 2026, 18:59 | The first version of check G14 (Rust) and W11 (Wolfram) claimed $g^2=-\mathbb 1$ for $g=i(\mathbb 1_4\otimes i\sigma_1)$; in fact $g=-(\mathbb 1_4\otimes\sigma_1)$ and $g^2=+\mathbb 1$ | both programs reported FAIL on that part of the check | the statement was corrected to $g^2=+\mathbb 1$ ($g$ generates a group $\mathbb Z_2$) in the programs and the document; all checks pass |
-| E2 | 29 Nov 2026, 19:55 | In S3 (commit aad01f5, not yet pushed) the pair term of Vds had the sign that attracts $\psi^{\rm T}C\gamma_5\psi$, and S1 named $C\gamma_5\otimes i\sigma_2\sigma_3$ as the stage II pair. In the stage-I vacuum, $\psi=e^{-i\pi\gamma_5/4}\chi$ with $\chi$ of ordinary mass, and $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$: the ordinary s-wave pair of massive fermions is $\psi^{\rm T}C\psi$ | found while setting up stage II, confirmed by a Wolfram computation of the rotated pair matrices | the sign of the pair term in Vds and the field equation in S3 corrected; S1 now names $C\otimes i\sigma_2\sigma_3$ (the group programs had already verified that both choices leave SL(2,C) x U(1)_T3); delivery Q5b |
+| E2 | 29 Nov 2026, 19:50 | In S3 (commit aad01f5, not yet pushed) the pair term of Vds had the sign that attracts $\psi^{\rm T}C\gamma_5\psi$, and S1 named $C\gamma_5\otimes i\sigma_2\sigma_3$ as the stage II pair. In the stage-I vacuum, $\psi=e^{-i\pi\gamma_5/4}\chi$ with $\chi$ of ordinary mass, and $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$: the ordinary s-wave pair of massive fermions is $\psi^{\rm T}C\psi$ | found while setting up stage II, confirmed by a Wolfram computation of the rotated pair matrices | the sign of the pair term in Vds and the field equation in S3 corrected; S1 now names $C\otimes i\sigma_2\sigma_3$ (the group programs had already verified that both choices leave SL(2,C) x U(1)_T3); delivery Q5b |
+| E3 | 29 Nov 2026, 20:01 | The times of the entries Q4, Q5 and E2 (and Q3, rounded) were estimated instead of read from the clock, against the author's rule | noticed while writing the entry Q6 | corrected to the times of the corresponding commits, which git takes from the clock; every later time is read with `TZ=America/Los_Angeles date` first |
