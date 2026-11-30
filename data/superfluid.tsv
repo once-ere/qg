@@ -34,3 +34,9 @@ G_D_plus_gauge	2.4559
 G_contact	-11.65
 kF_star	0.014887
 mu_star	0.365907
+alpha_net	0.012732
+a_bohr	429.64
+E_bind	-1.4295e-5
+E_coul	-1.4817e-5
+E_contact_shift	3.74e-7
+inv_m_W	13.65

@@ -13,4 +13,5 @@ S11 phase-mode speed sqrt(Z_s/Z_t) is below 1 (causal); the weak-coupling value 
 S12 pair contributions to the masses: W1 = W2 (adds to the stage-I mass) and B (second Higgs mechanism), zeugon massless; amplitude mode: PASS (m_W1 = m_W2 = 0.066526, m_B = 0.039916, m_zeugon = 0, omega_A = 0.256079 (2.000 x the gap))
 S13 gauge share of the pair coupling with computed masses (Debye m_D, m_W from stage I and the pair, axial coupling of W1, W2): computed; the net gauge exchange REPELS at this benchmark: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441; G_D + net = 2.4559; longitudinal contact (not added) -11.65)
 S14 zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 1, g_N = 0.3): PASS (k_F* = 0.014887, mu* = 0.365907; net share at k_F*/2 = 26.077, at 2 k_F* = -9.550)
-verdict: 14 of 14 checks pass: ALL PASS
+S15 in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair; the W1, W2 core and contact change little: PASS (alpha_net = 0.012732, Bohr radius = 429.64, 1/m_W = 13.65; E_bind = -1.429513e-5 (Coulomb -1.481739e-5); contact shift +3.74e-7)
+verdict: 15 of 15 checks pass: ALL PASS

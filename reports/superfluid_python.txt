@@ -6,4 +6,5 @@ P04 lowest quasiparticle energy 2 Delta0 at k_F = sqrt(mu^2 - M^2): PASS (k_F = 
 P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 0.05650283 (Rust 0.05650284))
 P06 gauge share with computed masses (axial factor 3 + k^2/m^2 from the singlet spin sum; Debye masses; Fermi-surface quadrature) agrees with Rust: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441)
 P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_F* = 0.014887 (Rust 0.014887))
-verdict: 7 of 7 checks pass: ALL PASS
+P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust: PASS (E_bind = -1.429513e-05 (h = 1: -1.429529e-05, h = 0.5: -1.429517e-05); Rust -1.4295e-05)
+verdict: 8 of 8 checks pass: ALL PASS

@@ -7,7 +7,8 @@
    X03 the CJT functional equals the HS potential at the gap and lies below it elsewhere (five points);
    X04 the 16 x 16 Nambu-Gorkov matrix has eigenvalues +-E_- and +-E_+, each four times (Eigenvalues, one momentum);
    X05 figures written;
-   X06 the gauge share of the pair coupling with computed masses; X07 the window of low density where the zeugon dominates.
+   X06 the gauge share of the pair coupling with computed masses; X07 the window of low density where the zeugon dominates;
+   X08 the bound spin-zero pair in the vacuum.
    Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
    (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
 
@@ -84,6 +85,17 @@ check["X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye
 netW[x_?NumericQ] := Module[{mux = Sqrt[mm^2 + x^2]}, gI^2/4 avgFS[x, Sqrt[gI^2 (1/2) mux x/Pi^2]] - gI^2 avgFS[x, nv["m_W_stage1"]] - gN^2 avgFS[x, Sqrt[gN^2 2 mux x/Pi^2]]];
 ksW = Exp[lk /. FindRoot[netW[Exp[lk]] == 0, {lk, Log[0.005], Log[0.05]}, Method -> "Brent", WorkingPrecision -> 20]];
 check["X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust", Abs[ksW/num["kF_star"] - 1] < 10^-4, "k_F* = " <> ToString[N[ksW, 6]]];
+(* X08 the bound spin-zero pair in the vacuum: lowest eigenvalue of -u''/(2 m_r) + V u (NDEigenvalues, finite elements) *)
+mrB = mm/2; mW1 = nv["m_W_stage1"];
+alB = (gI^2/4 - gN^2)/(4 Pi); aB = 1/(alB mrB);
+vB[r_] := (-(gI^2/4) + gN^2)/(4 Pi r) + gI^2 Exp[-mW1 r]/(4 Pi r);
+(* NDEigenvalues returns the eigenvalues of smallest magnitude; the shift s = 2 |E_Coulomb| makes the ground state the
+   one of smallest magnitude (E_n + s > |E_Coulomb| for every excited state) *)
+sB = alB^2 mrB;
+eB = First[NDEigenvalues[{-u''[r]/(2 mrB) + (vB[r] + sB) u[r], DirichletCondition[u[r] == 0, True]}, u[r], {r, 10^-4, 40 aB}, 1,
+    Method -> {"PDEDiscretization" -> {"FiniteElement", "MeshOptions" -> {"MaxCellMeasure" -> 0.5}}}]] - sB;
+check["X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust", eB < 0 && Abs[eB/num["E_bind"] - 1] < 2*^-3,
+  "E_bind = " <> ToString[CForm[N[eB, 6]]] <> ", Coulomb " <> ToString[CForm[N[-alB^2 mrB/2, 6]]]];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];

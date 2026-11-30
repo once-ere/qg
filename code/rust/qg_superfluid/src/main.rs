@@ -27,7 +27,8 @@
 //! gap; S05 KS (lambda = 0) = CJT and its gap; KS with lambda; S06 first excited state = Delta_g at k_F; S07 pairing for
 //! any attraction when mu > M (Cooper instability), none in the vacuum (mu = 0) for the same weak coupling; S08 the
 //! zeugon contribution to G and the screened exchanges of the massive vectors (assumed masses); S13 the same with computed
-//! masses and the axial coupling of W1, W2; S14 the window of low density in which the zeugon dominates.
+//! masses and the axial coupling of W1, W2; S14 the window of low density in which the zeugon dominates; S15 the bound
+//! spin-zero pair in the vacuum (zeugon-mediated binding).
 //!
 //! HOW TO RUN (from code/rust):
 //!   cargo run --release -p qg_superfluid -- ../../reports/superfluid_rust.txt ../../data/superfluid.tsv
@@ -397,6 +398,56 @@ fn main() {
         format!("k_F* = {:.6}, mu* = {:.6}; net share at k_F*/2 = {:.3}, at 2 k_F* = {:.3}", kfstar, (p.m * p.m + kfstar * kfstar).sqrt(), net_at(0.5 * kfstar), net_at(2.0 * kfstar)));
     r.val("kF_star", format!("{:.6}", kfstar));
     r.val("mu_star", format!("{:.6}", (p.m * p.m + kfstar * kfstar).sqrt()));
+
+    // S15 zeugon-mediated binding of a spin-zero u-d pair in the VACUUM (no Fermi sea, no pair condensate): the zeugon
+    // and the fermion-number boson are massless there, W1, W2 have the stage-I mass. Static potential between u and d
+    // (spin singlet, T3 = 0): V(r) = [-(g_I^2/4) + g_N^2]/(4 pi r) + g_I^2 e^{-m_W r}/(4 pi r) (the W1 + W2 Yukawa part
+    // of the axial exchange: 2 x 2 x (1/4)); reduced mass M0/2. Ground state of u'' = 2 m_r (V - E) u by Numerov
+    // shooting and bisection on E (zero nodes). Binding needs g_N < g_I/2. The contact part of the W exchange,
+    // (1/(2 f_W^2)) delta^3(r), shifts the energy to first order by (1/(2 f_W^2)) |psi(0)|^2, estimated with the
+    // Coulomb ground state |psi(0)|^2 = 1/(pi a^3).
+    {
+        let mr = p.m / 2.0;
+        let alpha = (gi * gi / 4.0 - gn * gn) / (4.0 * PI);
+        let vpot = |rr: f64| (-(gi * gi / 4.0) + gn * gn) / (4.0 * PI * rr) + gi * gi * (-mw1 * rr).exp() / (4.0 * PI * rr);
+        let e_coul = -alpha * alpha * mr / 2.0;
+        let a_bohr = 1.0 / (alpha * mr);
+        let shoot = |e: f64| -> (f64, usize) {
+            let (rmax, n) = (40.0 * a_bohr, 200000usize);
+            let h = rmax / n as f64;
+            let kf_ = |rr: f64| 2.0 * mr * (vpot(rr) - e);
+            let (mut up, mut uc) = (0.0f64, h);
+            let (mut k0, mut k1) = (0.0f64, kf_(h));
+            let mut nodes = 0usize;
+            for i in 2..=n {
+                let rr = i as f64 * h;
+                let k2 = kf_(rr);
+                let un = if i > 2 { (2.0 * uc * (1.0 + 5.0 * h * h * k1 / 12.0) - up * (1.0 - h * h * k0 / 12.0)) / (1.0 - h * h * k2 / 12.0) }
+                         else { 2.0 * uc * (1.0 + 5.0 * h * h * k1 / 12.0) / (1.0 - h * h * k2 / 12.0) };
+                if un * uc < 0.0 { nodes += 1; }
+                up = uc; uc = un; k0 = k1; k1 = k2;
+                if uc.abs() > 1e200 { break; }
+            }
+            (uc, nodes)
+        };
+        let (mut lo, mut hi) = (2.0 * e_coul, 1e-3 * e_coul);
+        let mut flo = shoot(lo);
+        for _ in 0..80 {
+            let mid = 0.5 * (lo + hi);
+            let fm = shoot(mid);
+            if fm.1 == 0 && (fm.0 > 0.0) == (flo.0 > 0.0) { lo = mid; flo = fm; } else { hi = mid; }
+        }
+        let e0 = 0.5 * (lo + hi);
+        let shift = 1.0 / (2.0 * mw1 * mw1 / (gi * gi)) / (PI * a_bohr.powi(3));
+        r.check("S15", "in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair; the W1, W2 core and contact change little", e0 < 0.0 && e0 > e_coul && (shift / e0).abs() < 0.1,
+            format!("alpha_net = {:.6}, Bohr radius = {:.2}, 1/m_W = {:.2}; E_bind = {:.6e} (Coulomb {:.6e}); contact shift +{:.2e}", alpha, a_bohr, 1.0 / mw1, e0, e_coul, shift));
+        r.val("alpha_net", format!("{:.6}", alpha));
+        r.val("a_bohr", format!("{:.2}", a_bohr));
+        r.val("E_bind", format!("{:.4e}", e0));
+        r.val("E_coul", format!("{:.4e}", e_coul));
+        r.val("E_contact_shift", format!("{:.2e}", shift));
+        r.val("inv_m_W", format!("{:.2}", 1.0 / mw1));
+    }
 
     // curves for the figures
     let mut pot = String::from("Delta\tOmega_HS\tGamma_CJT\tE_KS0\tE_KSlam\n");

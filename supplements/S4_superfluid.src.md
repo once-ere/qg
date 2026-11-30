@@ -156,8 +156,25 @@ $k_F$ and the Fermi-surface average approaches $\ln(4k_F^2/m_D^2)/(32k_F^2)$, wh
 the constant $-1/(16f_W^2)$. With the stage-I mass of $W^1$, $W^2$ and the Debye screening of the fermion-number boson
 alone (the pair contributions, which would reduce the repulsion, are left out, so the estimate is conservative), the net
 gauge share attracts for $k_F<k_F^*$={{value: data/superfluid.tsv : kF_star}}$\,\Lambda$, i.e. $\mu<\mu^*$={{value: data/superfluid.tsv : mu_star}}$\,\Lambda$.
-In that dilute window the zeugon mediates the pairing, as the hypothesis requires; the gap there is exponentially small
-and is not yet computed.
+In that window the contact strength $G$ becomes large (of order ten and more), and the gap equation of the contact model
+then has no solution below the cutoff: the Fermi-surface average, which assumes a gap much smaller than the Fermi
+energy, fails there. The dilute limit must be treated with the full potential, beginning with two dark spinors alone.
+
+**The bound pair in the vacuum.** Without a Fermi sea and without a pair condensate, nothing screens the zeugon or the
+fermion-number boson: both are massless, and $W^1$, $W^2$ keep the mass of the first breaking. The static potential
+between u and d in the spin-zero state is
+$$V(r)=\frac{-g_{\rm I}^2/4+g_N^2}{4\pi r}+\frac{g_{\rm I}^2\,e^{-m_{W,\rm I}r}}{4\pi r},$$
+a Coulomb attraction with strength $\alpha_{\rm net}=(g_{\rm I}^2/4-g_N^2)/(4\pi)$={{value: data/superfluid.tsv : alpha_net}}
+(positive, i.e. attractive, when $g_N<g_{\rm I}/2$), plus the short-range repulsion of $W^1$, $W^2$ (range
+$1/m_{W,\rm I}$={{value: data/superfluid.tsv : inv_m_W}}$\,\Lambda^{-1}$). With the reduced mass $M_0/2$ the Bohr radius is
+$a=1/(\alpha_{\rm net}M_0/2)$={{value: data/superfluid.tsv : a_bohr}}$\,\Lambda^{-1}$, much larger than the range of the
+repulsion. The radial Schroedinger equation $-u''/(2m_r)+V(r)u=Eu$ ($m_r=M_0/2$) has the ground state
+$E$={{value: data/superfluid.tsv : E_bind}}$\,\Lambda$, close to the Coulomb value $-\alpha_{\rm net}^2m_r/2$={{value: data/superfluid.tsv : E_coul}}$\,\Lambda$;
+the contact part of the $W$ exchange changes it by about +{{value: data/superfluid.tsv : E_contact_shift}}$\,\Lambda$ (first
+order). **In the vacuum the zeugon binds two dark spinors into a spin-zero pair.** A dilute gas of such pairs is a gas of
+bosons, whose Bose-Einstein condensate is the superfluid in the limit of low density; between this limit and the
+benchmark density the pairing crosses over from tightly bound pairs, held by the zeugon, to Cooper pairs, held by Vds.
+The properties of the dilute Bose gas of pairs (their scattering length and the speed of sound) are not yet computed.
 
 # 7. Results: ground state, first excited state, gap
 
@@ -233,6 +250,7 @@ of $\mu$, $\Lambda$ and the couplings that cosmology would require.
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
 | $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |
 | $\vec\Sigma$, $\Sigma^i$, $t\cdot t$, $f_W$, $k_F^*$, $\mu^*$ | spin, isospin factor, decay constant of the first breaking, edge of the zeugon-dominated window |
+| $V(r)$, $\alpha_{\rm net}$, $a$, $m_r$, $u(r)$, $E$ | potential between u and d in the vacuum, its Coulomb strength, Bohr radius, reduced mass, radial wave function, energy of the bound pair |
 
 # References
 

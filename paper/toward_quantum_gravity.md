@@ -238,7 +238,11 @@ of $W^{1,2}$, whose exchange in the spin-zero pair is twice as strong as that of
 together repel (-0.5441 against $G_D$=3.0000): at this density the pairing is
 driven by Vds. The zeugon dominates only at low density, $k_F<k_F^*$=0.014887 $\Lambda$, where its
 attraction grows while the repulsion of $W^{1,2}$ saturates. The exchange of the absorbed Goldstone mode adds a contact
-term whose relation to Vds (double counting) is not yet settled.
+term whose relation to Vds (double counting) is not yet settled. In the vacuum, where nothing screens the zeugon, it binds a u-d pair of spin zero
+with the Coulomb strength $\alpha_{\rm net}=(g_{\rm I}^2/4-g_N^2)/(4\pi)$=0.012732 (attractive for
+$g_N<g_{\rm I}/2$) and binding energy -1.4295e-5 $\Lambda$ (radial Schroedinger equation, reduced mass
+$M_0/2$, with the short-range repulsion of $W^{1,2}$): at low density the superfluid is a Bose-Einstein condensate of
+pairs bound by the zeugon.
 
 # Gravitation: Lord's gauge theory
 
@@ -372,6 +376,7 @@ https://github.com/once-ere/qg.
 * $\Delta$, $\Delta_0$, $\Delta_t$, $\Delta_s$, $F$, $\lambda$: pair field, its value, trial gap, KS potential, anomalous density, KS parameter
 * $\Omega_{\rm HS}$, $\Gamma_{\rm CJT}$, $E_g$, $T_s$, $\Omega_0$: the three functionals; ground-state energy
 * $Z_t$, $Z_s$, $v_s$, $V_{\rm eff}$: kinetic coefficients, Goldstone speed, effective potential of the superfluid
+* $\alpha_{\rm net}$: Coulomb strength of the zeugon attraction minus the repulsion of the fermion-number boson
 * $m_B$, $m_{W,\rm pair}$, $m_V$, $r$, $m_D$, $m_W$, $k_F^*$: vector masses; distance; screening mass of the zeugon; total mass of $W^{1,2}$; edge of the zeugon-dominated window
 * $f_W$, $m_{W^{1,2}}$, $k$: decay constant of the would-be Goldstone mode of the first breaking; mass of $W^1$, $W^2$; momentum
 * $e_a{}^\mu$, $\omega_{\mu ab}$, $\Sigma_\mu$, $R_{\mu\nu\rho\sigma}$, $\mathbb S$: tetrad, spin connection, spinor connection, curvature, change of representation

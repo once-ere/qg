@@ -6,4 +6,5 @@ X04 Nambu-Gorkov eigenvalues +-E_-, +-E_+ (four times each): PASS (largest devia
 X05 figures written: PASS (three figures)
 X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye masses, NIntegrate) agrees with Rust: PASS (G_Z = 0.14334, G_W = -0.62654, G_B = -0.060876, net -0.54407)
 X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* = 0.0148867)
-verdict: 7 of 7 checks pass: ALL PASS
+X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust: PASS (E_bind = -0.00001429512754118943, Coulomb -0.000014817387998232082)
+verdict: 8 of 8 checks pass: ALL PASS

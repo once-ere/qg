@@ -212,6 +212,43 @@ def main(out):
     ks = math.exp(c)
     check("P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust", abs(ks / vals["kF_star"] - 1) < 1e-4,
           f"k_F* = {ks:.6f} (Rust {vals['kF_star']:.6f})")
+    # (8) the bound spin-zero pair in the vacuum. Route: finite differences on a uniform grid (second-order), lowest
+    # eigenvalue of the tridiagonal Hamiltonian -u''/(2 m_r) + V u by inverse iteration with a shift (Thomas algorithm),
+    # instead of shooting.
+    mr = M / 2
+    gIv, gNv, mW1 = vals["g_I"], 0.3, vds["m_W_stage1"]
+    Vr = lambda r: (-(gIv * gIv / 4) + gNv * gNv) / (4 * math.pi * r) + gIv * gIv * math.exp(-mW1 * r) / (4 * math.pi * r)
+    al = (gIv * gIv / 4 - gNv * gNv) / (4 * math.pi)
+    abohr = 1 / (al * mr)
+    def lowest(h):
+        n = int(40 * abohr / h)
+        diag = [1 / (mr * h * h) + Vr((i + 1) * h) for i in range(n)]
+        off = -1 / (2 * mr * h * h)
+        shift = -al * al * mr / 2 * 1.3
+        x = [math.sin(math.pi * (i + 1) / (n + 1)) * math.exp(-(i + 1) * h / abohr) for i in range(n)]
+        lam = 0.0
+        for _ in range(30):
+            # solve (H - shift) y = x by the Thomas algorithm
+            a = [d - shift for d in diag]
+            cp = [0.0] * n; dp = [0.0] * n
+            cp[0] = off / a[0]; dp[0] = x[0] / a[0]
+            for i in range(1, n):
+                den = a[i] - off * cp[i - 1]
+                cp[i] = off / den
+                dp[i] = (x[i] - off * dp[i - 1]) / den
+            y = [0.0] * n
+            y[-1] = dp[-1]
+            for i in range(n - 2, -1, -1):
+                y[i] = dp[i] - cp[i] * y[i + 1]
+            nrm = math.sqrt(sum(v * v for v in y))
+            x = [v / nrm for v in y]
+            Hx = [diag[i] * x[i] + off * ((x[i - 1] if i > 0 else 0) + (x[i + 1] if i < n - 1 else 0)) for i in range(n)]
+            lam = sum(a_ * b_ for a_, b_ in zip(x, Hx))
+        return lam
+    e1, e2 = lowest(1.0), lowest(0.5)
+    eb = (4 * e2 - e1) / 3          # Richardson: second-order grid error removed
+    check("P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust",
+          eb < 0 and abs(eb / vals["E_bind"] - 1) < 2e-3, f"E_bind = {eb:.6e} (h = 1: {e1:.6e}, h = 0.5: {e2:.6e}); Rust {vals['E_bind']:.4e}")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

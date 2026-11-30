@@ -240,6 +240,20 @@ dominates only for $k_F<k_F^*$. This bears on the author's requirement that the 
 **Not yet made.** The gap in the zeugon-dominated window; the status of the contact term (double counting with Vds);
 the screening of $W^{1,2}$ by the axial charge of the medium.
 
+## Q14. The bound spin-zero pair in the vacuum (30 November 2026, 06:22 PST)
+
+Delivered: checks S15 (Rust, Numerov shooting), P08 (Python, finite differences and inverse iteration), X08 (Wolfram,
+NDEigenvalues): in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair with a
+Coulomb-like potential; the short-range repulsion of $W^{1,2}$ and its contact part change the binding energy by a few
+per cent. In the zeugon-dominated window of low density the contact model fails (no gap below the cutoff); the
+superfluid there is the condensate of these bound pairs. S4 Section 6 and the manuscript state it.
+
+**Checks at this delivery.** qg_superfluid 15/15, check_superfluid.py 8/8, check_superfluid.wls 8/8, ALL PASS; the three
+binding energies agree to better than $2\times10^{-3}$.
+
+**Not yet made.** Scattering length and sound speed of the dilute gas of pairs; the crossover between bound pairs and
+Cooper pairs.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |

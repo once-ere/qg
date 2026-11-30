@@ -156,8 +156,25 @@ $k_F$ and the Fermi-surface average approaches $\ln(4k_F^2/m_D^2)/(32k_F^2)$, wh
 the constant $-1/(16f_W^2)$. With the stage-I mass of $W^1$, $W^2$ and the Debye screening of the fermion-number boson
 alone (the pair contributions, which would reduce the repulsion, are left out, so the estimate is conservative), the net
 gauge share attracts for $k_F<k_F^*$=0.014887$\,\Lambda$, i.e. $\mu<\mu^*$=0.365907$\,\Lambda$.
-In that dilute window the zeugon mediates the pairing, as the hypothesis requires; the gap there is exponentially small
-and is not yet computed.
+In that window the contact strength $G$ becomes large (of order ten and more), and the gap equation of the contact model
+then has no solution below the cutoff: the Fermi-surface average, which assumes a gap much smaller than the Fermi
+energy, fails there. The dilute limit must be treated with the full potential, beginning with two dark spinors alone.
+
+**The bound pair in the vacuum.** Without a Fermi sea and without a pair condensate, nothing screens the zeugon or the
+fermion-number boson: both are massless, and $W^1$, $W^2$ keep the mass of the first breaking. The static potential
+between u and d in the spin-zero state is
+$$V(r)=\frac{-g_{\rm I}^2/4+g_N^2}{4\pi r}+\frac{g_{\rm I}^2\,e^{-m_{W,\rm I}r}}{4\pi r},$$
+a Coulomb attraction with strength $\alpha_{\rm net}=(g_{\rm I}^2/4-g_N^2)/(4\pi)$=0.012732
+(positive, i.e. attractive, when $g_N<g_{\rm I}/2$), plus the short-range repulsion of $W^1$, $W^2$ (range
+$1/m_{W,\rm I}$=13.65$\,\Lambda^{-1}$). With the reduced mass $M_0/2$ the Bohr radius is
+$a=1/(\alpha_{\rm net}M_0/2)$=429.64$\,\Lambda^{-1}$, much larger than the range of the
+repulsion. The radial Schroedinger equation $-u''/(2m_r)+V(r)u=Eu$ ($m_r=M_0/2$) has the ground state
+$E$=-1.4295e-5$\,\Lambda$, close to the Coulomb value $-\alpha_{\rm net}^2m_r/2$=-1.4817e-5$\,\Lambda$;
+the contact part of the $W$ exchange changes it by about +3.74e-7$\,\Lambda$ (first
+order). **In the vacuum the zeugon binds two dark spinors into a spin-zero pair.** A dilute gas of such pairs is a gas of
+bosons, whose Bose-Einstein condensate is the superfluid in the limit of low density; between this limit and the
+benchmark density the pairing crosses over from tightly bound pairs, held by the zeugon, to Cooper pairs, held by Vds.
+The properties of the dilute Bose gas of pairs (their scattering length and the speed of sound) are not yet computed.
 
 # 7. Results: ground state, first excited state, gap
 
@@ -221,7 +238,8 @@ S11 phase-mode speed sqrt(Z_s/Z_t) is below 1 (causal); the weak-coupling value 
 S12 pair contributions to the masses: W1 = W2 (adds to the stage-I mass) and B (second Higgs mechanism), zeugon massless; amplitude mode: PASS (m_W1 = m_W2 = 0.066526, m_B = 0.039916, m_zeugon = 0, omega_A = 0.256079 (2.000 x the gap))
 S13 gauge share of the pair coupling with computed masses (Debye m_D, m_W from stage I and the pair, axial coupling of W1, W2): computed; the net gauge exchange REPELS at this benchmark: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441; G_D + net = 2.4559; longitudinal contact (not added) -11.65)
 S14 zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 1, g_N = 0.3): PASS (k_F* = 0.014887, mu* = 0.365907; net share at k_F*/2 = 26.077, at 2 k_F* = -9.550)
-verdict: 14 of 14 checks pass: ALL PASS
+S15 in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair; the W1, W2 core and contact change little: PASS (alpha_net = 0.012732, Bohr radius = 429.64, 1/m_W = 13.65; E_bind = -1.429513e-5 (Coulomb -1.481739e-5); contact shift +3.74e-7)
+verdict: 15 of 15 checks pass: ALL PASS
 ```
 
 ```text
@@ -233,7 +251,8 @@ P04 lowest quasiparticle energy 2 Delta0 at k_F = sqrt(mu^2 - M^2): PASS (k_F = 
 P05 KS gap with the quartic correction lambda agrees with Rust: PASS (Delta_s = 0.05650283 (Rust 0.05650284))
 P06 gauge share with computed masses (axial factor 3 + k^2/m^2 from the singlet spin sum; Debye masses; Fermi-surface quadrature) agrees with Rust: PASS (m_D = 0.1203, m_W = 0.0989, m_B = 0.0825; G_Z = 0.1433, G_W = -0.6265, G_B = -0.0609, net -0.5441)
 P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_F* = 0.014887 (Rust 0.014887))
-verdict: 7 of 7 checks pass: ALL PASS
+P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust: PASS (E_bind = -1.429513e-05 (h = 1: -1.429529e-05, h = 0.5: -1.429517e-05); Rust -1.4295e-05)
+verdict: 8 of 8 checks pass: ALL PASS
 ```
 
 ```text
@@ -245,7 +264,8 @@ X04 Nambu-Gorkov eigenvalues +-E_-, +-E_+ (four times each): PASS (largest devia
 X05 figures written: PASS (three figures)
 X06 gauge share with computed masses (singlet spin sum 3 + k^2/m^2, Debye masses, NIntegrate) agrees with Rust: PASS (G_Z = 0.14334, G_W = -0.62654, G_B = -0.060876, net -0.54407)
 X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* = 0.0148867)
-verdict: 7 of 7 checks pass: ALL PASS
+X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust: PASS (E_bind = -0.00001429512754118943, Coulomb -0.000014817387998232082)
+verdict: 8 of 8 checks pass: ALL PASS
 ```
 
 # 10. Symbols used in this document
@@ -270,6 +290,7 @@ verdict: 7 of 7 checks pass: ALL PASS
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
 | $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |
 | $\vec\Sigma$, $\Sigma^i$, $t\cdot t$, $f_W$, $k_F^*$, $\mu^*$ | spin, isospin factor, decay constant of the first breaking, edge of the zeugon-dominated window |
+| $V(r)$, $\alpha_{\rm net}$, $a$, $m_r$, $u(r)$, $E$ | potential between u and d in the vacuum, its Coulomb strength, Bohr radius, reduced mass, radial wave function, energy of the bound pair |
 
 # References
 
