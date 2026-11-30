@@ -161,6 +161,19 @@ looked at.
 **Not yet made:** stage II (the superfluid by CJT, HS and KS), the effective Lagrangians and Veff, the gravitational
 coupling, the dark sector, the article.
 
+## Q6. Stage II, the superfluid, part 1 (29 November 2026, 19:59 PST)
+
+Supplementary document S4 (part 1) and its programs: Rust qg_superfluid (8/8: Nambu-Gorkov spectrum by
+diagonalization, HS potential and gap equation, CJT functional below HS and equal at the gap, KS functional with a
+quartic correction, first excited state at the Fermi momentum, Cooper instability, the zeugon share of the pair
+strength), Python check_superfluid.py (5/5, null spaces instead of diagonalization), Wolfram check_superfluid.wls
+(5/5, three figures). Benchmark (units of the cutoff): M = M0 of stage I, mu = 0.6, G = G_D + G_Z with G_D = 3; gap
+2 Delta0 about 0.18. Finding stated plainly: the zeugon is the only attractive gauge exchange but supplies about one
+sixth of the pair strength here; the pairing is driven by Vds.
+
+**Not yet made:** S4 part 2 (effective Lagrangians with kinetic parts, Veff, second Higgs mechanism, SFBSv, evolution),
+the gravitational coupling, the dark sector, the MASTER provenance of the symbols, the article.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |
