@@ -9,4 +9,5 @@ P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_
 P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust: PASS (E_bind = -1.429513e-05 (h = 1: -1.429529e-05, h = 0.5: -1.429517e-05); Rust -1.4295e-05)
 P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x gap agree with Rust: PASS (Z_t = 1.802051, omega_A = 0.256082 = 2.0000 x the gap (Rust 0.256079))
 P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust: PASS (period 25.626188 (Rust 25.626187; small oscillations 24.536077))
-verdict: 10 of 10 checks pass: ALL PASS
+P11 oscillating condensate: <w> by turning-point integrals; FLRW scale factor after 60 periods agree with Rust: PASS (<w> = -0.02316 and -0.000211 (Rust -0.02316 and -0.000211); a = 9.5980 (Rust 9.598))
+verdict: 11 of 11 checks pass: ALL PASS

@@ -43,3 +43,8 @@ inv_m_W	13.65
 T_quench	25.626187
 T_small	24.536077
 x1_quench	1.422621
+w_quench	-0.02316
+w_small	-0.000211
+a_end	9.5980
+rho_a3_early	5.66e-3
+rho_a3_late	6.63e-6

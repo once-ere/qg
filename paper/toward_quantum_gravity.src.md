@@ -289,7 +289,10 @@ is natural for a cutoff of order 10 meV, but the sign is opposite to the observe
 explain the dark energy. The superfluid energy $\Omega_0$ belongs to matter at finite density, not to the vacuum, and is
 not included; the zero-point terms of the massive $W^{1,2}$ (order $m_W^2\Lambda^2$) are not yet included.
 
-**Dark matter.** The candidates are the massive particles of the two breakings: the vectors $W^{1,2}$, the fermion-number
+**Dark matter.** A homogeneous oscillation of the pair condensate about its ground state has the averaged equation of
+state $w$={{value: data/superfluid.tsv : w_small}} for a small amplitude ({{value: data/superfluid.tsv : w_quench}} after a quench to
+half the ground-state value), and in a flat FLRW universe its energy density dilutes as $a^{-3}$: it behaves like cold,
+pressureless matter. The candidates are also the massive particles of the two breakings: the vectors $W^{1,2}$, the fermion-number
 boson and the dilation field; the amplitude mode; the gapped quasiparticles; and bound pairs. Each is dark (no Standard
 Model charge) and couples to ordinary matter only through gravity. The massless zeugon would be dark radiation, bounded
 by the measured number of relativistic species. Their stability, production in the early universe, relic density and
@@ -382,7 +385,7 @@ https://github.com/once-ere/qg.
 * $e_a{}^\mu$, $\omega_{\mu ab}$, $\Sigma_\mu$, $R_{\mu\nu\rho\sigma}$, $\mathbb S$: tetrad, spin connection, spinor connection, curvature, change of representation
 * $G^A_\mu$, $W'^a_\mu$, $B'_\mu$, $t^A$, $\tau^a$, $Y$, $f$: gluon, weak and hypercharge fields, generators, hypercharge, a Standard Model field
 * $\mathcal C_{ba}{}^e$, $a_{ab}{}^e$, $g$ (Lord): Lord's frame coefficients, Yang-Mills fields and coupling
-* $T_{\mu\nu}$, $\rho_{\rm vac}$, $w$: energy-momentum tensor, vacuum energy density, equation of state
+* $T_{\mu\nu}$, $\rho_{\rm vac}$, $w$, $a$: energy-momentum tensor, vacuum energy density, equation of state, scale factor
 * $\rho_\Lambda$, $N_B$, $N_F$, $c$, $c_{\rm dark}$, $c_{\rm all}$, $\Lambda_*$: observed dark-energy density; numbers of bosonic and fermionic degrees of freedom; vacuum energy in units of $\Lambda^4$ (dark sector; with the Standard Model); cutoff that reproduces $\rho_\Lambda$
 * $e_0,\dots,e_7$, $q$, $\mathrm{i},\mathrm{j},\mathrm{k}$, $S$, $\eta$: octonion units, a quaternion and its units, unit bi-quaternion, rapidity
 

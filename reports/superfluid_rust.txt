@@ -15,4 +15,5 @@ S13 gauge share of the pair coupling with computed masses (Debye m_D, m_W from s
 S14 zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 1, g_N = 0.3): PASS (k_F* = 0.014887, mu* = 0.365907; net share at k_F*/2 = 26.077, at 2 k_F* = -9.550)
 S15 in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair; the W1, W2 core and contact change little: PASS (alpha_net = 0.012732, Bohr radius = 429.64, 1/m_W = 13.65; E_bind = -1.429513e-5 (Coulomb -1.481739e-5); contact shift +3.74e-7)
 S16 evolution after a quench to Delta = Delta0/2: energy conserved, period of the numerical solution = quadrature period: PASS (period 25.626187 (Runge-Kutta), 25.626187 (quadrature); small-oscillation period 2 pi/omega_A = 24.536077; largest energy error 1.7e-17; turning points 0.500000 and 1.422621 Delta0)
-verdict: 16 of 16 checks pass: ALL PASS
+S17 oscillating condensate: <w> -> 0 for small oscillations (dust); in FLRW rho a^3 tends to a constant: PASS (<w> = -0.02316 (quench to Delta0/2), -0.000211 (start at 0.95 Delta0); FLRW: a grows to 9.5980 in 60 periods; rho a^3 changes by 5.66e-3 over periods 0-10 and by 6.63e-6 over periods 50-60)
+verdict: 17 of 17 checks pass: ALL PASS

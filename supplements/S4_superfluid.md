@@ -167,7 +167,7 @@ $$V(r)=\frac{-g_{\rm I}^2/4+g_N^2}{4\pi r}+\frac{g_{\rm I}^2\,e^{-m_{W,\rm I}r}}
 a Coulomb attraction with strength $\alpha_{\rm net}=(g_{\rm I}^2/4-g_N^2)/(4\pi)$=0.012732
 (positive, i.e. attractive, when $g_N<g_{\rm I}/2$), plus the short-range repulsion of $W^1$, $W^2$ (range
 $1/m_{W,\rm I}$=13.65$\,\Lambda^{-1}$). With the reduced mass $M_0/2$ the Bohr radius is
-$a=1/(\alpha_{\rm net}M_0/2)$=429.64$\,\Lambda^{-1}$, much larger than the range of the
+$a_B=1/(\alpha_{\rm net}M_0/2)$=429.64$\,\Lambda^{-1}$, much larger than the range of the
 repulsion. The radial Schroedinger equation $-u''/(2m_r)+V(r)u=Eu$ ($m_r=M_0/2$) has the ground state
 $E$=-1.4295e-5$\,\Lambda$, close to the Coulomb value $-\alpha_{\rm net}^2m_r/2$=-1.4817e-5$\,\Lambda$;
 the contact part of the $W$ exchange changes it by about +3.74e-7$\,\Lambda$ (first
@@ -259,6 +259,24 @@ the oscillation does not damp; in the full theory it decays slowly, as the ampli
 
 ![The pair field after a quench to $\Delta_0/2$, solved with the IDA method; the horizontal line is the ground state.](../figures/superfluid_quench.pdf){width=80%}
 
+**The oscillating condensate as a source of gravity.** The energy density and the pressure of a homogeneous pair field,
+with the vacuum value $V_{\rm eff}(\Delta_0)$ removed (that constant acts like a cosmological constant and is the subject of
+the estimate of the vacuum energy, not of this paragraph), are
+$$\rho=Z_t\dot\Delta^2+U,\qquad p=Z_t\dot\Delta^2-U,\qquad U=V_{\rm eff}(\Delta)-V_{\rm eff}(\Delta_0).$$
+Averaged over one period, the equation of state $w=\langle p\rangle/\langle\rho\rangle$ is -0.02316 for
+the oscillation after the quench to $\Delta_0/2$, and -0.000211 for a small oscillation (start at
+$0.95\,\Delta_0$): a harmonic oscillation has equal mean kinetic and potential energy, so $w\to0$. **An oscillating
+condensate of pairs behaves like pressureless matter (dust)**, which is what a dark-matter candidate must do. In a flat
+Friedmann-Lemaitre-Robertson-Walker (FLRW) universe with scale factor $a(t)$ and Hubble rate $H=\dot a/a$,
+$$H^2=\frac{8\pi G}{3}\rho,\qquad 2Z_t\big(\ddot\Delta+3H\dot\Delta\big)=-V'_{\rm eff}(\Delta),$$
+the oscillation is damped by the expansion and $\rho a^3$ tends to a constant: over the first ten periods it changes by
+5.66e-3, over periods 50 to 60 by 6.63e-6, while $a$
+grows to 9.5980. (The ratio of the expansion rate to the oscillation frequency, set to $0.05$ at
+the start so that the computation is short, is a choice of illustration; in the real universe it is smaller by many
+orders of magnitude, which makes the dust behaviour more exact.)
+
+![The pair field in a flat FLRW universe (IDA): the oscillation about $\Delta_0$ is damped by the expansion.](../figures/superfluid_flrw.pdf){width=80%}
+
 # 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
@@ -296,7 +314,8 @@ S13 gauge share of the pair coupling with computed masses (Debye m_D, m_W from s
 S14 zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 1, g_N = 0.3): PASS (k_F* = 0.014887, mu* = 0.365907; net share at k_F*/2 = 26.077, at 2 k_F* = -9.550)
 S15 in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair; the W1, W2 core and contact change little: PASS (alpha_net = 0.012732, Bohr radius = 429.64, 1/m_W = 13.65; E_bind = -1.429513e-5 (Coulomb -1.481739e-5); contact shift +3.74e-7)
 S16 evolution after a quench to Delta = Delta0/2: energy conserved, period of the numerical solution = quadrature period: PASS (period 25.626187 (Runge-Kutta), 25.626187 (quadrature); small-oscillation period 2 pi/omega_A = 24.536077; largest energy error 1.7e-17; turning points 0.500000 and 1.422621 Delta0)
-verdict: 16 of 16 checks pass: ALL PASS
+S17 oscillating condensate: <w> -> 0 for small oscillations (dust); in FLRW rho a^3 tends to a constant: PASS (<w> = -0.02316 (quench to Delta0/2), -0.000211 (start at 0.95 Delta0); FLRW: a grows to 9.5980 in 60 periods; rho a^3 changes by 5.66e-3 over periods 0-10 and by 6.63e-6 over periods 50-60)
+verdict: 17 of 17 checks pass: ALL PASS
 ```
 
 ```text
@@ -311,7 +330,8 @@ P07 zeugon-dominated window k_F < k_F* (regula falsi) agrees with Rust: PASS (k_
 P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteration) agrees with Rust: PASS (E_bind = -1.429513e-05 (h = 1: -1.429529e-05, h = 0.5: -1.429517e-05); Rust -1.4295e-05)
 P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x gap agree with Rust: PASS (Z_t = 1.802051, omega_A = 0.256082 = 2.0000 x the gap (Rust 0.256079))
 P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust: PASS (period 25.626188 (Rust 25.626187; small oscillations 24.536077))
-verdict: 10 of 10 checks pass: ALL PASS
+P11 oscillating condensate: <w> by turning-point integrals; FLRW scale factor after 60 periods agree with Rust: PASS (<w> = -0.02316 and -0.000211 (Rust -0.02316 and -0.000211); a = 9.5980 (Rust 9.598))
+verdict: 11 of 11 checks pass: ALL PASS
 ```
 
 ```text
@@ -326,7 +346,8 @@ X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* =
 X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust: PASS (E_bind = -0.00001429512754118943, Coulomb -0.000014817387998232082)
 X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair masses agree with Rust: PASS (Z_s = 0.539835, Z_t = 1.80205, v_s = 0.547327)
 X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written: PASS (period 25.6262 (Rust 25.626187))
-verdict: 10 of 10 checks pass: ALL PASS
+X11 oscillating condensate: <w> (NIntegrate) and the FLRW scale factor (IDA) agree with Rust; figure written: PASS (<w> = -0.023155 and -0.0002106; a = 9.59797)
+verdict: 11 of 11 checks pass: ALL PASS
 ```
 
 # 11. Symbols used in this document
@@ -350,11 +371,12 @@ verdict: 10 of 10 checks pass: ALL PASS
 | $\mathcal L_{\rm eff}$, $V_{\rm eff}$, $Z_t$, $Z_s$, $v_s$, $\omega_A$, $\omega$, $q$, $\hat z$ | effective Lagrangian, its potential part, stiffness coefficients, phase-mode speed, amplitude-mode frequency, a frequency, a wave number, the unit vector along $z$ |
 | $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
 | $t$, $\dot\Delta$, $\ddot\Delta$, $T$, $E$ (evolution) | time, first and second time derivatives, period of the oscillation, its conserved energy |
+| $\rho$, $p$, $U$, $w$, $a(t)$, $H$, $G$ (Newton) | energy density, pressure, potential energy above the ground state, equation of state, scale factor, Hubble rate, Newton's constant |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
 | $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |
 | $\vec\Sigma$, $\Sigma^i$, $t\cdot t$, $f_W$, $k_F^*$, $\mu^*$ | spin, isospin factor, decay constant of the first breaking, edge of the zeugon-dominated window |
-| $V(r)$, $\alpha_{\rm net}$, $a$, $m_r$, $u(r)$, $E$ | potential between u and d in the vacuum, its Coulomb strength, Bohr radius, reduced mass, radial wave function, energy of the bound pair |
+| $V(r)$, $\alpha_{\rm net}$, $a_B$, $m_r$, $u(r)$, $E$ | potential between u and d in the vacuum, its Coulomb strength, Bohr radius, reduced mass, radial wave function, energy of the bound pair |
 
 # References
 

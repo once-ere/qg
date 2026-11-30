@@ -28,7 +28,8 @@
 //! any attraction when mu > M (Cooper instability), none in the vacuum (mu = 0) for the same weak coupling; S08 the
 //! zeugon contribution to G and the screened exchanges of the massive vectors (assumed masses); S13 the same with computed
 //! masses and the axial coupling of W1, W2; S14 the window of low density in which the zeugon dominates; S15 the bound
-//! spin-zero pair in the vacuum (zeugon-mediated binding); S16 the evolution in time after a quench.
+//! spin-zero pair in the vacuum (zeugon-mediated binding); S16 the evolution in time after a quench; S17 the
+//! oscillating condensate as a source of gravity (equation of state; dilution in a flat FLRW universe).
 //!
 //! HOW TO RUN (from code/rust):
 //!   cargo run --release -p qg_superfluid -- ../../reports/superfluid_rust.txt ../../data/superfluid.tsv
@@ -510,6 +511,93 @@ fn main() {
         r.val("T_quench", format!("{:.6}", t_quad));
         r.val("T_small", format!("{:.6}", t_small));
         r.val("x1_quench", format!("{:.6}", x1 / d0));
+    }
+
+    // S17 the oscillating condensate as a source of gravity. Energy density and pressure of a homogeneous pair field
+    // (from L_eff, with the vacuum value V(Delta0) removed; the vacuum part is the cosmological-constant term of the
+    // document on the cosmological constant): rho = Z_t Delta'^2 + U, p = Z_t Delta'^2 - U, U = V(Delta) - V(Delta0).
+    // (a) The equation of state averaged over one period of the quench oscillation of S16, <w> = (<K> - <U>)/(<K> + <U>),
+    // and for a small oscillation (start at 0.95 Delta0), where <w> -> 0 (a harmonic oscillation has <K> = <U>): the
+    // oscillating condensate behaves like pressureless matter (dust), as a dark-matter candidate must.
+    // (b) In a flat FLRW universe, a'/a = H = sqrt(rho/(3 m^2)) (m^2 = 1/(8 pi G) in units of Lambda; chosen so that
+    // H = 0.05 omega_A at the start, a toy separation of scales), 2 Z_t (Delta'' + 3 H Delta') = -V'(Delta): rho a^3 tends
+    // to a constant (dust dilution) as the oscillation becomes harmonic.
+    {
+        let vp = |x: f64| 2.0 * x / g - 8.0 * x * sinv(x, &p);
+        let umin = om0;
+        let avg_w = |x0: f64| -> (f64, f64) {
+            // integrate one period with RK4 and average K and U over it (trapezoid in time)
+            let e_tot = omega_hs(x0, g, &p);
+            let tper = 2.0 * PI / omega_a;
+            let dt = tper / 8000.0;
+            let acc = |x: f64| -vp(x) / (2.0 * zt);
+            let (mut x, mut v, mut t) = (x0, 0.0f64, 0.0f64);
+            let (mut sk, mut su, mut tt) = (0.0, 0.0, 0.0);
+            let mut prev_v = 0.0f64;
+            let mut started = false;
+            loop {
+                let (k1x, k1v) = (v, acc(x));
+                let (k2x, k2v) = (v + 0.5 * dt * k1v, acc(x + 0.5 * dt * k1x));
+                let (k3x, k3v) = (v + 0.5 * dt * k2v, acc(x + 0.5 * dt * k2x));
+                let (k4x, k4v) = (v + dt * k3v, acc(x + dt * k3x));
+                let kin0 = zt * v * v; let u0 = omega_hs(x, g, &p) - umin;
+                v += dt / 6.0 * (k1v + 2.0 * k2v + 2.0 * k3v + k4v);
+                x += dt / 6.0 * (k1x + 2.0 * k2x + 2.0 * k3x + k4x);
+                let kin1 = zt * v * v; let u1 = omega_hs(x, g, &p) - umin;
+                sk += 0.5 * dt * (kin0 + kin1); su += 0.5 * dt * (u0 + u1); tt += dt; t += dt;
+                if v > 0.0 { started = true; }
+                if started && prev_v < 0.0 && v >= 0.0 {
+                    // remove the part of the last step that lies beyond the return to the turning point
+                    let frac = v / (v - prev_v);
+                    sk -= frac * dt * kin1; su -= frac * dt * u1; tt -= frac * dt;
+                    break;
+                }
+                prev_v = v;
+                if t > 10.0 * tper { break; }
+            }
+            let _ = e_tot;
+            let (kk, uu) = (sk / tt, su / tt);
+            ((kk - uu) / (kk + uu), tt)
+        };
+        let (w_big, _) = avg_w(0.5 * d0);
+        let (w_small, _) = avg_w(0.95 * d0);
+        // (b) FLRW
+        let x0 = 0.5 * d0;
+        let rho0 = omega_hs(x0, g, &p) - umin;
+        let h0 = 0.05 * omega_a;
+        let m2 = rho0 / (3.0 * h0 * h0);
+        let rhs = |x: f64, v: f64, a: f64| -> (f64, f64, f64) {
+            let rho = zt * v * v + omega_hs(x, g, &p) - umin;
+            let h = (rho.max(0.0) / (3.0 * m2)).sqrt();
+            (v, -vp(x) / (2.0 * zt) - 3.0 * h * v, a * h)
+        };
+        let tper = 2.0 * PI / omega_a;
+        let dt = tper / 400.0;
+        let (mut x, mut v, mut a) = (x0, 0.0f64, 1.0f64);
+        let mut rho_a3 = vec![];
+        let nsteps = 400 * 60;
+        let mut acc_rho = 0.0; let mut cnt = 0;
+        for step in 0..nsteps {
+            let (a1, b1, c1) = rhs(x, v, a);
+            let (a2, b2, c2) = rhs(x + 0.5 * dt * a1, v + 0.5 * dt * b1, a + 0.5 * dt * c1);
+            let (a3, b3, c3) = rhs(x + 0.5 * dt * a2, v + 0.5 * dt * b2, a + 0.5 * dt * c2);
+            let (a4, b4, c4) = rhs(x + dt * a3, v + dt * b3, a + dt * c3);
+            x += dt / 6.0 * (a1 + 2.0 * a2 + 2.0 * a3 + a4);
+            v += dt / 6.0 * (b1 + 2.0 * b2 + 2.0 * b3 + b4);
+            a += dt / 6.0 * (c1 + 2.0 * c2 + 2.0 * c3 + c4);
+            acc_rho += (zt * v * v + omega_hs(x, g, &p) - umin) * a.powi(3); cnt += 1;
+            if (step + 1) % 400 == 0 { rho_a3.push(acc_rho / cnt as f64); acc_rho = 0.0; cnt = 0; }
+        }
+        let n = rho_a3.len();
+        let late = (rho_a3[n - 1] / rho_a3[n - 11] - 1.0).abs();
+        let early = (rho_a3[10] / rho_a3[0] - 1.0).abs();
+        r.check("S17", "oscillating condensate: <w> -> 0 for small oscillations (dust); in FLRW rho a^3 tends to a constant", w_small.abs() < 5e-3 && w_big.abs() < 0.2 && late < early && late < 1e-2,
+            format!("<w> = {:.5} (quench to Delta0/2), {:.6} (start at 0.95 Delta0); FLRW: a grows to {:.4} in 60 periods; rho a^3 changes by {:.2e} over periods 0-10 and by {:.2e} over periods 50-60", w_big, w_small, a, early, late));
+        r.val("w_quench", format!("{:.5}", w_big));
+        r.val("w_small", format!("{:.6}", w_small));
+        r.val("a_end", format!("{:.4}", a));
+        r.val("rho_a3_early", format!("{:.2e}", early));
+        r.val("rho_a3_late", format!("{:.2e}", late));
     }
 
     // curves for the figures

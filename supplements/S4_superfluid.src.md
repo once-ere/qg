@@ -167,7 +167,7 @@ $$V(r)=\frac{-g_{\rm I}^2/4+g_N^2}{4\pi r}+\frac{g_{\rm I}^2\,e^{-m_{W,\rm I}r}}
 a Coulomb attraction with strength $\alpha_{\rm net}=(g_{\rm I}^2/4-g_N^2)/(4\pi)$={{value: data/superfluid.tsv : alpha_net}}
 (positive, i.e. attractive, when $g_N<g_{\rm I}/2$), plus the short-range repulsion of $W^1$, $W^2$ (range
 $1/m_{W,\rm I}$={{value: data/superfluid.tsv : inv_m_W}}$\,\Lambda^{-1}$). With the reduced mass $M_0/2$ the Bohr radius is
-$a=1/(\alpha_{\rm net}M_0/2)$={{value: data/superfluid.tsv : a_bohr}}$\,\Lambda^{-1}$, much larger than the range of the
+$a_B=1/(\alpha_{\rm net}M_0/2)$={{value: data/superfluid.tsv : a_bohr}}$\,\Lambda^{-1}$, much larger than the range of the
 repulsion. The radial Schroedinger equation $-u''/(2m_r)+V(r)u=Eu$ ($m_r=M_0/2$) has the ground state
 $E$={{value: data/superfluid.tsv : E_bind}}$\,\Lambda$, close to the Coulomb value $-\alpha_{\rm net}^2m_r/2$={{value: data/superfluid.tsv : E_coul}}$\,\Lambda$;
 the contact part of the $W$ exchange changes it by about +{{value: data/superfluid.tsv : E_contact_shift}}$\,\Lambda$ (first
@@ -259,6 +259,24 @@ the oscillation does not damp; in the full theory it decays slowly, as the ampli
 
 ![The pair field after a quench to $\Delta_0/2$, solved with the IDA method; the horizontal line is the ground state.](../figures/superfluid_quench.pdf){width=80%}
 
+**The oscillating condensate as a source of gravity.** The energy density and the pressure of a homogeneous pair field,
+with the vacuum value $V_{\rm eff}(\Delta_0)$ removed (that constant acts like a cosmological constant and is the subject of
+the estimate of the vacuum energy, not of this paragraph), are
+$$\rho=Z_t\dot\Delta^2+U,\qquad p=Z_t\dot\Delta^2-U,\qquad U=V_{\rm eff}(\Delta)-V_{\rm eff}(\Delta_0).$$
+Averaged over one period, the equation of state $w=\langle p\rangle/\langle\rho\rangle$ is {{value: data/superfluid.tsv : w_quench}} for
+the oscillation after the quench to $\Delta_0/2$, and {{value: data/superfluid.tsv : w_small}} for a small oscillation (start at
+$0.95\,\Delta_0$): a harmonic oscillation has equal mean kinetic and potential energy, so $w\to0$. **An oscillating
+condensate of pairs behaves like pressureless matter (dust)**, which is what a dark-matter candidate must do. In a flat
+Friedmann-Lemaitre-Robertson-Walker (FLRW) universe with scale factor $a(t)$ and Hubble rate $H=\dot a/a$,
+$$H^2=\frac{8\pi G}{3}\rho,\qquad 2Z_t\big(\ddot\Delta+3H\dot\Delta\big)=-V'_{\rm eff}(\Delta),$$
+the oscillation is damped by the expansion and $\rho a^3$ tends to a constant: over the first ten periods it changes by
+{{value: data/superfluid.tsv : rho_a3_early}}, over periods 50 to 60 by {{value: data/superfluid.tsv : rho_a3_late}}, while $a$
+grows to {{value: data/superfluid.tsv : a_end}}. (The ratio of the expansion rate to the oscillation frequency, set to $0.05$ at
+the start so that the computation is short, is a choice of illustration; in the real universe it is smaller by many
+orders of magnitude, which makes the dust behaviour more exact.)
+
+![The pair field in a flat FLRW universe (IDA): the oscillation about $\Delta_0$ is damped by the expansion.](../figures/superfluid_flrw.pdf){width=80%}
+
 # 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
@@ -305,11 +323,12 @@ would require.
 | $\mathcal L_{\rm eff}$, $V_{\rm eff}$, $Z_t$, $Z_s$, $v_s$, $\omega_A$, $\omega$, $q$, $\hat z$ | effective Lagrangian, its potential part, stiffness coefficients, phase-mode speed, amplitude-mode frequency, a frequency, a wave number, the unit vector along $z$ |
 | $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
 | $t$, $\dot\Delta$, $\ddot\Delta$, $T$, $E$ (evolution) | time, first and second time derivatives, period of the oscillation, its conserved energy |
+| $\rho$, $p$, $U$, $w$, $a(t)$, $H$, $G$ (Newton) | energy density, pressure, potential energy above the ground state, equation of state, scale factor, Hubble rate, Newton's constant |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |
 | $m_{W,\rm I}$, $m_{W,\rm pair}$, $m_{B,\rm pair}$, $m_B$, $g_N$, $n_f$, $t_{3,f}$ | masses from the first breaking and from the pair; coupling of the fermion-number boson; density and charge of a Dirac field |
 | $\vec\Sigma$, $\Sigma^i$, $t\cdot t$, $f_W$, $k_F^*$, $\mu^*$ | spin, isospin factor, decay constant of the first breaking, edge of the zeugon-dominated window |
-| $V(r)$, $\alpha_{\rm net}$, $a$, $m_r$, $u(r)$, $E$ | potential between u and d in the vacuum, its Coulomb strength, Bohr radius, reduced mass, radial wave function, energy of the bound pair |
+| $V(r)$, $\alpha_{\rm net}$, $a_B$, $m_r$, $u(r)$, $E$ | potential between u and d in the vacuum, its Coulomb strength, Bohr radius, reduced mass, radial wave function, energy of the bound pair |
 
 # References
 

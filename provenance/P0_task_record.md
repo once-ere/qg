@@ -277,6 +277,18 @@ superfluid_quench; S4 Section 8.
 
 **Not yet made.** Damping (decay into quasiparticle pairs); evolution with spatial structure.
 
+## Q17. The oscillating condensate as a source of gravity (30 November 2026, 06:32 PST)
+
+Delivered: S17 (Rust), P11 (Python, turning-point integrals instead of time averages; RK4 with interpolated potential),
+X11 (Wolfram, NIntegrate; flat FLRW universe solved with the IDA method): the equation of state of a homogeneous
+oscillation of the pair condensate averaged over a period tends to $w=0$ (dust) for small amplitude; in a flat FLRW
+universe $\rho a^3$ tends to a constant. Figure superfluid_flrw; S4 Section 8; the manuscript's paragraph on dark
+matter.
+
+**Checks at this delivery.** qg_superfluid 17/17, check_superfluid.py 11/11, check_superfluid.wls 11/11, ALL PASS.
+
+**Not yet made.** A static self-gravitating example; torsion; the relic abundance.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |

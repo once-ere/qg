@@ -290,6 +290,61 @@ def main(out):
     Tq = (cross[-1] - cross[0]) / (len(cross) - 1)
     check("P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust",
           abs(Tq / vals["T_quench"] - 1) < 1e-5 and Tq > vals["T_small"], f"period {Tq:.6f} (Rust {vals['T_quench']:.6f}; small oscillations {vals['T_small']:.6f})")
+    # (11) the oscillating condensate as a source of gravity. Route for <w>: no time integration; the time averages over
+    # a period are integrals over Delta between the turning points, <K> = (2/T) int sqrt(Z_t (E - V)) dDelta and
+    # <U> = (2/T) int (V - V0) sqrt(Z_t/(E - V)) dDelta, in the angle variable (Gauss-Legendre). FLRW: RK4 with a
+    # Chebyshev-interpolated V and V' (the same scale choice H = 0.05 omega_A at the start), compared with Rust.
+    V0 = om(D)
+    def turning(x0):
+        E0 = om(x0)
+        lo_, hi_ = (D, 3 * D) if x0 < D else (0.2 * D, D)
+        for _ in range(100):
+            mid = 0.5 * (lo_ + hi_)
+            if (om(mid) < E0) == (x0 < D): lo_ = mid
+            else: hi_ = mid
+        return E0, 0.5 * (lo_ + hi_)
+    def wavg(x0):
+        E0, x1 = turning(x0)
+        xa, xb = min(x0, x1), max(x0, x1)
+        def tf(th):
+            x = 0.5 * (xa + xb) - 0.5 * (xb - xa) * math.cos(th)
+            return x, 0.5 * (xb - xa) * math.sin(th)
+        def I_(f):
+            return integ(lambda th: f(*tf(th)), 0.0, math.pi, 4)
+        Tp = 2 * I_(lambda x, j: j * math.sqrt(ztp / max(E0 - om(x), 1e-300)))
+        Kt = 2 * I_(lambda x, j: j * math.sqrt(ztp * max(E0 - om(x), 0.0))) / Tp
+        Ut = 2 * I_(lambda x, j: j * (om(x) - V0) * math.sqrt(ztp / max(E0 - om(x), 1e-300))) / Tp
+        return (Kt - Ut) / (Kt + Ut)
+    wq, ws = wavg(0.5 * D), wavg(0.95 * D)
+    # FLRW with interpolated V and V'
+    gvals = [om(0.5 * (a_ + b_) + 0.5 * (b_ - a_) * t) for t in nodes]
+    gcoef = [2 / nC * sum(gvals[j] * math.cos(math.pi * m_ * (j + 0.5) / nC) for j in range(nC)) for m_ in range(nC)]
+    def Vint(x):
+        t = (2 * x - a_ - b_) / (b_ - a_)
+        b1 = b2 = 0.0
+        for c_ in reversed(gcoef[1:]):
+            b1, b2 = 2 * t * b1 - b2 + c_, b1
+        return t * b1 - b2 + gcoef[0] / 2
+    wA_ = vals["omega_A"]
+    x, v, a = 0.5 * D, 0.0, 1.0
+    rho0 = Vint(x) - V0
+    m2 = rho0 / (3 * (0.05 * wA_) ** 2)
+    def rhs(x, v, a):
+        rho = ztp * v * v + Vint(x) - V0
+        H = math.sqrt(max(rho, 0.0) / (3 * m2))
+        return v, -vprime(x) / (2 * ztp) - 3 * H * v, a * H
+    dt = 2 * math.pi / wA_ / 400
+    for _ in range(400 * 60):
+        k1 = rhs(x, v, a)
+        k2 = rhs(x + 0.5 * dt * k1[0], v + 0.5 * dt * k1[1], a + 0.5 * dt * k1[2])
+        k3 = rhs(x + 0.5 * dt * k2[0], v + 0.5 * dt * k2[1], a + 0.5 * dt * k2[2])
+        k4 = rhs(x + dt * k3[0], v + dt * k3[1], a + dt * k3[2])
+        x += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
+        v += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        a += dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2])
+    check("P11 oscillating condensate: <w> by turning-point integrals; FLRW scale factor after 60 periods agree with Rust",
+          abs(wq - vals["w_quench"]) < 2e-4 and abs(ws - vals["w_small"]) < 2e-5 and abs(a / vals["a_end"] - 1) < 1e-3,
+          f"<w> = {wq:.5f} and {ws:.6f} (Rust {vals['w_quench']} and {vals['w_small']}); a = {a:.4f} (Rust {vals['a_end']})")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

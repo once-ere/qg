@@ -9,4 +9,5 @@ X07 zeugon-dominated window k_F < k_F* (FindRoot) agrees with Rust: PASS (k_F* =
 X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust: PASS (E_bind = -0.00001429512754118943, Coulomb -0.000014817387998232082)
 X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair masses agree with Rust: PASS (Z_s = 0.539835, Z_t = 1.80205, v_s = 0.547327)
 X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written: PASS (period 25.6262 (Rust 25.626187))
-verdict: 10 of 10 checks pass: ALL PASS
+X11 oscillating condensate: <w> (NIntegrate) and the FLRW scale factor (IDA) agree with Rust; figure written: PASS (<w> = -0.023155 and -0.0002106; a = 9.59797)
+verdict: 11 of 11 checks pass: ALL PASS

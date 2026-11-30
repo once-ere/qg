@@ -10,7 +10,8 @@
    X06 the gauge share of the pair coupling with computed masses; X07 the window of low density where the zeugon dominates;
    X08 the bound spin-zero pair in the vacuum;
    X09 the stiffness Z_s of the twisted condensate, Z_t, the phase-mode speed and the pair masses;
-   X10 the evolution after a quench, with the IDA method (differential-algebraic), and its figure.
+   X10 the evolution after a quench, with the IDA method (differential-algebraic), and its figure;
+   X11 the oscillating condensate as a source of gravity: equation of state, flat FLRW universe (IDA), figure.
    Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
    (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
 
@@ -140,6 +141,32 @@ Export["figures/superfluid_quench.pdf", fig4]; Export["figures/superfluid_quench
 check["X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written",
   NumericQ[tIDA] && Abs[tIDA/num["T_quench"] - 1] < 1*^-4 && FileExistsQ["figures/superfluid_quench.pdf"],
   "period " <> ToString[N[tIDA, 8]] <> " (Rust " <> v["T_quench"] <> ")"];
+(* X11 the oscillating condensate as a source of gravity: <w> by NIntegrate over the turning points (interpolated V);
+   flat FLRW (H = Sqrt[rho/(3 m^2)], H = 0.05 omega_A at the start) solved as a differential-algebraic system with IDA;
+   figure of the pair field and of rho a^3. *)
+vTab = Table[{x, omHS[x]}, {x, Subdivide[0.45 d0v, 1.5 d0v, 60]}];
+vI = Interpolation[vTab, InterpolationOrder -> 5];
+v0 = omHS[d0v];
+wAvg[x0_] := Module[{e0 = vI[x0], x1, xa, xb, tp, kk, uu},
+   x1 = xr /. FindRoot[vI[xr] == e0, {xr, If[x0 < d0v, 1.01 d0v, 0.5 d0v], If[x0 < d0v, 1.49 d0v, 0.99 d0v]}, Method -> "Brent", WorkingPrecision -> 20];
+   {xa, xb} = Sort[{x0, x1}];
+   tp = 2 NIntegrate[(xb - xa)/2 Sin[th] Sqrt[ztW/(e0 - vI[(xa + xb)/2 - (xb - xa)/2 Cos[th]])], {th, 0, Pi}, WorkingPrecision -> 20, PrecisionGoal -> 10];
+   kk = 2 NIntegrate[(xb - xa)/2 Sin[th] Sqrt[ztW (e0 - vI[(xa + xb)/2 - (xb - xa)/2 Cos[th]])], {th, 0, Pi}, WorkingPrecision -> 20, PrecisionGoal -> 10]/tp;
+   uu = 2 NIntegrate[(xb - xa)/2 Sin[th] (vI[(xa + xb)/2 - (xb - xa)/2 Cos[th]] - v0) Sqrt[ztW/(e0 - vI[(xa + xb)/2 - (xb - xa)/2 Cos[th]])], {th, 0, Pi}, WorkingPrecision -> 20, PrecisionGoal -> 10]/tp;
+   (kk - uu)/(kk + uu)];
+wq = wAvg[d0v/2]; wsm = wAvg[0.95 d0v];
+wAv = num["omega_A"]; m2F = (vI[d0v/2] - v0)/(3 (0.05 wAv)^2);
+solF = NDSolve[{xf'[t] == vf[t], vf'[t] == -vpI[xf[t]]/(2 ztW) - 3 hf[t] vf[t], af'[t] == af[t] hf[t],
+     hf[t] == Sqrt[(ztW vf[t]^2 + vI[xf[t]] - v0)/(3 m2F)], xf[0] == d0v/2, vf[0] == 0, af[0] == 1, hf[0] == Sqrt[(vI[d0v/2] - v0)/(3 m2F)]},
+   {xf, vf, af, hf}, {t, 0, 60 2 Pi/wAv}, Method -> {"IDA"}, AccuracyGoal -> 12, PrecisionGoal -> 10, MaxStepSize -> 2 Pi/wAv/100];
+aEnd = af[60 2 Pi/wAv] /. First[solF];
+fig5 = Plot[Evaluate[{xf[t]/d0v} /. First[solF]], {t, 0, 60 2 Pi/wAv}, PlotStyle -> {{blue, Thickness[0.003]}}, Frame -> True, PlotPoints -> 2000, PlotRange -> All,
+   FrameLabel -> {"time  (units of 1/\[CapitalLambda])", "\[CapitalDelta](t) / \[CapitalDelta]0"}, GridLines -> {None, {1}},
+   PlotLabel -> "Pair field in an expanding universe (flat FLRW, IDA)", ImageSize -> 520, BaseStyle -> {FontSize -> 12}];
+Export["figures/superfluid_flrw.pdf", fig5]; Export["figures/superfluid_flrw.png", fig5, ImageResolution -> 200];
+check["X11 oscillating condensate: <w> (NIntegrate) and the FLRW scale factor (IDA) agree with Rust; figure written",
+  Abs[wq - num["w_quench"]] < 2*^-4 && Abs[wsm - num["w_small"]] < 2*^-5 && Abs[aEnd/num["a_end"] - 1] < 1*^-3 && FileExistsQ["figures/superfluid_flrw.pdf"],
+  "<w> = " <> ToString[N[wq, 5]] <> " and " <> ToString[N[wsm, 4]] <> "; a = " <> ToString[N[aEnd, 6]]];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];
