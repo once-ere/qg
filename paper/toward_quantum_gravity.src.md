@@ -168,8 +168,12 @@ $$\mathrm{SL}(2,\mathbb C)\times\mathrm{UNK}\times\mathrm U(1)_{\rm custodial},\
 
 an algebra of dimension {{value: data/group.tsv : dim_stage1}}. In the **Higgs mechanism**, a gauge field of a broken
 generator absorbs the would-be massless **Goldstone mode** of that generator and becomes massive: $W^1$, $W^2$ become
-massive vector bosons. $W^3$, the **zeugon**, stays massless: the unbroken gauge symmetry $\mathrm U(1)_{\rm custodial}$
-protects its mass. (A **custodial symmetry** is a symmetry that survives the breaking and protects a property of the
+massive vector bosons. In the variables $\chi$ of ordinary mass, $\psi=e^{-i\pi\gamma_5\tau_3/4}\chi$, they couple to the
+axial currents $\mp\bar\chi\gamma^\mu\gamma_5\tau_{2,1}\chi$, which the mass does not conserve; the energy of the vacuum in a
+constant potential of $W^1$ gives $m_{W^1}^2=m_{W^2}^2=g_{\rm I}^2f_W^2$ with
+$f_W^2=(M_0^2/2\pi^2)\int_0^\Lambda k^2(k^2+M_0^2)^{-3/2}dk$, so $m_{W^{1,2}}$={{value: data/vds.tsv : m_W_stage1}}$\,\Lambda$ for
+$g_{\rm I}=1$. $W^3$, the **zeugon**, couples to the conserved vector current $\bar\chi\gamma^\mu\tau_3\chi$ and stays
+massless: the unbroken gauge symmetry $\mathrm U(1)_{\rm custodial}$ protects its mass. (A **custodial symmetry** is a symmetry that survives the breaking and protects a property of the
 spectrum; in the Standard Model it fixes the ratio of the masses of the W and Z bosons.) The broken generators $P_\mu$,
 $K_\mu$ belong to the gravitational sector (Section VII).
 
@@ -364,10 +368,12 @@ https://github.com/once-ere/qg.
 * $\Omega_{\rm HS}$, $\Gamma_{\rm CJT}$, $E_g$, $T_s$, $\Omega_0$: the three functionals; ground-state energy
 * $Z_t$, $Z_s$, $v_s$, $V_{\rm eff}$: kinetic coefficients, Goldstone speed, effective potential of the superfluid
 * $m_B$, $m_{W,\rm pair}$, $m_V$, $r$: vector masses; distance
+* $f_W$, $m_{W^{1,2}}$, $k$: decay constant of the would-be Goldstone mode of the first breaking; mass of $W^1$, $W^2$; momentum
 * $e_a{}^\mu$, $\omega_{\mu ab}$, $\Sigma_\mu$, $R_{\mu\nu\rho\sigma}$, $\mathbb S$: tetrad, spin connection, spinor connection, curvature, change of representation
 * $G^A_\mu$, $W'^a_\mu$, $B'_\mu$, $t^A$, $\tau^a$, $Y$, $f$: gluon, weak and hypercharge fields, generators, hypercharge, a Standard Model field
 * $\mathcal C_{ba}{}^e$, $a_{ab}{}^e$, $g$ (Lord): Lord's frame coefficients, Yang-Mills fields and coupling
 * $T_{\mu\nu}$, $\rho_{\rm vac}$, $w$: energy-momentum tensor, vacuum energy density, equation of state
+* $\rho_\Lambda$, $N_B$, $N_F$, $c$, $c_{\rm dark}$, $c_{\rm all}$, $\Lambda_*$: observed dark-energy density; numbers of bosonic and fermionic degrees of freedom; vacuum energy in units of $\Lambda^4$ (dark sector; with the Standard Model); cutoff that reproduces $\rho_\Lambda$
 * $e_0,\dots,e_7$, $q$, $\mathrm{i},\mathrm{j},\mathrm{k}$, $S$, $\eta$: octonion units, a quaternion and its units, unit bi-quaternion, rapidity
 
 # References

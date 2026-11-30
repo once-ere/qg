@@ -8,7 +8,9 @@
    W04 FindMinimum of V(sigma, pi) with m = 0.02 gives sigma0 = m G_S/(G_P - G_S) and the pi0 of the Rust program;
    W05 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P) (pi0^2 changes sign there);
    W07 the SU(2,2)-invariant Hermitian form on the six spin pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1);
-   W08 the stage-I vacuum in the variables chi of ordinary mass (psi = exp(-i Pi g5 tau3/4) chi) and the pairs in them.
+   W08 the stage-I vacuum in the variables chi of ordinary mass (psi = exp(-i Pi g5 tau3/4) chi) and the pairs in them;
+   W09 in that vacuum W1, W2 couple to axial currents of chi, the zeugon W3 to a vector current;
+   W10 the mass of W1, W2 at the first breaking from the energy of a constant twist (Eigenvalues, D, NIntegrate).
    Figures (written to figures/): vds_axes.pdf and .png, the potential along the pi axis and along the sigma axis;
    vds_contour.pdf and .png, the contour map of V(sigma, pi) for m = 0.
    Units: the momentum cutoff Lambda = 1; V in units of Lambda^4.
@@ -80,6 +82,23 @@ check["W08 psi = exp(-i Pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; 
   Simplify[ConjugateTranspose[rR].g0x.ig5t.rR] == g0x && Simplify[Transpose[rR].KroneckerProduct[cc.g5, s2s3].rR] == KroneckerProduct[cc.g5, s2s3] &&
    Simplify[Transpose[rR].KroneckerProduct[cc, s2s3].rR] == KroneckerProduct[cc, s2s3], "MatrixExp, exact"];
 
+tau = Table[PauliMatrix[k], {k, 3}];
+cur[mu_, a_] := Simplify[ConjugateTranspose[rR].g0x.KroneckerProduct[gm[[mu]], tau[[a]]].rR];
+check["W09 stage-I vacuum: W1, W2 couple to the axial currents (-g^mu g5 tau2, +g^mu g5 tau1), the zeugon to the vector current g^mu tau3",
+  And @@ Flatten[Table[{cur[mu, 1] == -g0x.KroneckerProduct[gm[[mu]].g5, tau[[2]]], cur[mu, 2] == g0x.KroneckerProduct[gm[[mu]].g5, tau[[1]]],
+      cur[mu, 3] == g0x.KroneckerProduct[gm[[mu]], tau[[3]]]}, {mu, 4}]], "MatrixExp, exact, four values of mu"];
+al = Table[gm[[1]].gm[[k]], {k, 2, 4}]; sigz = g5.al[[3]];
+hA[px_, py_, pz_, mq_, q_] := px al[[1]] + py al[[2]] + pz al[[3]] + mq gm[[1]] + q sigz;
+eA[px_, py_, pz_, mq_, q_] := Sort[Flatten[Table[{1, -1} Sqrt[px^2 + py^2 + (Sqrt[mq^2 + pz^2] + sgn q)^2], {sgn, {1, -1}}]]];
+pt = {3/10, 1/5, 1/7, 2/5, 1/11};
+mW0 = num["M0"];
+(* Omega = -sum of the positive energies (Dirac sea) *)
+f2int = -NIntegrate[p^2 Sin[th] 2 Pi/(2 Pi)^3 (D[Sum[2 Sqrt[(p Sin[th])^2 + (Sqrt[mW0^2 + (p Cos[th])^2] + sgn qq)^2] - 2 Sqrt[(p Sin[th])^2 + mW0^2 + (p Cos[th] + sgn qq)^2], {sgn, {1, -1}}], {qq, 2}] /. qq -> 0),
+   {p, 0, 1}, {th, 0, Pi}, WorkingPrecision -> 25, PrecisionGoal -> 12]/4;
+f2cl = mW0^2/(2 Pi^2) NIntegrate[k^2/(k^2 + mW0^2)^(3/2), {k, 0, 1}, WorkingPrecision -> 25];
+check["W10 mass of W1, W2 at the first breaking: spectrum with the axial twist (Eigenvalues) and f_W^2 = (1/4) d^2(Omega_A - Omega_V)/dq^2 = M^2/(2 Pi^2) int k^2/E^3",
+  TrueQ[FullSimplify[Sort[Eigenvalues[hA @@ pt]] == eA @@ pt]] && Abs[f2int/f2cl - 1] < 10^-8 && Abs[f2cl/num["f2_W"] - 1] < 10^-6,
+  "f_W^2 = " <> ToString[CForm[N[f2int, 9]]] <> " (twist), " <> ToString[CForm[N[f2cl, 9]]] <> " (integral); m_W = g_I f_W = " <> ToString[N[Sqrt[f2cl], 6]]];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];

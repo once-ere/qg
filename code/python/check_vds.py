@@ -9,7 +9,8 @@ derivative moves the generator to the front. The Dirac matrices are built from t
 never by the closed form; the gap equation is solved by the secant method, and the minimum with a small mass by a
 damped fixed-point iteration of the two gap equations. The results are compared with the analytic results of the
 document: M is independent of m, sigma0 = m G_S/(G_P - G_S), and the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P).
-Values of the Rust program are read from data/vds.tsv and must agree to 1e-9. C09 checks the invariant Hermitian form on
+Values of the Rust program are read from data/vds.tsv and must agree to 1e-9. C11 checks the isospin currents in the stage-I vacuum by a trace decomposition; C12 the mass of W1, W2 by an
+analytic second derivative of the twist energy. C09 checks the invariant Hermitian form on
 the six spin pairs with this program's own matrices.
 
 HOW TO RUN (from the top folder):  python3 code/python/check_vds.py reports/vds_python.txt
@@ -338,6 +339,45 @@ def main(out):
     ok3 = mmul(mmul(Rp, Ms), Rp) == scal(Ms, (F(2), F(0)))
     check("C10 psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged",
           ok1 and ok2 and ok3, f"{ok1}, {ok2}, {ok3}")
+    # C11: the isospin currents in the stage-I vacuum. Route: for each mu, transform g0 (g^mu x tau_a) with R' and
+    # decompose the result on the 16 x 4 basis {g0 Gamma_A x tau_b} by traces, then read off the one non-zero component.
+    gam = [g0, g1, g2, g3]
+    def tr8(a):
+        t = (F(0), F(0))
+        for i in range(len(a)):
+            t = (t[0] + a[i][i][0], t[1] + a[i][i][1])
+        return t
+    expect = {0: ("axial", 2, F(-2)), 1: ("axial", 1, F(2)), 2: ("vector", 3, F(2))}
+    taus = [s1, s2, s3]
+    ok11 = True
+    for mu in range(4):
+        for a in range(3):
+            T = mmul(mmul(dag(Rp), mmul(g0x, kron(gam[mu], taus[a]))), Rp)
+            kind, b, coef = expect[a]
+            G = mmul(gam[mu], g5) if kind == "axial" else gam[mu]
+            basis = mmul(g0x, kron(G, taus[b - 1]))
+            # coefficient = tr(basis^dagger T)/tr(basis^dagger basis); residual must vanish
+            num = tr8(mmul(dag(basis), T)); den = tr8(mmul(dag(basis), basis))
+            c = num[0] / den[0]
+            ok11 &= num[1] == 0 and c == coef and madd(T, scal(basis, (-c, F(0)))) == scal(basis, (F(0), F(0)))
+    check("C11 stage-I vacuum: W1, W2 couple to axial currents (-g^mu g5 tau2, +g^mu g5 tau1), the zeugon to the vector current g^mu tau3",
+          ok11, "trace decomposition, four values of mu")
+    # C12: the mass of W1, W2. Route: the second derivative in q of the vacuum energy is taken analytically,
+    # d^2/dq^2 sum_+- sqrt(p_perp^2 + (a +- q)^2) = 2 p_perp^2/E^3 (axial, a = sqrt(M^2 + p_z^2)) and
+    # d^2/dq^2 sum_+- sqrt(p_perp^2 + M^2 + (p_z +- q)^2) = 2 (p_perp^2 + M^2)/E^3 (vector), E = sqrt(p^2 + M^2);
+    # F = d^2(Omega_A - Omega_V)/dq^2 is then integrated over the ball |p| < 1 by Gauss-Legendre in p and cos(theta),
+    # and f_W^2 = F/4 is compared with the quadrature of M^2/(2 pi^2) int k^2/E^3 and with the Rust value.
+    M0v = vals["M0"]
+    def integrand(p):
+        E = math.sqrt(p * p + M0v * M0v)
+        ang = quad(lambda c: (2 * 2 * (p * p * (1 - c * c) + M0v ** 2) - 2 * 2 * p * p * (1 - c * c)) / E ** 3, -1.0, 1.0, 4)
+        return p * p * ang * 2 * math.pi / (2 * math.pi) ** 3
+    Fq = quad(integrand, 0.0, 1.0, 8)
+    f2_tw = Fq / 4
+    f2_q = M0v ** 2 / (2 * math.pi ** 2) * quad(lambda k: k * k / (k * k + M0v * M0v) ** 1.5)
+    check("C12 mass of W1, W2 at the first breaking: f_W^2 (analytic second derivative of the twist) = M^2/(2 pi^2) int k^2/E^3 = Rust",
+          abs(f2_tw / f2_q - 1) < 1e-10 and abs(f2_q / vals["f2_W"] - 1) < 1e-6,
+          f"f_W^2 = {f2_tw:.8e} (twist), {f2_q:.8e} (integral), Rust {vals['f2_W']:.6e}; m_W = g_I f_W = {math.sqrt(f2_q):.6f} for g_I = 1")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

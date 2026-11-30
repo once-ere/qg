@@ -210,6 +210,21 @@ positive dark energy.
 
 **Not yet made.** The zero-point terms of the massive $W^{1,2}$; an estimate in dimensional regularization.
 
+## Q12. The mass of $W^1$, $W^2$ at the first breaking (30 November 2026, 06:12 PST)
+
+Delivered: in the vacuum of the first breaking ($\psi=e^{-i\pi\gamma_5\tau_3/4}\chi$) the gauge fields $W^1$, $W^2$ couple to
+axial currents of $\chi$ and the zeugon to a vector current (checks B08, C11, W09, exact); the mass
+$m_{W^{1,2}}^2=g_{\rm I}^2f_W^2$ from the energy of the vacuum in a constant gauge potential, with the vector (zeugon) value
+subtracted as the cutoff artifact, equals the closed form of the decay constant (checks B09, C12, W10). Documents: S3
+(first Higgs mechanism) and the manuscript (Section on the first breaking) state the derivation and the value.
+
+**Checks at this delivery.** qg_vds 13/13, check_vds.py 12/12, check_vds.wls 10/10, ALL PASS; Rust (Simpson in two
+dimensions, finite differences with Richardson extrapolation), Python (analytic second derivative, Gauss-Legendre) and
+Wolfram (Eigenvalues of the Hamiltonian, D, NIntegrate) agree on $f_W^2$ to better than $10^{-6}$.
+
+**Not yet made.** The self-consistent zeugon share of the pair coupling with these masses (S08 of the superfluid program
+still uses an assumed $m_W$); the screening mass of the zeugon.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |

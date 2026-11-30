@@ -9,4 +9,6 @@ C07 with m = 0.02: sigma0 = m G_S/(G_P - G_S), M unchanged, agrees with Rust: PA
 C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.1218681315; pi0^2 = 2.5397e-02 at 0.9 m_c and -2.8070e-02 at 1.1 m_c)
 C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant: PASS (invariant True, positive form rejected True)
 C10 psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged: PASS (True, True, True)
-verdict: 10 of 10 checks pass: ALL PASS
+C11 stage-I vacuum: W1, W2 couple to axial currents (-g^mu g5 tau2, +g^mu g5 tau1), the zeugon to the vector current g^mu tau3: PASS (trace decomposition, four values of mu)
+C12 mass of W1, W2 at the first breaking: f_W^2 (analytic second derivative of the twist) = M^2/(2 pi^2) int k^2/E^3 = Rust: PASS (f_W^2 = 5.36318531e-03 (twist), 5.36318531e-03 (integral), Rust 5.363185e-03; m_W = g_I f_W = 0.073234 for g_I = 1)
+verdict: 12 of 12 checks pass: ALL PASS

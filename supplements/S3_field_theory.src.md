@@ -225,8 +225,41 @@ anticommutes with $\gamma_5$) and for $T_1$, $T_2$ (which do not commute with $\
 **The first Higgs mechanism.** The gauge fields $W^1_\mu$, $W^2_\mu$ of the broken isospin generators absorb the
 corresponding would-be Goldstone modes (the oscillations $\bar\psi i\gamma_5\tau_{1,2}\psi$) and become massive vector
 bosons; $W^3_\mu$, the **zeugon**, stays massless: the unbroken gauge invariance under $\mathrm U(1)_{\rm custodial}$
-forbids its mass. This is the spin-1 boson that the custodial symmetry protects. The masses of $W^1$, $W^2$ follow from
-the fermion loop (the analogue of the pion decay constant) and are computed in the document on the superfluid.
+forbids its mass. This is the spin-1 boson that the custodial symmetry protects.
+
+**Why $W^1$, $W^2$ become massive and the zeugon does not.** In the variables $\chi$ of ordinary mass,
+$\psi=e^{-i\pi\gamma_5\tau_3/4}\chi$, the three isospin currents to which the gauge fields couple become
+
+$$\bar\psi\gamma^\mu\tau_1\psi=-\bar\chi\gamma^\mu\gamma_5\tau_2\chi,\qquad
+\bar\psi\gamma^\mu\tau_2\psi=+\bar\chi\gamma^\mu\gamma_5\tau_1\chi,\qquad
+\bar\psi\gamma^\mu\tau_3\psi=\bar\chi\gamma^\mu\tau_3\chi .$$
+
+(Proof: $\gamma^0\gamma^\mu$ commutes with $\gamma_5$, so the rotation acts on $\tau_a$ alone as
+$e^{i\pi\gamma_5\tau_3/4}\tau_1e^{-i\pi\gamma_5\tau_3/4}=\tau_1e^{-i\pi\gamma_5\tau_3/2}=-i\gamma_5\tau_1\tau_3=-\gamma_5\tau_2$, and
+likewise for $\tau_2$; $\tau_3$ commutes with the rotation.) $W^1$ and $W^2$ couple to **axial** currents of the
+massive field $\chi$, which the mass does not conserve; the zeugon couples to a **vector** current, which is
+conserved. A constant gauge potential $A_z$ of $W^1$ therefore changes the energy of the vacuum at second order, while
+one of the zeugon does not.
+
+**The mass of $W^1$, $W^2$.** Let the constant potential $A_z$ of $W^1$ enter the Dirac Hamiltonian of $\chi$ as
+$\varpi\,\Sigma_z\tau_2$, with $\varpi=g_{\rm I}A_z/2$ and $\Sigma_z=\gamma_5\gamma^0\gamma^3$ the spin matrix. For each
+eigenvalue $t=\pm1$ of $\tau_2$, the Hamiltonian $\vec\alpha\cdot\vec p+\beta M_0+t\varpi\Sigma_z$ has the energies
+$\pm\sqrt{p_\perp^2+(\sqrt{M_0^2+p_z^2}\pm\varpi)^2}$, where $p_\perp^2=p_x^2+p_y^2$. The energy of the filled negative-energy
+states, $\Omega_A(\varpi)=-\sum_{t,\pm}\int_{|\vec p|<\Lambda}\frac{d^3p}{(2\pi)^3}\sqrt{p_\perp^2+(\sqrt{M_0^2+p_z^2}\pm\varpi)^2}$, grows as
+$\varpi^2$. The same calculation with the vector coupling of the zeugon, $\Omega_V(\varpi)$ with energies
+$\sqrt{p_\perp^2+(p_z\pm\varpi)^2+M_0^2}$, must give no mass; with a sharp cutoff it gives a small non-zero value,
+which is an artifact of the cutoff and is subtracted. Writing the energy as $\frac12m_W^2A_z^2$ gives
+
+$$m_{W^1}^2=m_{W^2}^2=g_{\rm I}^2f_W^2,\qquad
+f_W^2=\frac14\frac{d^2(\Omega_A-\Omega_V)}{d\varpi^2}\Big|_{\varpi=0},$$
+$$f_W^2=\frac{M_0^2}{2\pi^2}\int_0^\Lambda\frac{k^2\,dk}{(k^2+M_0^2)^{3/2}}
+=\frac{M_0^2}{2\pi^2}\Big[\operatorname{arsinh}\frac{\Lambda}{M_0}-\frac{\Lambda}{\sqrt{\Lambda^2+M_0^2}}\Big].$$
+
+The second line is the decay constant of the would-be Goldstone mode (in hadron physics, the pion decay
+constant of the Nambu-Jona-Lasinio model). The programs compute the second derivative from the energies and compare it
+with the integral: $f_W^2$={{value: data/vds.tsv : f2_W}}$\,\Lambda^2$, $f_W$={{value: data/vds.tsv : f_W}}$\,\Lambda$, and for
+$g_{\rm I}=1$, $m_{W^1}=m_{W^2}$={{value: data/vds.tsv : m_W_stage1}}$\,\Lambda$. At a nonzero density of dark spinors the pair
+condensate of the second breaking adds its own contribution to $m_W^2$.
 
 **Goldstone modes of the broken space-time generators.** When a continuous symmetry is broken spontaneously, each broken
 generator rotates the vacuum into other vacua of the same energy; the slow, long-wave oscillations along these flat
@@ -264,9 +297,10 @@ couplings that cosmology would require.
   `cargo run --release -p qg_vds -- ../../reports/vds_rust.txt ../../data/vds.tsv`; it also writes the curves
   `data/vds_curves.tsv` and the named values printed above.
 * **Python** `code/python/check_vds.py` (independent Grassmann algebra; Gauss-Legendre quadrature instead of the
-  closed form; secant and fixed-point solvers): `python3 code/python/check_vds.py reports/vds_python.txt`.
+  closed form; secant and fixed-point solvers; the currents by a trace decomposition; the second derivative of the
+  energy analytically): `python3 code/python/check_vds.py reports/vds_python.txt`.
 * **Wolfram Language** `code/wolfram/check_vds.wls` (symbolic integral, FindRoot, FindMinimum, uniqueness of the
-  invariant form, the two figures), run with WolframScript on the author's computer:
+  invariant form, the currents with MatrixExp, the spectrum with Eigenvalues, the mass of $W^1$, $W^2$, the two figures), run with WolframScript on the author's computer:
   `wolframscript -file code/wolfram/check_vds.wls`.
 
 {{report: reports/vds_rust.txt}}
@@ -305,6 +339,9 @@ couplings that cosmology would require.
 | $V(\sigma,\pi)$, $I(M)$, $J(M)$, $\Lambda$, $N_{\rm I}$, $k$ | effective potential, its integrals, cutoff, number of isospin components, momentum |
 | $G_c$, $m_c$, $\sigma_0$, $\pi_0$, $V_{\min}$ | critical coupling, end of the pseudoscalar phase, values at the minimum |
 | $\mathrm{SO}(1,1)_D$ | dilations |
+| $f_W$, $m_W$, $m_{W^1}$, $m_{W^2}$, $A_z$, $\varpi$ | decay constant of the would-be Goldstone mode, masses of $W^1$, $W^2$, a constant gauge potential and its strength in the Hamiltonian |
+| $\Sigma_z$, $\vec\alpha$, $\beta$, $\vec p$, $p_z$, $p_\perp$, $t$ | spin matrix, Dirac's matrices, momentum and its components, eigenvalue of $\tau_2$ |
+| $\Omega_A$, $\Omega_V$ | energy of the filled negative-energy states with an axial and with a vector potential |
 
 # References
 

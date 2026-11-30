@@ -549,9 +549,57 @@ would-be Goldstone modes (the oscillations
 \(\bar\psi i\gamma_5\tau_{1,2}\psi\)) and become massive vector bosons;
 \(W^3_\mu\), the \textbf{zeugon}, stays massless: the unbroken gauge
 invariance under \(\mathrm U(1)_{\rm custodial}\) forbids its mass. This
-is the spin-1 boson that the custodial symmetry protects. The masses of
-\(W^1\), \(W^2\) follow from the fermion loop (the analogue of the pion
-decay constant) and are computed in the document on the superfluid.
+is the spin-1 boson that the custodial symmetry protects.
+
+\textbf{Why \(W^1\), \(W^2\) become massive and the zeugon does not.} In
+the variables \(\chi\) of ordinary mass,
+\(\psi=e^{-i\pi\gamma_5\tau_3/4}\chi\), the three isospin currents to
+which the gauge fields couple become
+
+\[\bar\psi\gamma^\mu\tau_1\psi=-\bar\chi\gamma^\mu\gamma_5\tau_2\chi,\qquad
+\bar\psi\gamma^\mu\tau_2\psi=+\bar\chi\gamma^\mu\gamma_5\tau_1\chi,\qquad
+\bar\psi\gamma^\mu\tau_3\psi=\bar\chi\gamma^\mu\tau_3\chi .\]
+
+(Proof: \(\gamma^0\gamma^\mu\) commutes with \(\gamma_5\), so the
+rotation acts on \(\tau_a\) alone as
+\(e^{i\pi\gamma_5\tau_3/4}\tau_1e^{-i\pi\gamma_5\tau_3/4}=\tau_1e^{-i\pi\gamma_5\tau_3/2}=-i\gamma_5\tau_1\tau_3=-\gamma_5\tau_2\),
+and likewise for \(\tau_2\); \(\tau_3\) commutes with the rotation.)
+\(W^1\) and \(W^2\) couple to \textbf{axial} currents of the massive
+field \(\chi\), which the mass does not conserve; the zeugon couples to
+a \textbf{vector} current, which is conserved. A constant gauge
+potential \(A_z\) of \(W^1\) therefore changes the energy of the vacuum
+at second order, while one of the zeugon does not.
+
+\textbf{The mass of \(W^1\), \(W^2\).} Let the constant potential
+\(A_z\) of \(W^1\) enter the Dirac Hamiltonian of \(\chi\) as
+\(\varpi\,\Sigma_z\tau_2\), with \(\varpi=g_{\rm I}A_z/2\) and
+\(\Sigma_z=\gamma_5\gamma^0\gamma^3\) the spin matrix. For each
+eigenvalue \(t=\pm1\) of \(\tau_2\), the Hamiltonian
+\(\vec\alpha\cdot\vec p+\beta M_0+t\varpi\Sigma_z\) has the energies
+\(\pm\sqrt{p_\perp^2+(\sqrt{M_0^2+p_z^2}\pm\varpi)^2}\), where
+\(p_\perp^2=p_x^2+p_y^2\). The energy of the filled negative-energy
+states,
+\(\Omega_A(\varpi)=-\sum_{t,\pm}\int_{|\vec p|<\Lambda}\frac{d^3p}{(2\pi)^3}\sqrt{p_\perp^2+(\sqrt{M_0^2+p_z^2}\pm\varpi)^2}\),
+grows as \(\varpi^2\). The same calculation with the vector coupling of
+the zeugon, \(\Omega_V(\varpi)\) with energies
+\(\sqrt{p_\perp^2+(p_z\pm\varpi)^2+M_0^2}\), must give no mass; with a
+sharp cutoff it gives a small non-zero value, which is an artifact of
+the cutoff and is subtracted. Writing the energy as
+\(\frac12m_W^2A_z^2\) gives
+
+\[m_{W^1}^2=m_{W^2}^2=g_{\rm I}^2f_W^2,\qquad
+f_W^2=\frac14\frac{d^2(\Omega_A-\Omega_V)}{d\varpi^2}\Big|_{\varpi=0},\]
+\[f_W^2=\frac{M_0^2}{2\pi^2}\int_0^\Lambda\frac{k^2\,dk}{(k^2+M_0^2)^{3/2}}
+=\frac{M_0^2}{2\pi^2}\Big[\operatorname{arsinh}\frac{\Lambda}{M_0}-\frac{\Lambda}{\sqrt{\Lambda^2+M_0^2}}\Big].\]
+
+The second line is the decay constant of the would-be Goldstone mode (in
+hadron physics, the pion decay constant of the Nambu-Jona-Lasinio
+model). The programs compute the second derivative from the energies and
+compare it with the integral: \(f_W^2\)=5.363185e-3\(\,\Lambda^2\),
+\(f_W\)=0.073234\(\,\Lambda\), and for \(g_{\rm I}=1\),
+\(m_{W^1}=m_{W^2}\)=0.073234\(\,\Lambda\). At a nonzero density of dark
+spinors the pair condensate of the second breaking adds its own
+contribution to \(m_W^2\).
 
 \textbf{Goldstone modes of the broken space-time generators.} When a
 continuous symmetry is broken spontaneously, each broken generator
@@ -613,13 +661,16 @@ reports}\label{programs-and-their-reports}
 \item
   \textbf{Python} \texttt{code/python/check\_vds.py} (independent
   Grassmann algebra; Gauss-Legendre quadrature instead of the closed
-  form; secant and fixed-point solvers):
+  form; secant and fixed-point solvers; the currents by a trace
+  decomposition; the second derivative of the energy analytically):
   \texttt{python3\ code/python/check\_vds.py\ reports/vds\_python.txt}.
 \item
   \textbf{Wolfram Language} \texttt{code/wolfram/check\_vds.wls}
   (symbolic integral, FindRoot, FindMinimum, uniqueness of the invariant
-  form, the two figures), run with WolframScript on the author's
-  computer: \texttt{wolframscript\ -file\ code/wolfram/check\_vds.wls}.
+  form, the currents with MatrixExp, the spectrum with Eigenvalues, the
+  mass of \(W^1\), \(W^2\), the two figures), run with WolframScript on
+  the author's computer:
+  \texttt{wolframscript\ -file\ code/wolfram/check\_vds.wls}.
 \end{itemize}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
@@ -635,7 +686,9 @@ B04 m = 0.02: Newton minimum keeps pi0 != 0 and is a minimum: PASS (sigma0 = 0.0
 B05 with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S): PASS (V(sigma axis) = -4.581435e-4 < V(pi axis) = 0.000000e0)
 B06 the Hermitian form diag(-1,1,1,-1,-1,-1) on the pairs (C, C g5, C g^mu g5) is invariant under su(2,2): PASS (C and C g5 have opposite signs; C + C g5 is null)
 B07 stage-I vacuum: psi = exp(-i pi g5 tau3/4) chi turns psi-bar i g5 tau3 psi into chi-bar chi and leaves the u-d pairs unchanged: PASS (exact, with R' = 1 - i g5 x tau3)
-verdict: 11 of 11 checks pass: ALL PASS
+B08 stage-I vacuum: W1, W2 couple to the axial currents chi-bar g^mu g5 tau2,1 chi, the zeugon W3 to the vector current chi-bar g^mu tau3 chi: PASS (exact, four values of mu)
+B09 mass of W1, W2 at the first breaking: twist energy (axial minus vector) = closed form f_W^2 = M^2/(2 pi^2) int k^2/E^3: PASS (f_W^2 twist = 5.36318533e-3, closed form = 5.36318531e-3; f_W = 0.073234; m_W1 = m_W2 = g_I f_W = 0.073234 (g_I = 1))
+verdict: 13 of 13 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
@@ -650,7 +703,9 @@ C07 with m = 0.02: sigma0 = m G_S/(G_P - G_S), M unchanged, agrees with Rust: PA
 C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.1218681315; pi0^2 = 2.5397e-02 at 0.9 m_c and -2.8070e-02 at 1.1 m_c)
 C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant: PASS (invariant True, positive form rejected True)
 C10 psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged: PASS (True, True, True)
-verdict: 10 of 10 checks pass: ALL PASS
+C11 stage-I vacuum: W1, W2 couple to axial currents (-g^mu g5 tau2, +g^mu g5 tau1), the zeugon to the vector current g^mu tau3: PASS (trace decomposition, four values of mu)
+C12 mass of W1, W2 at the first breaking: f_W^2 (analytic second derivative of the twist) = M^2/(2 pi^2) int k^2/E^3 = Rust: PASS (f_W^2 = 5.36318531e-03 (twist), 5.36318531e-03 (integral), Rust 5.363185e-03; m_W = g_I f_W = 0.073234 for g_I = 1)
+verdict: 12 of 12 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
@@ -663,7 +718,9 @@ W05 end of the pseudoscalar phase at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.12186
 W06 figures written: PASS (figures/vds_axes, figures/vds_contour)
 W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1): PASS (free parameters: 1)
 W08 psi = exp(-i Pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged: PASS (MatrixExp, exact)
-verdict: 8 of 8 checks pass: ALL PASS
+W09 stage-I vacuum: W1, W2 couple to the axial currents (-g^mu g5 tau2, +g^mu g5 tau1), the zeugon to the vector current g^mu tau3: PASS (MatrixExp, exact, four values of mu)
+W10 mass of W1, W2 at the first breaking: spectrum with the axial twist (Eigenvalues) and f_W^2 = (1/4) d^2(Omega_A - Omega_V)/dq^2 = M^2/(2 Pi^2) int k^2/E^3: PASS (f_W^2 = 0.00536318531 (twist), 0.00536318531122652 (integral); m_W = g_I f_W = 0.0732338)
+verdict: 10 of 10 checks pass: ALL PASS
 \end{Verbatim}
 
 \section{10. Symbols used in this
@@ -739,6 +796,14 @@ components, momentum \\
 \(G_c\), \(m_c\), \(\sigma_0\), \(\pi_0\), \(V_{\min}\) & critical
 coupling, end of the pseudoscalar phase, values at the minimum \\
 \(\mathrm{SO}(1,1)_D\) & dilations \\
+\(f_W\), \(m_W\), \(m_{W^1}\), \(m_{W^2}\), \(A_z\), \(\varpi\) & decay
+constant of the would-be Goldstone mode, masses of \(W^1\), \(W^2\), a
+constant gauge potential and its strength in the Hamiltonian \\
+\(\Sigma_z\), \(\vec\alpha\), \(\beta\), \(\vec p\), \(p_z\),
+\(p_\perp\), \(t\) & spin matrix, Dirac's matrices, momentum and its
+components, eigenvalue of \(\tau_2\) \\
+\(\Omega_A\), \(\Omega_V\) & energy of the filled negative-energy states
+with an axial and with a vector potential \\
 \end{longtable}
 }
 

@@ -29,6 +29,8 @@
 //!   B06  the SU(2,2)-invariant Hermitian form on the six spin pairs (C, C g5, C g^mu g5) is diag(-1, 1, 1, -1, -1, -1):
 //!        an invariant pair interaction that attracts in the C g5 channel repels in the C channel;
 //!   B07  in the stage-I vacuum psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged.
+//!   B08  in that vacuum W1, W2 couple to axial currents of chi, the zeugon W3 to a vector current.
+//!   B09  the mass of W1, W2 at the first breaking: m_W^2 = g_I^2 f_W^2, by the energy of a constant twist and by the closed form.
 //!
 //! HOW TO RUN (from code/rust):  cargo run --release -p qg_vds -- ../../reports/vds_rust.txt ../../data/vds.tsv
 #![allow(non_snake_case)]
@@ -515,6 +517,79 @@ fn main() {
         let ok7 = lhs1 == scal(&g0x2, C::r(2)) && mm(&mm(&rp, &mp), &rp) == scal(&mp, C::r(2)) && mm(&mm(&rp, &ms), &rp) == scal(&ms, C::r(2));
         r.check("B07", "stage-I vacuum: psi = exp(-i pi g5 tau3/4) chi turns psi-bar i g5 tau3 psi into chi-bar chi and leaves the u-d pairs unchanged", ok7,
             "exact, with R' = 1 - i g5 x tau3".into());
+    }
+
+    // B08 the gauge bosons in the stage-I vacuum: with psi = R chi, R' = 1 - i g5 x s3 (R = R'/sqrt 2), the isospin
+    // currents become  psi-bar g^mu tau1 psi = -chi-bar g^mu g5 tau2 chi,  psi-bar g^mu tau2 psi = +chi-bar g^mu g5 tau1 chi,
+    // psi-bar g^mu tau3 psi = chi-bar g^mu tau3 chi: W1 and W2 couple to AXIAL currents of the massive chi (broken by the
+    // mass: W1, W2 acquire a mass), the zeugon W3 to a VECTOR current (conserved: the zeugon stays massless).
+    {
+        let rp: M = {
+            let gs = kron(&g5, &s3);
+            id8.iter().zip(scal(&gs, C::i(-1)).iter()).map(|(a, b)| a.iter().zip(b).map(|(x, y)| x.add(*y)).collect()).collect()
+        };
+        let g0x2 = kron(&g0, &id2);
+        let gam = [&g0, &g1, &g2, &g3];
+        let mut ok8 = true;
+        for gm in gam.iter() {
+            let t = |tau: &M| mm(&mm(&dag(&rp), &mm(&g0x2, &kron(gm, tau))), &rp);
+            let g5m = mm(gm, &g5);
+            ok8 &= t(&s1) == scal(&mm(&g0x2, &kron(&g5m, &s2)), C::r(-2));
+            ok8 &= t(&s2) == scal(&mm(&g0x2, &kron(&g5m, &s1)), C::r(2));
+            ok8 &= t(&s3) == scal(&mm(&g0x2, &kron(gm, &s3)), C::r(2));
+        }
+        r.check("B08", "stage-I vacuum: W1, W2 couple to the axial currents chi-bar g^mu g5 tau2,1 chi, the zeugon W3 to the vector current chi-bar g^mu tau3 chi", ok8,
+            "exact, four values of mu".into());
+    }
+    // B09 the mass of W1 and W2 at the first breaking (first Higgs mechanism). A constant gauge potential A_z of W1
+    // with coupling g_I couples as -(g_I A_z/2) chi-bar g^3 g5 tau2 chi; in the Hamiltonian this is q Sigma_z tau2 with
+    // q = g_I A_z/2. For each eigenvalue t = +-1 of tau2 and each momentum, the Dirac Hamiltonian alpha.p + beta M + t q
+    // Sigma_z has the positive eigenvalues E = sqrt(p_perp^2 + (sqrt(M^2 + p_z^2) +- q)^2). The vacuum energy density is
+    // Omega(q) = -sum_{t, +-} int_{|p|<1} d^3p/(2 pi)^3 E. The same with a VECTOR potential (q alpha_z tau2; E =
+    // sqrt(p_perp^2 + (p_z +- q)^2 + M^2)) must give no mass; with a sharp cutoff it does not vanish, and its value is the
+    // cutoff artifact, subtracted. Then F = d^2[Omega_A - Omega_V]/dq^2 at q = 0, the energy is (1/2) F q^2 = (1/2)(F/4)
+    // g_I^2 A^2, so m_W^2 = g_I^2 f_W^2 with f_W^2 = F/4, and it must equal the closed form
+    // f_W^2 = M^2/(2 pi^2) int_0^1 k^2/E_k^3 dk = M^2/(2 pi^2) [asinh(1/M) - 1/sqrt(1 + M^2)].
+    {
+        let mq = m0;
+        let n = 400usize;
+        let omega = |q: f64, axial: bool| -> f64 {
+            let (hp, hc) = (1.0 / n as f64, 2.0 / n as f64);
+            let wgt = |i: usize| if i == 0 || i == n { 1.0 } else if i % 2 == 1 { 4.0 } else { 2.0 };
+            let mut tot = 0.0;
+            for i in 0..=n {
+                let p = i as f64 * hp;
+                let mut row = 0.0;
+                for j in 0..=n {
+                    let c = -1.0 + j as f64 * hc;
+                    let pz = p * c;
+                    let pp2 = p * p - pz * pz;
+                    let mut e = 0.0;
+                    for sg in [1.0, -1.0] {
+                        if axial {
+                            let a = (mq * mq + pz * pz).sqrt();
+                            e += 2.0 * (pp2 + (a + sg * q).powi(2)).sqrt();
+                        } else {
+                            e += 2.0 * (pp2 + (pz + sg * q).powi(2) + mq * mq).sqrt();
+                        }
+                    }
+                    row += wgt(j) * e;
+                }
+                tot += wgt(i) * p * p * row * hc / 3.0;
+            }
+            -tot * hp / 3.0 * 2.0 * PI / (8.0 * PI * PI * PI)
+        };
+        let fq = |q: f64| 2.0 * ((omega(q, true) - omega(0.0, true)) - (omega(q, false) - omega(0.0, false))) / (q * q);
+        let (q1, q2) = (0.02, 0.01);
+        let f_big = (4.0 * fq(q2) - fq(q1)) / 3.0; // Richardson: removes the q^2 term
+        let f2_twist = f_big / 4.0;
+        let f2_closed = mq * mq / (2.0 * PI * PI) * ((1.0 / mq).asinh() - 1.0 / (1.0 + mq * mq).sqrt());
+        let g_i = 1.0;
+        r.check("B09", "mass of W1, W2 at the first breaking: twist energy (axial minus vector) = closed form f_W^2 = M^2/(2 pi^2) int k^2/E^3", (f2_twist / f2_closed - 1.0).abs() < 1e-5,
+            format!("f_W^2 twist = {:.8e}, closed form = {:.8e}; f_W = {:.6}; m_W1 = m_W2 = g_I f_W = {:.6} (g_I = 1)", f2_twist, f2_closed, f2_closed.sqrt(), g_i * f2_closed.sqrt()));
+        r.val("f2_W", format!("{:.6e}", f2_closed));
+        r.val("f_W", format!("{:.6}", f2_closed.sqrt()));
+        r.val("m_W_stage1", format!("{:.6}", g_i * f2_closed.sqrt()));
     }
 
     // the curves for the figures: V(0, pi) and V(sigma, 0) on [-0.8, 0.8]
