@@ -437,6 +437,8 @@ fn main() {
         format!("sigma0 = {:.10}, pi0 = {:.10}, M = {:.10}, V = {:.6e}", sg4, pi4, ((mexp + sg4).powi(2) + pi4 * pi4).sqrt(), vpot(sg4, pi4, mexp, gs, gp)));
     r.val("sigma0_m", format!("{:.10}", sg4));
     r.val("pi0_m", format!("{:.10}", pi4));
+    r.val("m_c", format!("{:.10}", m0 * (1.0 - gs / gp)));
+    r.val("m_exp", format!("{:.2}", mexp));
     // B05
     let m5 = gap_root(gp).unwrap();
     let v_sigma = vpot(m5, 0.0, 0.0, gp, gs); // sigma axis with G_S <-> G_P exchanged

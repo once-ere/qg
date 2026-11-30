@@ -1,0 +1,723 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% doc_header.tex: the LaTeX preamble of every document of PROJECT qg (Toward Quantum Gravity).
+% It is given to pandoc with --include-in-header by code/scripts/build_doc.py; it is not a document of its own.
+%
+% What it sets:
+%   * the page (letter paper, margins of 2.2 cm) and a running head with the name of the project;
+%   * program reports and source code: printed verbatim in a small monospaced font (DejaVu Sans Mono, scaled to the
+%     height of the small letters of the text, because it also has the Greek letters that some listings quote); a
+%     line that is still too long is broken instead of running into the margin;
+%   * tables: a smaller font and more room between the rows; long tables continue on the next page;
+%   * figures stay where the text puts them;
+%   * line breaking: TeX may stretch the spaces of a line a little more than usual, so that no line of text
+%     sticks out into the margin;
+%   * the italic capital gamma \varGamma: the package amsmath makes it a character of a font of the older kind,
+%     which can carry no accent in the mathematical font of these documents (XeLaTeX stops with an internal error
+%     at \hat\varGamma); here it is the italic capital gamma of the mathematical font itself.
+\usepackage[letterpaper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{etoolbox}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\AtBeginEnvironment{longtable}{\footnotesize\renewcommand{\arraystretch}{1.3}}
+\usepackage{fvextra}
+% On macOS, Core Text may not see the DejaVu fonts supplied by TeX Live.
+\IfFontExistsTF{DejaVu Sans Mono}{%
+  \setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]%
+}{%
+  \setmonofont{DejaVuSansMono}[
+    Extension=.ttf, UprightFont=*, BoldFont=*-Bold,
+    ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique,
+    Scale=MatchLowercase
+  ]%
+}
+\usepackage{graphicx}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PROJECT QuantumGravity}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\AtBeginDocument{\tolerance=3000 \emergencystretch=6em \hbadness=3000 \vbadness=10000}
+% A matrix may have up to 16 columns (the 8 x 8 and 6 x 6 matrices of the text need it).
+\setcounter{MaxMatrixCols}{16}
+% The italic capital gamma, as a character of the mathematical font (see above).
+\AtBeginDocument{\renewcommand{\varGamma}{{\symit{\Gamma}}}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The field theory of the dark spinor{,} the potential Vds{,} and the first breaking of the symmetry},
+  pdfauthor={PROJECT QuantumGravity},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The field theory of the dark spinor, the potential Vds, and the
+first breaking of the symmetry}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Supplementary document S3 of PROJECT QuantumGravity
+(repository qg)}
+\author{PROJECT QuantumGravity}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{0. What this document does}\label{what-this-document-does}
+
+This document writes down the quantum field theory of the dark spinor on
+the flat space-time M31: its gauge-covariant derivative (and that of the
+fields of the Standard Model of particle physics), its Lagrangian with a
+mass term and a self-interaction named Vds, and the field equations,
+derived as Euler-Lagrange equations and checked in an exact algebra of
+anticommuting numbers. It gives three analytic solutions. It then shows,
+in the mean-field approximation, that Vds breaks the symmetry
+spontaneously: for couplings above a critical value the vacuum acquires
+a pseudoscalar condensate, which breaks the non-compact factor SU(2,2)
+of the gauge group down to
+\(\mathrm{SL}(2,\mathbb C)\times\mathrm{SO}(1,1)_D\) and gives the dark
+spinor a mass even when its bare mass is zero. This is the first of two
+breakings; the second one, by the superfluid of pairs, is the subject of
+the document on the superfluid.
+
+Every computed number below is read from the output of the programs of
+Section 9; none is typed by hand.
+
+\section{1. Notation}\label{notation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{M31}: flat space-time, coordinates \(x^\mu\) (\(\mu=0,1,2,3\),
+  \(x^0=t\)), metric \(\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)\); units
+  with \(\hbar=c=1\); repeated indices are summed.
+  \(\partial_\mu=\partial/\partial x^\mu\).
+\item
+  Pauli matrices \(\sigma_a\) (\(a=1,2,3\));
+  \(\sigma^\mu=(\mathbb 1_2,\sigma_a)\),
+  \(\bar\sigma^\mu=(\mathbb 1_2,-\sigma_a)\); Dirac matrices
+  \(\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\\bar\sigma^\mu&0\end{pmatrix}\)
+  with
+  \(\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}\mathbb 1_4\);
+  \(\gamma_5=i\gamma^0\gamma^1\gamma^2\gamma^3=
+  \mathrm{diag}(-1,-1,1,1)\);
+  \(P_{\rm L,R}=\tfrac12(\mathbb 1_4\mp\gamma_5)\);
+  \(C=i\gamma^2\gamma^0\) (real, antisymmetric);
+  \(\bar\psi=\psi^\dagger\gamma^0\).
+\item
+  \textbf{Grassmann numbers}: quantities that anticommute,
+  \(\theta\chi=-\chi\theta\). The components of a fermion field are
+  Grassmann-valued operators; the \textbf{left derivative}
+  \(\partial/\partial\theta\) of a product removes \(\theta\) after
+  moving it to the front, with a sign \(-1\) for every Grassmann factor
+  it passes.
+\item
+  \textbf{The dark spinor} \(\Upsilon_{\rm ds}\): an isodoublet of
+  4-component Dirac fields, components
+  \(\Upsilon_{\rm ds}{}_{\alpha i}\) with spinor index \(\alpha=1..4\)
+  and isospin index \(i\in\{\mathrm u,\mathrm d\}\); each component a
+  complex-valued Grassmann operator. In formulas we write \(\psi\) for
+  \(\Upsilon_{\rm ds}\) when no confusion can arise, and
+  \(\psi_{\mathrm u}\), \(\psi_{\mathrm d}\) for its two 4-component
+  members.
+\item
+  \textbf{The gauge group} \(G=\mathrm{cg}\times\mathrm{ncg}\) with
+  \(\mathrm{cg}=\mathrm{SU}(2)_{\rm I}\times\mathrm U(1)_{\rm N}\)
+  (isospin, generators \(T_a=\tfrac12\sigma_a\) acting on \(i\); fermion
+  number \(N\), the unit matrix) and \(\mathrm{ncg}=\mathrm{SU}(2,2)\),
+  the \(4\times4\) complex matrices \(U\) of determinant 1 with
+  \(U^\dagger\gamma^0U=\gamma^0\), acting on \(\alpha\). A basis of the
+  Lie algebra of SU(2,2) (15 generators \(X_A\)): Lorentz
+  \(L_{\mu\nu}=\tfrac14[\gamma_\mu,
+  \gamma_\nu]\), translations \(P_\mu=i\gamma_\mu P_{\rm L}\), special
+  conformal \(K_\mu=i\gamma_\mu P_{\rm R}\), dilation
+  \(D=\tfrac12\gamma_5\). The group generated by \(L_{\mu\nu}\) and
+  \(P_\mu\) is (the double cover of) the Poincare group of M31. SU(2,2)
+  is not compact; its action on the four components is not unitary.
+\item
+  \textbf{Spin-zero pairs}:
+  \(\Phi^a_{\rm P}=\psi^{\rm T}(C\gamma_5\otimes i\sigma_2\sigma_a)\psi\)
+  (positive parity) and
+  \(\Phi^a_{\rm S}=\psi^{\rm T}(C\otimes i\sigma_2\sigma_a)\psi\)
+  (negative parity), \(a=1,2,3\). By Grassmann antisymmetry, a pair
+  whose spinor matrix is antisymmetric (\(C\), \(C\gamma_5\),
+  \(C\gamma^\mu\gamma_5\)) survives only with a symmetric isospin
+  matrix: spin-zero pairs are \textbf{isospin triplets} (programs: A04,
+  C04).
+\end{itemize}
+
+\section{2. The gauge-covariant
+derivatives}\label{the-gauge-covariant-derivatives}
+
+\textbf{Dark spinor.} With one gauge field for each of the 19
+generators,
+\[D_\mu\psi=\Big(\partial_\mu-ig_{\rm I}W^a_\mu T_a-ig_{\rm N}B_\mu-\mathcal A^A_\mu X_A\Big)\psi ,\]
+where \(W^a_\mu\) (isospin), \(B_\mu\) (fermion number) and
+\(\mathcal A^A_\mu\) (SU(2,2)) are real vector fields, and
+\(g_{\rm I}\), \(g_{\rm N}\) are coupling constants. Write the whole
+connection as a matrix \(\mathbb A_\mu=-ig_{\rm I}W^a_\mu T_a-
+ig_{\rm N}B_\mu-\mathcal A^A_\mu X_A\), so
+\(D_\mu=\partial_\mu+\mathbb A_\mu\).
+
+\emph{Covariance.} Under a local gauge transformation
+\(\psi\to g(x)\psi\) with \(g(x)\in G\), require
+\(\mathbb A_\mu\to g\mathbb A_\mu g^{-1}-(\partial_\mu g)g^{-1}\). Then
+\(D'_\mu\psi'=\partial_\mu(g\psi)+(g\mathbb A_\mu g^{-1}-(\partial_\mu g)g^{-1})g\psi=g\,\partial_\mu\psi+g\mathbb A_\mu\psi
+=g\,D_\mu\psi\): the derivative of the transformed field is the
+transformed derivative. The field strength
+\(\mathbb F_{\mu\nu}=\partial_\mu\mathbb A_\nu-\partial_\nu\mathbb A_\mu+[\mathbb A_\mu,\mathbb A_\nu]\)
+transforms as \(\mathbb F\to g\mathbb Fg^{-1}\). For the compact factor
+this gives the usual field strengths
+\(W^a_{\mu\nu}=\partial_\mu W^a_\nu-\partial_\nu W^a_\mu+g_{\rm I}\epsilon_{abc}W^b_\mu W^c_\nu\)
+and \(B_{\mu\nu}=\partial_\mu B_\nu-\partial_\nu B_\mu\), where
+\(\epsilon_{abc}\) is the totally antisymmetric symbol with
+\(\epsilon_{123}=1\).
+
+\textbf{The flat vacuum of the gravitational sector.} The Dirac term
+\(\bar\psi i\gamma^\mu D_\mu\psi\) contains the matrices \(\gamma^\mu\),
+which carry a space-time index. Under the Lorentz subgroup the change of
+\(\gamma^\mu\) is undone by a Lorentz rotation of the index, as for
+every spinor; under the generators \(P_\mu\), \(K_\mu\), \(D\) it is
+not. The full SU(2,2) invariance of the kinetic term therefore requires
+the gravitational fields (the tetrad, built from the broken SU(2,2)
+gauge fields) that the document on the gravitational coupling
+introduces; on the flat M31 of this document they are in their vacuum
+(tetrad equal to the unit matrix, connection zero), and
+\(\mathcal A^A_\mu=0\). What remains exact on flat M31 is the global
+Poincare symmetry and the local gauge symmetry cg.
+
+\textbf{Fields of the Standard Model.} The dark spinor carries no charge
+of the Standard Model, and the fields of the Standard Model carry no
+charge of cg: they are singlets of
+\(\mathrm{SU}(2)_{\rm I}\times\mathrm U(1)_{\rm N}\) (``dark'' means
+exactly this). They transform under the Lorentz part of ncg like every
+spinor or vector, and in curved space-time they couple to the tetrad and
+the spin connection only. For each of the three generations (quarks
+\(q_{\rm L},u_{\rm R},d_{\rm R}\) and leptons
+\(\ell_{\rm L},e_{\rm R}\), with hypercharges
+\(Y=\tfrac16,\tfrac23,-\tfrac13,-\tfrac12,-1\)),
+\[D_\mu f=\Big(\partial_\mu-\Sigma_\mu-ig_3G^A_\mu t^A_f-ig_2W'^a_\mu\tau^a_f-ig_1Y_fB'_\mu\Big)f ,\]
+where \(G^A_\mu\), \(W'^a_\mu\), \(B'_\mu\) are the gluon, weak and
+hypercharge fields with couplings \(g_3,g_2,g_1\), \(t^A_f\) and
+\(\tau^a_f\) the colour and weak-isospin generators in the
+representation of \(f\) (zero for singlets), and \(\Sigma_\mu\) the spin
+connection acting on the Lorentz index of \(f\) (zero on flat M31 in
+Cartesian coordinates;
+\(\Sigma_\mu=-\tfrac14\omega_{\mu ab}\gamma^{ab}\) for spinors, with the
+spin connection \(\omega_{\mu ab}\), in curved space-time). The Higgs
+doublet \(H_{\rm SM}\) has
+\(D_\mu H_{\rm SM}=(\partial_\mu-ig_2W'^a_\mu\tau^a-ig_1\tfrac12B'_\mu)
+H_{\rm SM}\). No term of the Lagrangian couples the dark spinor to these
+fields except gravitation.
+
+\section{3. The Lagrangian and the potential
+Vds}\label{the-lagrangian-and-the-potential-vds}
+
+\[\mathcal L=\bar\psi\,(i\gamma^\mu D_\mu-m)\,\psi-V_{\rm ds}-\tfrac14W^a_{\mu\nu}W^{a\mu\nu}-\tfrac14B_{\mu\nu}B^{\mu\nu}
++(\text{gravitational sector}).\] The \textbf{quadratic} part of the
+dark-spinor potential is the mass term \(m\bar\psi\psi\) (written inside
+the Dirac term; \(m\ge0\) may be set to zero). The \textbf{quartic} part
+is
+\[V_{\rm ds}=-G_S\,(\bar\psi\psi)^2\;-\;G_A\,\kappa^{AB}J_AJ_B\;-\;G_D\sum_{a=1}^3\Phi^{a\dagger}_{\ \,i}H^{ij}\Phi^a_j ,\]
+with three non-negative coupling constants \(G_S,G_A,G_D\) (dimension:
+inverse mass squared), where
+
+\begin{itemize}
+\tightlist
+\item
+  \(\bar\psi\psi\) is invariant under all of \(G\) (because
+  \(U^\dagger\gamma^0U=\gamma^0\));
+\item
+  \(J_A=i\bar\psi X_A\psi\) are the 15 currents of SU(2,2), and
+  \(\kappa^{AB}\) is the inverse of the trace form
+  \(\kappa_{AB}=\mathrm{tr}(X_AX_B)\); the sum \(\kappa^{AB}J_AJ_B\) is
+  invariant under SU(2,2) because the currents transform like the
+  generators. The dilation \(D=\tfrac12\gamma_5\) has
+  \(\mathrm{tr}(D^2)=1\) and is orthogonal under the trace form to the
+  other 14 generators (their traces with \(\gamma_5\) vanish), so the
+  part of this term that a Lorentz-invariant vacuum can feel is
+  \(-G_A J_D^2=-\tfrac14G_A(\bar\psi i\gamma_5\psi)^2\); we write
+  \(G_P=\tfrac14G_A\);
+\item
+  \(\Phi^a_j\), \(j=1..6\), are the six pairs
+  \(\psi^{\rm T}(b_j\otimes i\sigma_2\sigma_a)\psi\) with
+  \(b=(C,C\gamma_5,C\gamma^0
+  \gamma_5,C\gamma^1\gamma_5,C\gamma^2\gamma_5,C\gamma^3\gamma_5)\), and
+  \(H=\mathrm{diag}(-1,1,1,-1,-1,-1)\) is the Hermitian form on them
+  that SU(2,2) leaves invariant; the programs prove that it is invariant
+  and unique up to a factor (B06, C09, W07). Its Lorentz-scalar part is
+  \(-G_D\sum_a(|\Phi^a_{\rm P}|^2-|\Phi^a_{\rm S}|^2)\):
+  \textbf{invariance under SU(2,2) forces the attraction in the
+  positive-parity pair channel to come with a repulsion in the
+  negative-parity one.}
+\end{itemize}
+
+Vds is invariant under \(G\) and under the global Poincare group.
+
+\section{4. The field equations}\label{the-field-equations}
+
+Treating \(\psi\) and \(\bar\psi\) as independent Grassmann fields, the
+Euler-Lagrange equation \(\partial\mathcal L/\partial
+\bar\psi=0\) (left derivative) gives, for the Lorentz-scalar channels
+(the others have the same structure),
+\[\boxed{\ (i\gamma^\mu D_\mu-m)\psi+2G_S(\bar\psi\psi)\psi+2G_P(\bar\psi i\gamma_5\psi)\,i\gamma_5\psi
++2G_D\sum_a\Big[(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}-(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}\Big]=0\ },\]
+with
+\(A^a_{\rm P,S}=(\gamma^0\otimes\mathbb 1_2)\,M^{a\dagger}_{\rm P,S}\,(\gamma^0\otimes\mathbb 1_2)\),
+the matrices of the conjugate pairs
+\(\Phi^{a\dagger}=\bar\psi A^a\bar\psi^{\rm T}\), and
+\(M^a_{\rm P}=C\gamma_5\otimes i\sigma_2\sigma_a\),
+\(M^a_{\rm S}=C\otimes i\sigma_2\sigma_a\). The three building blocks
+\(\partial(\bar\psi\psi)^2/\partial\bar\psi=2(\bar\psi\psi)\psi\),
+\(\partial(\bar\psi i\gamma_5\psi)^2/\partial\bar\psi=2(\bar\psi i\gamma_5\psi)i\gamma_5\psi\)
+and
+\(\partial(\Phi^\dagger\Phi)/\partial\bar\psi=2(A\bar\psi^{\rm T})\Phi\)
+are verified component by component in an exact Grassmann algebra of 16
+generators by two independent programs (A01-A03, C01-C03). The equation
+for \(\bar\psi\) is the Dirac conjugate. The gauge fields obey
+\(\partial_\nu W^{a\nu\mu}+g_{\rm I}\epsilon_{abc}W^b_\nu W^{c\nu\mu}=g_{\rm I}
+\bar\psi\gamma^\mu T_a\psi\) and
+\(\partial_\nu B^{\nu\mu}=g_{\rm N}\bar\psi\gamma^\mu\psi\) (from the
+variation of \(\mathcal L\) with respect to \(W^a_\mu\) and \(B_\mu\)).
+
+\textbf{Form for numerical solution.} In the mean-field (Hartree)
+approximation each product of four fermion fields is replaced by the
+products of one pair and the expectation value of the other:
+\((\bar\psi\psi)^2\to2\langle\bar\psi\psi
+\rangle\bar\psi\psi-\langle\bar\psi\psi\rangle^2\), and similarly for
+the other channels. The field equation becomes linear in \(\psi\), with
+coefficients (the ``mean fields'') that are fixed self-consistently:
+this is the system that the programs of this document and of the
+document on the superfluid solve.
+
+\section{5. Three analytic solutions}\label{three-analytic-solutions}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Free plane waves} (\(G_S=G_A=G_D=0\), gauge fields zero):
+  \(\psi=u(p)e^{-ip\cdot x}\) with \((\gamma^\mu p_\mu-m)u=0\), hence
+  \(p_0^2=|\vec p|^2+m^2\): particles and antiparticles of mass \(m\),
+  two spin states each, for each isospin value.
+\item
+  \textbf{A constant scalar and pseudoscalar background.} If
+  \(\langle\bar\psi\psi\rangle\) and \(\langle\bar\psi i\gamma_5\psi
+  \rangle\) are constant, the mean-field equation is
+  \((i\gamma^\mu\partial_\mu-m-\sigma-i\pi\gamma_5)\psi=0\) with
+  \(\sigma=-2G_S\langle\bar\psi\psi\rangle\),
+  \(\pi=-2G_P\langle\bar\psi i\gamma_5\psi\rangle\). Write
+  \(m+\sigma=M\cos\vartheta\), \(\pi=M\sin\vartheta\), so
+  \(m+\sigma+i\pi\gamma_5=Me^{i\vartheta\gamma_5}\). With
+  \(\psi=e^{-i\vartheta\gamma_5/2}\chi\), and because \(\gamma^\mu\)
+  anticommutes with \(\gamma_5\),
+  \(i\gamma^\mu\partial_\mu e^{-i\vartheta\gamma_5/2}\chi=e^{i\vartheta\gamma_5/2}i\gamma^\mu\partial_\mu\chi\)
+  and
+  \(Me^{i\vartheta\gamma_5}e^{-i\vartheta\gamma_5/2}\chi=Me^{i\vartheta\gamma_5/2}\chi\);
+  the equation becomes
+  \(e^{i\vartheta\gamma_5/2}(i\gamma^\mu\partial_\mu-M)\chi=0\). So
+  \(\chi\) is a free Dirac field of mass
+  \(M=\sqrt{(m+\sigma)^2+\pi^2}\), and the energies are
+  \(\pm\sqrt{|\vec p|^2+M^2}\).
+\item
+  \textbf{The field of a static point charge of the dark sector.} For a
+  static source with isospin charge \(t_3\) at the origin, the \(\mu=0\)
+  component of the gauge-field equation gives, for a massless field,
+  \(-\nabla^2W^3_0=g_{\rm I}t_3\delta^3(\vec x)\), solved by
+  \(W^3_0=g_{\rm I}t_3/(4\pi r)\); for a field of mass \(m_V\) (after
+  the breaking), \((-\nabla^2+m_V^2)W_0=g_Vq\,\delta^3(\vec x)\), solved
+  by \(W_0=g_Vq\,e^{-m_Vr}/(4\pi r)\). The energy of a second charge
+  \(q'\) in this field is \(+g_V^2qq'e^{-m_Vr}/(4\pi r)\): like charges
+  repel, opposite charges attract. This is the potential through which
+  the massless zeugon (the boson of \(T_3\)) attracts the members
+  \(\mathrm u\) (\(t_3=+\tfrac12\)) and \(\mathrm d\)
+  (\(t_3=-\tfrac12\)) of a pair at all distances, while massive bosons
+  act only within about \(1/m_V\).
+\end{enumerate}
+
+\section{6. The first breaking of the symmetry: the mean field of
+Vds}\label{the-first-breaking-of-the-symmetry-the-mean-field-of-vds}
+
+\textbf{The Hubbard-Stratonovich (HS) step.} For a Grassmann-even
+quantity \(O\), the identity \(G\,O^2=-\frac{s^2}{4G}-s\,O\) at the
+value \(s=-2GO\) that makes the right side stationary (the right side is
+a completed square) allows each quartic term to be traded for a
+quadratic one coupled to a new bosonic field. Doing so for the scalar
+and pseudoscalar channels gives
+\[\mathcal L_{\rm HS}=\bar\psi\,(i\gamma^\mu\partial_\mu-m-\sigma-i\pi\gamma_5)\,\psi-\frac{\sigma^2}{4G_S}-\frac{\pi^2}{4G_P},\]
+which is equivalent to \(\mathcal L\) (in these channels) when
+\(\sigma\) and \(\pi\) obey their own field equations,
+\(\sigma=-2G_S\bar\psi\psi\) and \(\pi=-2G_P\bar\psi i\gamma_5\psi\).
+
+\textbf{The effective potential.} For constant \(\sigma,\pi\) the dark
+spinor is a free field of mass \(M\) (solution 2 above). The energy of
+its filled negative-energy states (its ``vacuum energy'') is
+\(-2\sum_{\vec p}\sqrt{|\vec p|^2+M^2}\) per Dirac field (two spin
+states), and there are \(N_{\rm I}=2\) isospin components. With a sharp
+cutoff \(\Lambda\) on \(|\vec p|\) (the theory with four-fermion terms
+needs one; \(\Lambda\) is the scale above which this description is not
+trusted), the energy density of the vacuum, measured from the state with
+\(\sigma=\pi=0\), is
+\[V(\sigma,\pi)=\frac{\sigma^2}{4G_S}+\frac{\pi^2}{4G_P}-2N_{\rm I}\big[I(M)-I(0)\big],\qquad
+I(M)=\frac{1}{2\pi^2}\int_0^\Lambda k^2\sqrt{k^2+M^2}\,dk ,\]
+\[I(M)=\frac{1}{16\pi^2}\Big[\Lambda(2\Lambda^2+M^2)\sqrt{\Lambda^2+M^2}-M^4\ln\frac{\Lambda+\sqrt{\Lambda^2+M^2}}{M}\Big].\]
+This \(V\) is the \textbf{effective potential}: the energy density of
+the vacuum as a function of the constant mean fields. Its minima are the
+possible vacua.
+
+\textbf{The gap equations.} With
+\(J(M)=\frac1{2\pi^2}\int_0^\Lambda\frac{k^2}{\sqrt{k^2+M^2}}dk=\frac1{4\pi^2}\big[\Lambda
+\sqrt{\Lambda^2+M^2}-M^2\ln\frac{\Lambda+\sqrt{\Lambda^2+M^2}}{M}\big]\),
+\[\partial_\sigma V=\frac{\sigma}{2G_S}-2N_{\rm I}(m+\sigma)J(M)=0,\qquad \partial_\pi V=\pi\Big[\frac1{2G_P}-2N_{\rm I}J(M)\Big]=0 .\]
+A solution with \(\pi\ne0\) needs \(J(M)=1/(4N_{\rm I}G_P)\). Since
+\(J\) decreases from \(J(0)=\Lambda^2/(4\pi^2)\), such an \(M\) exists
+if and only if \(G_P\) exceeds the \textbf{critical coupling}
+\[G_c=\frac{\pi^2}{N_{\rm I}\Lambda^2}=4.9348022005\,\Lambda^{-2}.\]
+\textbf{Results} (units \(\Lambda=1\)), for \(G_P=1.2G_c\)=5.9217626407
+and \(G_S=0.8G_c\)=3.9478417604:
+
+\begin{itemize}
+\tightlist
+\item
+  with \(m=0\): the minimum lies on the \(\pi\) axis at
+  \(\pi_0=M_0\)=0.3656043945, with \(V_{\min}\)=-4.581435e-4; the
+  condensate is \(\langle\bar\psi i\gamma_5\psi\rangle=-\pi_0/(2G_P)\)
+  =-3.086956e-2. The curvatures at the minimum are
+  \(\partial_\sigma^2V\)=0.042217 and \(\partial_\pi^2V\)=0.021453 (both
+  positive: a minimum), and at the origin \(\partial_\pi^2V\)=-0.016887
+  (negative: the symmetric point is unstable). Along the \(\pi\) axis
+  the potential is a double well (Figure 1); in the \((\sigma,\pi)\)
+  plane it is a ``Mexican hat'' tilted toward the \(\pi\) axis (Figure
+  2). The dark spinor acquires the mass \(M_0\) although \(m=0\).
+\item
+  with \(m\)=0.02: the second gap equation still fixes \(M=M_0\), and
+  the first gives exactly \(\sigma_0=mG_S/(G_P-G_S)\)=0.0400000000; then
+  \(\pi_0=\sqrt{M_0^2-(m+\sigma_0)^2}\) =0.3606474363. The pseudoscalar
+  condensate survives while \(m<m_c=M_0(1-G_S/G_P)\) =0.1218681315.
+\item
+  if \(G_S>G_P\) instead, the minimum lies on the \(\sigma\) axis: the
+  scalar condensate \(\bar\psi\psi\), which is invariant under all of
+  \(G\), breaks nothing. \textbf{The first breaking needs \(G_P>G_S\)
+  and \(G_P>G_c\).}
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio,alt={The effective potential of Vds along the pseudoscalar axis (\textbackslash sigma=0, solid) and along the scalar axis (\textbackslash pi=0, dashed), for m=0, G\_P=1.2G\_c, G\_S=0.8G\_c. Field values in units of the cutoff \textbackslash Lambda, energy density in units of 10\^{}\{-3\}\textbackslash Lambda\^{}4.}]{../figures/vds_axes.pdf}
+\caption{The effective potential of Vds along the pseudoscalar axis
+(\(\sigma=0\), solid) and along the scalar axis (\(\pi=0\), dashed), for
+\(m=0\), \(G_P=1.2G_c\), \(G_S=0.8G_c\). Field values in units of the
+cutoff \(\Lambda\), energy density in units of \(10^{-3}\Lambda^4\).}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio,alt={Contour map of the effective potential V(\textbackslash sigma,\textbackslash pi) for m=0; the two dots are the minima \textbackslash pi=\textbackslash pm M\_0.}]{../figures/vds_contour.pdf}
+\caption{Contour map of the effective potential \(V(\sigma,\pi)\) for
+\(m=0\); the two dots are the minima \(\pi=\pm M_0\).}
+\end{figure}
+
+\textbf{What breaks.} A vacuum value of \(\bar\psi\Gamma\psi\) is
+unchanged by an infinitesimal transformation \(X\) of \(G\) when
+\([X,\Gamma]=0\). For \(\Gamma=i\gamma_5\) this holds for the 6 Lorentz
+generators (they contain even products of \(\gamma\) matrices), for
+\(D\), and for all of cg (which acts on isospin and phase only), and
+fails for \(P_\mu\) and \(K_\mu\) (they contain one \(\gamma\) matrix,
+which anticommutes with \(\gamma_5\)). Hence
+
+\begin{quote}
+\textbf{Stage I.} The pseudoscalar condensate breaks \(G\) to
+\(\mathrm{SL}(2,\mathbb C)\times\mathrm{SO}(1,1)_D\times
+\mathrm{SU}(2)_{\rm I}\times\mathrm U(1)_{\rm N}\), an algebra of
+dimension 11 (the programs of the document on the gauge group compute
+this). The 8 generators \(P_\mu\), \(K_\mu\) are broken. It also breaks
+parity (\(\pi\) changes sign under parity).
+\end{quote}
+
+\textbf{Goldstone modes and the Higgs mechanism of stage I.} When a
+continuous symmetry is broken spontaneously, each broken generator
+rotates the vacuum into other vacua of the same energy; the slow,
+long-wave oscillations along these flat directions are massless
+particles, the \textbf{Goldstone modes}. Here the broken generators
+\(P_\mu\), \(K_\mu\) rotate the pseudoscalar density
+\(\bar\psi i\gamma_5\psi\) into the currents
+\(\bar\psi\gamma_\mu P_{\rm L,R}\psi\), which carry a space-time index.
+Because these generators are gauged, the would-be Goldstone modes are
+absorbed by the corresponding gauge fields \(\mathcal A^{P}_\mu\),
+\(\mathcal A^{K}_\mu\) (the \textbf{Higgs mechanism}: a gauge field that
+absorbs a Goldstone mode acquires a mass term). For a non-compact group
+these quadratic terms do not have a definite sign; in the framework of
+MacDowell and Mansouri and of Stelle and West, the gauge fields of the
+broken ``translations'' of a non-compact group become the tetrad of
+gravitation rather than ordinary massive particles. Their dynamics is
+the subject of the document on the gravitational coupling; this document
+does not claim massive vector particles from stage I.
+
+\textbf{The amplitude mode.} The oscillation of the size of the
+condensate, \(\pi-\pi_0\), is the \textbf{amplitude mode} (in the
+Standard Model the analogous mode of the Higgs field is the Higgs
+particle). Its static curvature is \(\partial_\pi^2V\) above; its mass
+requires the kinetic term of \(\pi\), which the fermion loop generates,
+and is computed in the document on the superfluid together with the
+other effective Lagrangians.
+
+\section{7. What is exact and what is approximate
+here}\label{what-is-exact-and-what-is-approximate-here}
+
+The field equations of Section 4 are exact operator equations. The
+effective potential of Section 6 is the leading term of an expansion in
+the inverse number of field components (the ``mean field''):
+fluctuations of \(\sigma\) and \(\pi\) are neglected. The cutoff
+\(\Lambda\) is part of the definition of the model; physical results are
+the ratios \(M_0/\Lambda\) and \(V_{\min}/\Lambda^4\) at given
+\(G\Lambda^2\).
+
+\section{8. What this document does not
+establish}\label{what-this-document-does-not-establish}
+
+The pairing (stage II) and its gap; the effective Lagrangians of the
+superfluid; the masses of the vectors of the second Higgs mechanism; the
+gravitational dynamics of the broken SU(2,2) gauge fields; the values of
+\(\Lambda\) and of the couplings that cosmology would require.
+
+\section{9. Programs and their
+reports}\label{programs-and-their-reports}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rust} \texttt{code/rust/qg\_vds} (exact Grassmann algebra;
+  closed-form potential): from \texttt{code/rust},
+  \texttt{cargo\ run\ -\/-release\ -p\ qg\_vds\ -\/-\ ../../reports/vds\_rust.txt\ ../../data/vds.tsv};
+  it also writes the curves \texttt{data/vds\_curves.tsv} and the named
+  values printed above.
+\item
+  \textbf{Python} \texttt{code/python/check\_vds.py} (independent
+  Grassmann algebra; Gauss-Legendre quadrature instead of the closed
+  form; secant and fixed-point solvers):
+  \texttt{python3\ code/python/check\_vds.py\ reports/vds\_python.txt}.
+\item
+  \textbf{Wolfram Language} \texttt{code/wolfram/check\_vds.wls}
+  (symbolic integral, FindRoot, FindMinimum, uniqueness of the invariant
+  form, the two figures), run with WolframScript on the author's
+  computer: \texttt{wolframscript\ -file\ code/wolfram/check\_vds.wls}.
+\end{itemize}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
+qg_vds: field equations (Grassmann) and the stage-I potential of Vds
+A01 d/d(bar psi) (bar psi psi)^2 = 2 (bar psi psi) psi: PASS (8 components, exact Grassmann algebra)
+A02 d/d(bar psi) (bar psi i g5 psi)^2 = 2 (bar psi i g5 psi) (i g5 psi): PASS (8 components)
+A03 d/d(bar psi) (Phi^dagger Phi) = 2 (A bar psi^T) Phi for the pair (C g5) x (i s2 s3): PASS (A antisymmetric: true)
+A04 psi^T((C g5) x i s2 s3)psi = -2 psi_u^T (C g5) psi_d; psi^T (C x i s2) psi = 0: PASS (spin-zero pairs are isospin triplets)
+B01 closed forms of I(M) and J(M) agree with Simpson quadrature: PASS (largest difference 7.98e-17)
+B02 critical coupling G_c = pi^2/(N_I Lambda^2); no non-zero root below it: PASS (G_c Lambda^2 = 4.9348022005)
+B03 m = 0, G_P > G_c > G_S: minimum on the pi axis, V < 0, origin a maximum along pi: PASS (pi0 = M0 = 0.3656043945, V_min = -4.581435e-4, V_ss = 0.042217, V_pp = 0.021453, V_pp(origin) = -0.016887)
+B04 m = 0.02: Newton minimum keeps pi0 != 0 and is a minimum: PASS (sigma0 = 0.0400000000, pi0 = 0.3606474363, M = 0.3656043945, V = -5.088041e-4)
+B05 with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S): PASS (V(sigma axis) = -4.581435e-4 < V(pi axis) = 0.000000e0)
+B06 the Hermitian form diag(-1,1,1,-1,-1,-1) on the pairs (C, C g5, C g^mu g5) is invariant under su(2,2): PASS (C and C g5 have opposite signs; C + C g5 is null)
+verdict: 10 of 10 checks pass: ALL PASS
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
+check_vds.py: independent check of qg_vds (Grassmann; quadrature)
+C01 d/d(bar psi)(bar psi psi)^2 = 2 (bar psi psi) psi: PASS (independent Grassmann algebra)
+C02 d/d(bar psi)(bar psi i g5 psi)^2 = 2 (bar psi i g5 psi)(i g5 psi): PASS (8 components)
+C03 d/d(bar psi)(Phi^dagger Phi) = 2 (A bar psi^T) Phi: PASS (pair (C g5) x (i s2 s3))
+C04 pair identity and the vanishing isospin-singlet spin-zero pair: PASS (Grassmann)
+C05 critical coupling and the gap root agree with Rust: PASS (G_c = 4.9348022005, M0 = 0.3656043945 (Rust 0.3656043945))
+C06 V at the minimum agrees with Rust: PASS (V_min = -4.581435e-04 (Rust -4.581435e-04))
+C07 with m = 0.02: sigma0 = m G_S/(G_P - G_S), M unchanged, agrees with Rust: PASS (sigma0 = 0.0400000000 (analytic 0.0400000000), pi0 = 0.3606474363)
+C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.1218681315; pi0^2 = 2.5397e-02 at 0.9 m_c and -2.8070e-02 at 1.1 m_c)
+C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant: PASS (invariant True, positive form rejected True)
+verdict: 9 of 9 checks pass: ALL PASS
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
+check_vds.wls: the stage-I potential of Vds (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
+W01 closed form of I(M): PASS (symbolic at five values)
+W02 critical coupling G_c = Pi^2/N_I: PASS (G_c = 4.93480220054)
+W03 gap root M0: PASS (M0 = 0.365604394550)
+W04 minimum with m = 0.02: PASS (sigma0 = 0.0400000000000, pi0 = 0.360647436306)
+W05 end of the pseudoscalar phase at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.121868131517)
+W06 figures written: PASS (figures/vds_axes, figures/vds_contour)
+W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1): PASS (free parameters: 1)
+verdict: 7 of 7 checks pass: ALL PASS
+\end{Verbatim}
+
+\section{10. Symbols used in this
+document}\label{symbols-used-in-this-document}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x^\mu\), \(\eta_{\mu\nu}\), \(\partial_\mu\) & coordinates of M31, its
+metric, partial derivative \\
+\(\sigma_a\), \(\sigma^\mu\), \(\bar\sigma^\mu\), \(\gamma^\mu\),
+\(\gamma_5\), \(P_{\rm L,R}\), \(C\) & Pauli and Dirac matrices,
+chirality, projectors, charge conjugation \\
+\(\theta\), \(\chi\) & Grassmann quantities (Section 1); in Section 5,
+\(\chi\) is a free Dirac field \\
+\(\vartheta\) & chiral angle of a constant mass
+\(m+\sigma+i\pi\gamma_5=Me^{i\vartheta\gamma_5}\) \\
+\(\Upsilon_{\rm ds}\), \(\psi\), \(\psi_{\mathrm u}\),
+\(\psi_{\mathrm d}\) & the dark spinor; its isospin members \\
+\(G\), cg, ncg & gauge group, its compact and non-compact factors \\
+\(T_a\), \(N\), \(X_A\) & generators of SU(2)\_I, U(1)\_N, SU(2,2) \\
+\(L_{\mu\nu}\), \(P_\mu\), \(K_\mu\), \(D\) & Lorentz, translation,
+special conformal and dilation generators \\
+\(W^a_\mu\), \(B_\mu\), \(\mathcal A^A_\mu\), \(\mathbb A_\mu\) & gauge
+fields of SU(2)\_I, U(1)\_N, SU(2,2); the whole connection \\
+\(g_{\rm I}\), \(g_{\rm N}\), \(g(x)\) & coupling constants; a local
+gauge transformation \\
+\(D_\mu\), \(\mathbb F_{\mu\nu}\), \(W^a_{\mu\nu}\), \(B_{\mu\nu}\),
+\(\epsilon_{abc}\) & covariant derivative, field strengths,
+antisymmetric symbol \\
+\(f\), \(q_{\rm L}\), \(u_{\rm R}\), \(d_{\rm R}\), \(\ell_{\rm L}\),
+\(e_{\rm R}\), \(H_{\rm SM}\) & Standard Model fields (one generation)
+and the Higgs doublet \\
+\(G^A_\mu\), \(W'^a_\mu\), \(B'_\mu\), \(g_3\), \(g_2\), \(g_1\),
+\(t^A_f\), \(\tau^a_f\), \(Y_f\) & gluon, weak and hypercharge fields,
+couplings, generators and hypercharge \\
+\(\Sigma_\mu\), \(\omega_{\mu ab}\), \(\gamma^{ab}\) & spin connection
+on spinors, spin connection, \(\tfrac12[\gamma^a,\gamma^b]\) \\
+\(m\), \(M\), \(M_0\) & bare mass, total mass
+\(\sqrt{(m+\sigma)^2+\pi^2}\), its value at the minimum \\
+\(V_{\rm ds}\), \(G_S\), \(G_A\), \(G_P\), \(G_D\) & the potential Vds
+and its couplings (\(G_P=G_A/4\)) \\
+\(J_A\), \(J_D\), \(\kappa_{AB}\), \(\kappa^{AB}\) & SU(2,2) currents
+(the dilation current), trace form and its inverse \\
+\(\Phi^a_{\rm P}\), \(\Phi^a_{\rm S}\), \(\Phi^a_j\), \(b_j\), \(H\) &
+pair fields; basis of the six spin pairs; invariant Hermitian form on
+them \\
+\(M^a_{\rm P,S}\), \(A^a_{\rm P,S}\) & pair matrices and the matrices of
+the conjugate pairs \\
+\(u(p)\), \(p_\mu\) & spinor amplitude and four-momentum of a plane
+wave \\
+\(t_3\), \(q\), \(q'\), \(g_V\), \(m_V\), \(r\), \(W_0\) & charges,
+coupling and mass of a vector field, distance, its time component
+(Section 5) \\
+\(\sigma\), \(\pi\), \(s\), \(O\) & HS fields (scalar and pseudoscalar
+mean fields); generic HS field and operator \\
+\(\mathcal L\), \(\mathcal L_{\rm HS}\) & Lagrangian density; its HS
+form \\
+\(V(\sigma,\pi)\), \(I(M)\), \(J(M)\), \(\Lambda\), \(N_{\rm I}\), \(k\)
+& effective potential, its integrals, cutoff, number of isospin
+components, momentum \\
+\(G_c\), \(m_c\), \(\sigma_0\), \(\pi_0\), \(V_{\min}\) & critical
+coupling, end of the pseudoscalar phase, values at the minimum \\
+\(\mathrm{SO}(1,1)_D\) & dilations \\
+\end{longtable}
+}
+
+\section{References}\label{references}
+
+{[}1{]} Y. Nambu and G. Jona-Lasinio, ``Dynamical model of elementary
+particles based on an analogy with superconductivity. I'', Phys.
+Rev.~122, 345 (1961).
+
+{[}2{]} S. Aoki, ``New phase structure for lattice QCD with Wilson
+fermions'', Phys. Rev.~D 30, 2653 (1984) (a phase with a pseudoscalar
+condensate that breaks parity).
+
+{[}3{]} S. W. MacDowell and F. Mansouri, Phys. Rev.~Lett. 38, 739
+(1977); K. S. Stelle and P. C. West, Phys. Rev.~D 21, 1466 (1980).
+
+{[}4{]} M. E. Peskin and D. V. Schroeder, \emph{An Introduction to
+Quantum Field Theory} (Addison-Wesley, 1995).
+
+\end{document}

@@ -395,6 +395,47 @@ no line in the margin; its pages were looked at.
 \textbf{Not yet made:} the gravitational coupling of the dark spinor
 (item \href{v}{7}, (vi)); the remaining items.
 
+\subsection{Q4. The two-stage breaking (29 November 2026, 19:35
+PST)}\label{q4.-the-two-stage-breaking-29-november-2026-1935-pst}
+
+Decision D9: the breaking is realized in two stages (put to the author
+in the thread at about 19:33 PST; work continues with it unless the
+author objects). Stage I: the pseudoscalar condensate
+\(\langle\bar\Upsilon_{\rm ds}i\gamma_5
+\Upsilon_{\rm ds}\rangle\) breaks SU(2,2) to
+\(\mathrm{SL}(2,\mathbb C)\times\mathrm{SO}(1,1)_D\) (unbroken dimension
+11 with cg). Stage II: the spin-zero pair
+\((C\gamma_5)\otimes(i\sigma_2\sigma_3)\) leaves
+\(\mathrm{SL}(2,\mathbb C)\times\mathrm
+U(1)_{T_3}\) (7), plus the discrete \(\mathbb Z_2\). Programs extended:
+Rust qg\_group 16/16, Python 9/9, Wolfram 13/13; S1 updated (the
+single-stage condensate of case 4 is kept as an alternative not used).
+
+\subsection{Q5. Field theory of the dark spinor and the potential Vds
+(29 November 2026, 19:50
+PST)}\label{q5.-field-theory-of-the-dark-spinor-and-the-potential-vds-29-november-2026-1950-pst}
+
+The supplementary document S3 (.md, .tex, .pdf, with two figures) and
+its programs: Rust qg\_vds (exact Grassmann algebra of 16 generators for
+the Euler-Lagrange terms; the closed-form stage-I effective potential),
+Python check\_vds.py (an independent Grassmann algebra; Gauss-Legendre
+quadrature), Wolfram check\_vds.wls (symbolic integral, FindRoot,
+FindMinimum, uniqueness of the invariant Hermitian form on the six spin
+pairs, the figures). Vds =
+\(-G_S(\bar\psi\psi)^2-G_A\kappa^{AB}J_AJ_B-G_D\Phi^\dagger H\Phi\) with
+the SU(2,2)-invariant form \(H=\mathrm{diag}(-1,1,1,-1,-1,-1)\) on the
+pairs; mass term \(m\bar\psi\psi\). Results with cutoff \(\Lambda=1\),
+\(G_P=1.2G_c\), \(G_S=0.8G_c\): pseudoscalar condensate with dynamical
+mass \(M_0\approx0.366\Lambda\) at \(m=0\); exact relations
+\(\sigma_0=mG_S/(G_P-G_S)\) and \(m_c=M_0(1-G_S/G_P)\).
+
+\textbf{Checks at this delivery:} Rust 10/10, Python 9/9, Wolfram 7/7;
+the document built without errors; pages and figures looked at.
+
+\textbf{Not yet made:} stage II (the superfluid by CJT, HS and KS), the
+effective Lagrangians and Veff, the gravitational coupling, the dark
+sector, the article.
+
 \section{5. Errors and their repair}\label{errors-and-their-repair}
 
 {\def\LTcaptype{none} % do not increment counter

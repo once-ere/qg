@@ -60,6 +60,7 @@ so that no computed number is typed by hand.
 | Task record | `provenance/P0_task_record.md`, `.tex`, `.pdf` | started 29 November 2026 |
 | S1: The gauge group cg x ncg of the dark spinor, and its breaking | `supplements/S1_gauge_group.md`, `.tex`, `.pdf` | 29 November 2026; programs `code/rust/qg_group`, `code/python/check_group.py`, `code/wolfram/check_group.wls`; reports `reports/group_*.txt`; values `data/group.tsv` |
 | S2: Lord's gauge theory of gravitation, read and understood | `supplements/S2_lord.md`, `.tex`, `.pdf` | 29 November 2026; programs `code/rust/qg_lord`, `code/python/check_lord.py`, `code/wolfram/check_lord.wls`; reports `reports/lord_*.txt` |
+| S3: The field theory of the dark spinor, the potential Vds, and the first breaking | `supplements/S3_field_theory.md`, `.tex`, `.pdf` | 29 November 2026; programs `code/rust/qg_vds`, `code/python/check_vds.py`, `code/wolfram/check_vds.wls`; reports `reports/vds_*.txt`; values `data/vds.tsv`; figures `figures/vds_axes`, `figures/vds_contour` |
 
 The list grows with every delivery; the task record says what each delivery holds.
 
