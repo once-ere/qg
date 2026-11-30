@@ -191,6 +191,25 @@ The author answered on 30 Nov 2026 ("yes list my work"): the article lists the a
 (J. Math. Phys. 25, 204 (1984); 26, 1363 (1985); Nuovo Cimento B 105, 31 (1990); J. Math. Phys. 51, 042501 (2010)) for
 credit; every result is still derived in full in the text.
 
+## Q11. An estimate of the cosmological constant (30 November 2026, 06:06 PST)
+
+The author asked on 30 Nov 2026 to combine the statement that the condensations computed here lower the energy with
+the vacuum energy density of quantum field theory into an estimate of the cosmological constant, with provenance.
+Delivered: the program qg_lambda (Rust; committed first at 127bcaf), its independent check check_lambda.py (Python:
+exact per-mode integral with rational numbers, degrees of freedom counted field by field, the observed density through
+the critical density in particle-data units), check_lambda.wls (Wolfram: symbolic integral, built-in constants and units,
+the figure lambda_cutoff), and the document S5. The manuscript's section on dark energy now states the estimate.
+
+**Checks at this delivery.** Rust 5/5, Python 5/5, Wolfram 5/5, each ALL PASS; the three agree on $\rho_\Lambda$, $c$,
+$\Lambda_*$ and the Planck mismatch to the rounding of data/lambda.tsv; S5 and the manuscript build without error,
+overfull box, undefined reference or missing character.
+
+**Result.** The dark sector cancels the $\Lambda^4$ term ($N_B=N_F=8$); the remaining condensation energy matches the
+observed magnitude for a cutoff of about 15 meV, but its sign is negative. The condensation does not explain the
+positive dark energy.
+
+**Not yet made.** The zero-point terms of the massive $W^{1,2}$; an estimate in dimensional regularization.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |

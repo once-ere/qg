@@ -1,0 +1,7 @@
+check_lambda.wls: zero-point plus condensation energy versus the observed cosmological constant (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
+W01 zero-point energy density per massless degree of freedom: PASS (lam^4/(16*Pi^2))
+W02 observed rho_Lambda in eV^4: PASS (rho_Lambda = 2.519273790210543e-11 eV^4, Rust 2.5193e-11)
+W03 c and Lambda*: PASS (c_dark = -0.0004581435, c_all = -0.3930777301140589, Lambda*_dark = 15.3133 meV, Lambda*_all = 2.82943 meV)
+W04 Planck-cutoff mismatch: PASS (log10 = 122.54, Rust 122.5)
+W05 figure written: PASS (lambda_cutoff)
+verdict: 5 of 5 checks pass: ALL PASS

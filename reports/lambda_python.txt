@@ -1,0 +1,7 @@
+check_lambda: independent check of qg_lambda (zero-point plus condensation energy versus the observed cosmological constant)
+P01 zero-point energy density per massless degree of freedom is Lambda^4/(16 pi^2), exact: PASS (coefficient of Lambda^4/pi^2 = 1/16)
+P02 counting: dark sector N_B - N_F = 0, Standard Model N_B - N_F = -62: PASS (dark 8 - 8, Standard Model 28 - 90)
+P03 observed rho_Lambda agrees with the Rust value: PASS (rho_Lambda = 2.5195e-11 eV^4 = (2.2404 meV)^4; Rust 2.5193e-11)
+P04 c_dark, c_all and the cutoffs Lambda* agree with the Rust values: PASS (c_dark = -4.5814e-04, c_all = -3.9308e-01, Lambda*_dark = 15.314 meV, Lambda*_all = 2.829 meV)
+P05 Planck-cutoff mismatch and sign (negative: anti-de Sitter): PASS (log10 mismatch = 122.54, Rust 122.5)
+verdict: 5 of 5 checks pass: ALL PASS

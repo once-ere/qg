@@ -263,6 +263,19 @@ observed dark energy. A positive dark energy would need a positive offset of the
 cosmological constant problem, which this model does not solve), a metastable state, or a condensate that changes in
 time; none of these is established here.
 
+**An estimate of the cosmological constant.** We combine the condensation energy with the zero-point energy that
+quantum field theory assigns to the vacuum. With a momentum cutoff $\Lambda$, each massless degree of freedom contributes
+$\pm\Lambda^4/(16\pi^2)$ (plus for bosons, minus for fermions), so $\rho_{\rm vac}=c\,\Lambda^4$ with
+$c=(N_B-N_F)/(16\pi^2)+V_{\min}$. In the dark sector the four massless vectors of SU(2) x U(1) ($N_B=8$) and the isodoublet
+of Dirac fields ($N_F=8$) cancel the $\Lambda^4$ term exactly, and $c_{\rm dark}=V_{\min}$=-4.5814e-4.
+The observed density $\rho_\Lambda$=(2.2404 meV)$^4$ [1] is matched in magnitude for
+$\Lambda_*$=15.313 meV; adding the Standard Model ($N_B-N_F=-62$) gives
+$c_{\rm all}$=-3.9308e-1 and $\Lambda_*$=2.829 meV, while a cutoff at the
+Planck mass overshoots by $10^{122.5}$ [13]. Both estimates are negative: the magnitude
+is natural for a cutoff of order 10 meV, but the sign is opposite to the observed one, so the condensation alone does not
+explain the dark energy. The superfluid energy $\Omega_0$ belongs to matter at finite density, not to the vacuum, and is
+not included; the zero-point terms of the massive $W^{1,2}$ (order $m_W^2\Lambda^2$) are not yet included.
+
 **Dark matter.** The candidates are the massive particles of the two breakings: the vectors $W^{1,2}$, the fermion-number
 boson and the dilation field; the amplitude mode; the gapped quasiparticles; and bound pairs. Each is dark (no Standard
 Model charge) and couples to ordinary matter only through gravity. The massless zeugon would be dark radiation, bounded
@@ -383,3 +396,5 @@ https://github.com/once-ere/qg.
 [11] P. L. Nash, "On the structure of the split octonion algebra", Nuovo Cimento B 105, 31 (1990).
 
 [12] P. L. Nash, "Second gravity", J. Math. Phys. 51, 042501 (2010).
+
+[13] S. Weinberg, "The cosmological constant problem", Rev. Mod. Phys. 61, 1 (1989).
