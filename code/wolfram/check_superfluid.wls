@@ -11,7 +11,8 @@
    X08 the bound spin-zero pair in the vacuum;
    X09 the stiffness Z_s of the twisted condensate, Z_t, the phase-mode speed and the pair masses;
    X10 the evolution after a quench, with the IDA method (differential-algebraic), and its figure;
-   X11 the oscillating condensate as a source of gravity: equation of state, flat FLRW universe (IDA), figure.
+   X11 the oscillating condensate as a source of gravity: equation of state, flat FLRW universe (IDA), figure;
+   X12 torsion: the axial current of the ground state vanishes.
    Figures (figures/): superfluid_potentials (Omega_HS, Gamma_CJT = E_KS(lambda = 0), E_KS(lambda)), superfluid_spectrum
    (quasiparticle energies), superfluid_gap (the gap as a function of the coupling G). Units: cutoff Lambda = 1.
 
@@ -167,6 +168,22 @@ Export["figures/superfluid_flrw.pdf", fig5]; Export["figures/superfluid_flrw.png
 check["X11 oscillating condensate: <w> (NIntegrate) and the FLRW scale factor (IDA) agree with Rust; figure written",
   Abs[wq - num["w_quench"]] < 2*^-4 && Abs[wsm - num["w_small"]] < 2*^-5 && Abs[aEnd/num["a_end"] - 1] < 1*^-3 && FileExistsQ["figures/superfluid_flrw.pdf"],
   "<w> = " <> ToString[N[wq, 5]] <> " and " <> ToString[N[wsm, 4]] <> "; a = " <> ToString[N[aEnd, 6]]];
+(* X12 torsion: the axial current of the spin-zero ground state from the eigenvectors of the Nambu-Gorkov matrix:
+   <chi-dagger X chi>(k) = (1/2) sum over negative-energy eigenvectors v of v^dagger diag(X, -X^T) v (+ (1/2) tr X, zero for
+   traceless X), for X = Sigma_z (summed over directions with Gauss-Legendre in cos theta and the azimuth, at three |k|)
+   and X = g5 (at each k); the identity as a control gives the BCS occupation 2 (1 - xi/E_-) - 2 (1 - (eps + mu)/E_+). *)
+sigZ = g5.gm[[1]].gm[[4]];
+expX[kv_, xm_] := Module[{bm = N[bdgTw[kv, 0, d0v]], es, vs, xt},
+   {es, vs} = Eigensystem[bm]; xt = ArrayFlatten[{{xm, 0}, {0, -Transpose[xm]}}];
+   Chop[Total[Table[If[es[[i]] < 0, Conjugate[vs[[i]]].xt.vs[[i]]/(vs[[i]].Conjugate[vs[[i]]]), 0], {i, 16}]]/2, 10^-12]];
+glc = glPair;
+angAvg[kk_, xm_] := Sum[N[pc[[2]]]/2 Sum[expX[kk {Sqrt[1 - N[pc[[1]]]^2] Cos[ph], Sqrt[1 - N[pc[[1]]]^2] Sin[ph], N[pc[[1]]]}, xm], {ph, 0, 2 Pi - Pi/4, Pi/4}]/8, {pc, glc}];
+sz = Max[Abs[Table[angAvg[kk, KroneckerProduct[sigZ, s0]], {kk, {0.2, kf, 0.8}}]]];
+g5e = Max[Abs[Table[expX[{0.1, 0.2, kk}, KroneckerProduct[g5, s0]], {kk, {0.1, kf, 0.7}}]]];
+ctrl = Table[{Re[expX[{0, 0, kk}, IdentityMatrix[8]]] + 4, 2 (1 - (eps[kk] - mu)/em[kk, d0v]) - 2 (1 - (eps[kk] + mu)/ep[kk, d0v]) + 4}, {kk, {0.2, kf, 0.8}}];
+check["X12 torsion: <J5^z> and <J5^0> vanish in the spin-zero ground state (eigenvectors); the number density as a control",
+  sz < 10^-10 && g5e < 10^-10 && Max[Abs[ctrl[[All, 1]] - ctrl[[All, 2]]]] < 10^-9,
+  "largest |<Sigma_z>| = " <> ToString[CForm[N[sz, 3]]] <> ", largest |<g5>| = " <> ToString[CForm[N[g5e, 3]]] <> "; control deviation " <> ToString[CForm[N[Max[Abs[ctrl[[All, 1]] - ctrl[[All, 2]]]], 3]]]];
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";
 WriteString[$Output, txt];

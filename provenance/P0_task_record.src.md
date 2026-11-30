@@ -289,6 +289,17 @@ matter.
 
 **Not yet made.** A static self-gravitating example; torsion; the relic abundance.
 
+## Q18. Torsion (30 November 2026, 06:36 PST)
+
+Delivered: S18 (Rust, Hellmann-Feynman derivatives of the Nambu-Gorkov energy, with the number density as a control),
+P12 (Python, exact rotation and parity identities), X12 (Wolfram, eigenvectors): the axial current, which sources
+torsion in Einstein-Cartan theory and in Lord's theory with an independent connection, vanishes in the spin-zero ground
+state. S4 Section 8 and the manuscript's section on gravitation.
+
+**Checks at this delivery.** qg_superfluid 18/18, check_superfluid.py 12/12, check_superfluid.wls 12/12, ALL PASS.
+
+**Not yet made.** A static self-gravitating example; torsion from excitations with spin.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |

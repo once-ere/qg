@@ -277,6 +277,17 @@ orders of magnitude, which makes the dust behaviour more exact.)
 
 ![The pair field in a flat FLRW universe (IDA): the oscillation about $\Delta_0$ is damped by the expansion.](../figures/superfluid_flrw.pdf){width=80%}
 
+**Torsion.** When the connection of space-time is independent of the metric (the theory of Einstein and Cartan, or
+Lord's gauge theory before the condition of vanishing torsion is imposed), the **torsion** is fixed algebraically by the
+spin density of the fermions, the axial current $J_5^\mu=\bar\psi\gamma^\mu\gamma_5\psi$; eliminating it adds to the Lagrangian
+the contact term $-(3\pi G/2)J_{5\mu}J_5^\mu$. The stage-I rotation leaves $J_5^\mu$ unchanged
+($\bar\psi\gamma^\mu\gamma_5\psi=\bar\chi\gamma^\mu\gamma_5\chi$, because $\gamma^\mu\gamma_5$ anticommutes with $\gamma_5\tau_3$). In the
+spin-zero ground state the source vanishes: the programs find $\langle J_5^z\rangle$=-6.9e-14 and
+$\langle J_5^0\rangle$=0.0e0 (as a control, the same computation for the number operator gives the
+density 1.0227e-2$\,\Lambda^3$ of the paired state), and a rotation by $\pi$ and parity force both to be
+zero. **The condensate is no source of torsion**; torsion arises only with excitations that carry spin, and its contact
+term is suppressed by Newton's constant.
+
 # 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
@@ -315,7 +326,8 @@ S14 zeugon-dominated window: the net gauge share attracts for k_F < k_F* (g_I = 
 S15 in the vacuum the zeugon (minus the fermion-number boson) binds a spin-zero u-d pair; the W1, W2 core and contact change little: PASS (alpha_net = 0.012732, Bohr radius = 429.64, 1/m_W = 13.65; E_bind = -1.429513e-5 (Coulomb -1.481739e-5); contact shift +3.74e-7)
 S16 evolution after a quench to Delta = Delta0/2: energy conserved, period of the numerical solution = quadrature period: PASS (period 25.626187 (Runge-Kutta), 25.626187 (quadrature); small-oscillation period 2 pi/omega_A = 24.536077; largest energy error 1.7e-17; turning points 0.500000 and 1.422621 Delta0)
 S17 oscillating condensate: <w> -> 0 for small oscillations (dust); in FLRW rho a^3 tends to a constant: PASS (<w> = -0.02316 (quench to Delta0/2), -0.000211 (start at 0.95 Delta0); FLRW: a grows to 9.5980 in 60 periods; rho a^3 changes by 5.66e-3 over periods 0-10 and by 6.63e-6 over periods 50-60)
-verdict: 17 of 17 checks pass: ALL PASS
+S18 torsion: the axial current (spin density) of the spin-zero superfluid ground state vanishes, <J5^z> = <J5^0> = 0, so the condensate is no source of torsion: PASS (<J5^z> = -6.94e-14, <J5^0> = 0.00e0; control: the same derivative for the number density gives 1.022680e-2, the BCS density 1.022680e-2)
+verdict: 18 of 18 checks pass: ALL PASS
 ```
 
 ```text
@@ -331,7 +343,8 @@ P08 the bound spin-zero pair in the vacuum (finite differences, inverse iteratio
 P09 Z_t (quadrature) and the amplitude mode omega_A = sqrt(V''/(2 Z_t)) = 2 x gap agree with Rust: PASS (Z_t = 1.802051, omega_A = 0.256082 = 2.0000 x the gap (Rust 0.256079))
 P10 evolution after a quench to Delta0/2 (Chebyshev-interpolated force, velocity Verlet): period agrees with Rust: PASS (period 25.626188 (Rust 25.626187; small oscillations 24.536077))
 P11 oscillating condensate: <w> by turning-point integrals; FLRW scale factor after 60 periods agree with Rust: PASS (<w> = -0.02316 and -0.000211 (Rust -0.02316 and -0.000211); a = 9.5980 (Rust 9.598))
-verdict: 11 of 11 checks pass: ALL PASS
+P12 torsion: rotation and parity identities force <J5^z> = <J5^0> = 0 in the spin-zero ground state (agrees with Rust): PASS (rotation identities True, parity identities True (P^T K P = +1 K))
+verdict: 12 of 12 checks pass: ALL PASS
 ```
 
 ```text
@@ -347,7 +360,8 @@ X08 the bound spin-zero pair in the vacuum (NDEigenvalues) agrees with Rust: PAS
 X09 Z_s from the twisted condensate (12-point panels), Z_t, v_s and the pair masses agree with Rust: PASS (Z_s = 0.539835, Z_t = 1.80205, v_s = 0.547327)
 X10 evolution after a quench (NDSolve with the IDA method): period agrees with Rust; figure written: PASS (period 25.6262 (Rust 25.626187))
 X11 oscillating condensate: <w> (NIntegrate) and the FLRW scale factor (IDA) agree with Rust; figure written: PASS (<w> = -0.023155 and -0.0002106; a = 9.59797)
-verdict: 11 of 11 checks pass: ALL PASS
+X12 torsion: <J5^z> and <J5^0> vanish in the spin-zero ground state (eigenvectors); the number density as a control: PASS (largest |<Sigma_z>| = 0., largest |<g5>| = 0; control deviation 7.105427357601002e-15)
+verdict: 12 of 12 checks pass: ALL PASS
 ```
 
 # 11. Symbols used in this document
@@ -371,6 +385,7 @@ verdict: 11 of 11 checks pass: ALL PASS
 | $\mathcal L_{\rm eff}$, $V_{\rm eff}$, $Z_t$, $Z_s$, $v_s$, $\omega_A$, $\omega$, $q$, $\hat z$ | effective Lagrangian, its potential part, stiffness coefficients, phase-mode speed, amplitude-mode frequency, a frequency, a wave number, the unit vector along $z$ |
 | $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
 | $t$, $\dot\Delta$, $\ddot\Delta$, $T$, $E$ (evolution) | time, first and second time derivatives, period of the oscillation, its conserved energy |
+| $J_5^\mu$, $J_5^z$, $J_5^0$ | axial current (spin density) and its components |
 | $\rho$, $p$, $U$, $w$, $a(t)$, $H$, $G$ (Newton) | energy density, pressure, potential energy above the ground state, equation of state, scale factor, Hubble rate, Newton's constant |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |

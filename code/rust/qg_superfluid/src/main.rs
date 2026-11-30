@@ -29,7 +29,7 @@
 //! zeugon contribution to G and the screened exchanges of the massive vectors (assumed masses); S13 the same with computed
 //! masses and the axial coupling of W1, W2; S14 the window of low density in which the zeugon dominates; S15 the bound
 //! spin-zero pair in the vacuum (zeugon-mediated binding); S16 the evolution in time after a quench; S17 the
-//! oscillating condensate as a source of gravity (equation of state; dilution in a flat FLRW universe).
+//! oscillating condensate as a source of gravity (equation of state; dilution in a flat FLRW universe); S18 torsion.
 //!
 //! HOW TO RUN (from code/rust):
 //!   cargo run --release -p qg_superfluid -- ../../reports/superfluid_rust.txt ../../data/superfluid.tsv
@@ -598,6 +598,63 @@ fn main() {
         r.val("a_end", format!("{:.4}", a));
         r.val("rho_a3_early", format!("{:.2e}", early));
         r.val("rho_a3_late", format!("{:.2e}", late));
+    }
+
+    // S18 torsion. In the Einstein-Cartan extension of general relativity (and in Lord's gauge theory with an
+    // independent connection) the torsion is fixed algebraically by the spin density of the dark spinor, the axial
+    // current J5^mu = psi-bar g^mu g5 psi (= chi-bar g^mu g5 chi: the stage-I rotation leaves it unchanged), and
+    // eliminating it adds the contact term -(3 pi G/2) J5_mu J5^mu. The source of torsion in the superfluid ground state
+    // is <J5^mu>. By the Hellmann-Feynman theorem <chi-dagger X chi> = dOmega/db for h -> h + b X; with X = Sigma_z
+    // (spatial component J5^z) and X = g5 (time component J5^0), Omega(b) from the 16 x 16 Nambu-Gorkov matrix
+    // (eigenvalue sums on the grid of S10), central differences b = +-1e-4.
+    {
+        let sigz = mm(&g5, &mm(&g0, &g3)); // Sigma_z = g5 g0 g3
+        let xs = [kron(&sigz, &i2), kron(&g5, &i2), id(8)]; // the identity is a control: it must give the density
+        let edges: Vec<f64> = {
+            let mut e = vec![0.0];
+            for i in 1..=8 { e.push((kf - 0.08) * i as f64 / 8.0); }
+            for i in 1..=40 { e.push(kf - 0.08 + 0.16 * i as f64 / 40.0); }
+            for i in 1..=8 { e.push(kf + 0.08 + (1.0 - kf - 0.08) * i as f64 / 8.0); }
+            e
+        };
+        let mut res = [0.0f64; 3];
+        let mut scale = 0.0f64;
+        for (ix, xm) in xs.iter().enumerate() {
+            let om_b = |b: f64| -> f64 {
+                let mut s_ = 0.0;
+                for w in edges.windows(2) {
+                    let (a0, b0) = (w[0], w[1]);
+                    for &(xk, wk) in gl8.iter() {
+                        let k = 0.5 * (a0 + b0) + 0.5 * (b0 - a0) * xk;
+                        let mut ang = 0.0;
+                        for &(xc, wc) in gl8.iter() {
+                            let st = (1.0 - xc * xc).sqrt();
+                            let kv = [k * st, 0.0, k * xc];
+                            let mut bm = bdg(kv, d0);
+                            // h(k) -> h(k) + b X in the particle block; -h(-k)^T -> -(h(-k) + b X)^T in the hole block
+                            let xt = tr(xm);
+                            for i in 0..8 { for j in 0..8 { bm[i][j] = bm[i][j].add(xm[i][j].mul(Z(b, 0.0))); bm[i + 8][j + 8] = bm[i + 8][j + 8].add(xt[i][j].mul(Z(-b, 0.0))); } }
+                            let ev = herm_eigs(&bm);
+                            let pos: f64 = ev.iter().filter(|x| **x > 0.0).sum();
+                            ang += wc * (-0.5 * pos);
+                        }
+                        s_ += 0.5 * (b0 - a0) * wk * k * k * ang;
+                    }
+                }
+                s_ / (4.0 * PI * PI)
+            };
+            let hb = 1e-4;
+            res[ix] = (om_b(hb) - om_b(-hb)) / (2.0 * hb);
+            // for the identity the result is the density of dark spinors minus antiparticles (normal-ordered: the
+            // constant (1/2) tr h of the Nambu-Gorkov form, i.e. the filled Dirac sea, is left out); it must equal the
+            // BCS density sum_k [2 (1 - (eps - mu)/E_-) - 2 (1 - (eps + mu)/E_+)]
+            if ix == 1 { scale = sumk(&|k| 2.0 * (1.0 - (eps(k, &p) - p.mu) / em(k, d0, &p)) - 2.0 * (1.0 - (eps(k, &p) + p.mu) / ep(k, d0, &p)), &p); }
+        }
+        r.check("S18", "torsion: the axial current (spin density) of the spin-zero superfluid ground state vanishes, <J5^z> = <J5^0> = 0, so the condensate is no source of torsion", res[0].abs() < 1e-9 * scale.max(1e-3) && res[1].abs() < 1e-9 * scale.max(1e-3) && (res[2] / scale - 1.0).abs() < 1e-5,
+            format!("<J5^z> = {:.2e}, <J5^0> = {:.2e}; control: the same derivative for the number density gives {:.6e}, the BCS density {:.6e}", res[0], res[1], res[2], scale));
+        r.val("n_BCS", format!("{:.4e}", scale));
+        r.val("J5z", format!("{:.1e}", res[0]));
+        r.val("J50", format!("{:.1e}", res[1]));
     }
 
     // curves for the figures

@@ -48,3 +48,6 @@ w_small	-0.000211
 a_end	9.5980
 rho_a3_early	5.66e-3
 rho_a3_late	6.63e-6
+n_BCS	1.0227e-2
+J5z	-6.9e-14
+J50	0.0e0

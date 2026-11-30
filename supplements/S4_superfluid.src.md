@@ -277,6 +277,17 @@ orders of magnitude, which makes the dust behaviour more exact.)
 
 ![The pair field in a flat FLRW universe (IDA): the oscillation about $\Delta_0$ is damped by the expansion.](../figures/superfluid_flrw.pdf){width=80%}
 
+**Torsion.** When the connection of space-time is independent of the metric (the theory of Einstein and Cartan, or
+Lord's gauge theory before the condition of vanishing torsion is imposed), the **torsion** is fixed algebraically by the
+spin density of the fermions, the axial current $J_5^\mu=\bar\psi\gamma^\mu\gamma_5\psi$; eliminating it adds to the Lagrangian
+the contact term $-(3\pi G/2)J_{5\mu}J_5^\mu$. The stage-I rotation leaves $J_5^\mu$ unchanged
+($\bar\psi\gamma^\mu\gamma_5\psi=\bar\chi\gamma^\mu\gamma_5\chi$, because $\gamma^\mu\gamma_5$ anticommutes with $\gamma_5\tau_3$). In the
+spin-zero ground state the source vanishes: the programs find $\langle J_5^z\rangle$={{value: data/superfluid.tsv : J5z}} and
+$\langle J_5^0\rangle$={{value: data/superfluid.tsv : J50}} (as a control, the same computation for the number operator gives the
+density {{value: data/superfluid.tsv : n_BCS}}$\,\Lambda^3$ of the paired state), and a rotation by $\pi$ and parity force both to be
+zero. **The condensate is no source of torsion**; torsion arises only with excitations that carry spin, and its contact
+term is suppressed by Newton's constant.
+
 # 9. What is approximate, and what is not established
 
 The three methods are used at the mean-field level (two loops in CJT, the exchange-pairing functional in KS): fluctuations
@@ -323,6 +334,7 @@ would require.
 | $\mathcal L_{\rm eff}$, $V_{\rm eff}$, $Z_t$, $Z_s$, $v_s$, $\omega_A$, $\omega$, $q$, $\hat z$ | effective Lagrangian, its potential part, stiffness coefficients, phase-mode speed, amplitude-mode frequency, a frequency, a wave number, the unit vector along $z$ |
 | $Q$, $\vec A$, $m$ | charge of the pair, a gauge field, the mass it acquires |
 | $t$, $\dot\Delta$, $\ddot\Delta$, $T$, $E$ (evolution) | time, first and second time derivatives, period of the oscillation, its conserved energy |
+| $J_5^\mu$, $J_5^z$, $J_5^0$ | axial current (spin density) and its components |
 | $\rho$, $p$, $U$, $w$, $a(t)$, $H$, $G$ (Newton) | energy density, pressure, potential energy above the ground state, equation of state, scale factor, Hubble rate, Newton's constant |
 | $g$, $g_{\rm I}$, $q_1$, $q_2$, $m_V$, $m_D$, $m_W$, $r$ | gauge coupling, charges, vector mass, screening mass, mass of $W^{1,2}$, distance |
 | $V(q)$, $\lambda$, $\theta$, $G_V$, $\xi$ | potential in momentum space, BCS strength, angle on the Fermi surface, contact strength of an exchange, $\varepsilon_k-\mu$ |

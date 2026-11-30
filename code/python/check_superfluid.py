@@ -345,6 +345,27 @@ def main(out):
     check("P11 oscillating condensate: <w> by turning-point integrals; FLRW scale factor after 60 periods agree with Rust",
           abs(wq - vals["w_quench"]) < 2e-4 and abs(ws - vals["w_small"]) < 2e-5 and abs(a / vals["a_end"] - 1) < 1e-3,
           f"<w> = {wq:.5f} and {ws:.6f} (Rust {vals['w_quench']} and {vals['w_small']}); a = {a:.4f} (Rust {vals['a_end']})")
+    # (12) torsion. Route: symmetry, by exact matrix identities (no energies). (a) The rotation by pi about x,
+    # R = exp(-i pi Sigma_x/2) = -i Sigma_x (x 1 in isospin), maps h(k) to h(R k) with R k = (k_x, -k_y, -k_z), keeps
+    # the pair matrix (R^T K R = K, so the Nambu-Gorkov matrix at k is unitarily equivalent to the one at R k), and
+    # reverses Sigma_z: the contributions of k and R k to <chi-dagger Sigma_z chi> cancel over the ball |k| < 1.
+    # (b) Parity P = g0: P h(k) P = h(-k), P g5 P = -g5, and P^T K P = +K or -K (with +K parity maps the ground state to
+    # itself; with -K the pair field changes sign, which a fermion-number rotation chi -> i chi undoes while leaving
+    # chi-dagger g5 chi unchanged): in both cases <chi-dagger g5 chi> = -itself = 0. The program reports which sign holds.
+    def mT(a): return [[a[j][i] for j in range(len(a))] for i in range(len(a))]
+    def mD(a): return [[complex(a[j][i]).conjugate() for j in range(len(a))] for i in range(len(a))]
+    def meq(a, b, sg=1): return all(abs(a[i][j] - sg * b[i][j]) < 1e-12 for i in range(len(a)) for j in range(len(a)))
+    Sx = mm(g5, mm(g0, g1)); Sz = mm(g5, mm(g0, g3))
+    R4 = [[-1j * x for x in r] for r in Sx]
+    R8 = kron(R4, s0); P8 = kron(g0, s0)
+    okR = meq(mm(mT(R8), mm(K, R8)), K) and meq(mm(R4, mm(Sz, mD(R4))), Sz, -1)
+    psign = 1 if meq(mm(mT(P8), mm(K, P8)), K, 1) else (-1 if meq(mm(mT(P8), mm(K, P8)), K, -1) else 0)
+    okP = psign != 0 and meq(mm(g0, mm(g5, g0)), g5, -1)
+    for kv in ([0.1, 0.2, 0.3], [0.4, -0.1, 0.05]):
+        okR = okR and meq(mm(R8, mm(h_of(kv), mD(R8))), h_of([kv[0], -kv[1], -kv[2]]))
+        okP = okP and meq(mm(P8, mm(h_of(kv), P8)), h_of([-x for x in kv]))
+    check("P12 torsion: rotation and parity identities force <J5^z> = <J5^0> = 0 in the spin-zero ground state (agrees with Rust)",
+          okR and okP and abs(vals["J5z"]) < 1e-10 and abs(vals["J50"]) < 1e-10, f"rotation identities {okR}, parity identities {okP} (P^T K P = {psign:+d} K)")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

@@ -263,9 +263,14 @@ $(i\gamma^ae_a{}^\mu\mathcal D_\mu-M)\chi=0$ with $\mathcal D_\mu=\partial_\mu-\
 $\Sigma_\mu=-\tfrac14\omega_{\mu ab}\gamma^{ab}$, which our programs confirm is the connection that keeps the Dirac
 matrices covariantly constant. In our gauge group this SL(2,C) is the Lorentz part of SU(2,2), and the gauge fields of the
 broken generators $P_\mu$, $K_\mu$ of the first breaking are candidates for the tetrad, in the manner of MacDowell and
-Mansouri [5] and Stelle and West [6]. The dynamics of this gravitational sector, the energy-momentum tensor of the
-condensate in Einstein's equations, the Friedmann-Lemaitre-Robertson-Walker background, a static example, and the role
-of torsion are formulated but not yet computed by our programs; we do not claim results for them here.
+Mansouri [5] and Stelle and West [6]. The dynamics of this gravitational sector and a static example are not yet
+computed. Two parts are: (i) in a flat Friedmann-Lemaitre-Robertson-Walker (FLRW) universe, an oscillating condensate
+dilutes like pressureless matter (Section VIII); (ii) **torsion**: with an independent connection (Einstein-Cartan, or
+Lord's theory before its torsion-free condition) the torsion is fixed algebraically by the spin density, the axial
+current $J_5^\mu=\bar\psi\gamma^\mu\gamma_5\psi$ (unchanged by the stage-I rotation), and eliminating it adds the contact term
+$-(3\pi G/2)J_{5\mu}J_5^\mu$. In the spin-zero ground state $\langle J_5^\mu\rangle=0$ (computed from the Nambu-Gorkov
+matrix and forced by rotation and parity), so the condensate is no source of torsion; torsion appears only with
+excitations that carry spin, and its contact term is suppressed by Newton's constant.
 
 # Dark matter and dark energy
 
@@ -386,6 +391,7 @@ https://github.com/once-ere/qg.
 * $G^A_\mu$, $W'^a_\mu$, $B'_\mu$, $t^A$, $\tau^a$, $Y$, $f$: gluon, weak and hypercharge fields, generators, hypercharge, a Standard Model field
 * $\mathcal C_{ba}{}^e$, $a_{ab}{}^e$, $g$ (Lord): Lord's frame coefficients, Yang-Mills fields and coupling
 * $T_{\mu\nu}$, $\rho_{\rm vac}$, $w$, $a$: energy-momentum tensor, vacuum energy density, equation of state, scale factor
+* $J_5^\mu$, $G$ (Newton): axial current (spin density); Newton's constant
 * $\rho_\Lambda$, $N_B$, $N_F$, $c$, $c_{\rm dark}$, $c_{\rm all}$, $\Lambda_*$: observed dark-energy density; numbers of bosonic and fermionic degrees of freedom; vacuum energy in units of $\Lambda^4$ (dark sector; with the Standard Model); cutoff that reproduces $\rho_\Lambda$
 * $e_0,\dots,e_7$, $q$, $\mathrm{i},\mathrm{j},\mathrm{k}$, $S$, $\eta$: octonion units, a quaternion and its units, unit bi-quaternion, rapidity
 
