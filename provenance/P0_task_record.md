@@ -300,6 +300,15 @@ state. S4 Section 8 and the manuscript's section on gravitation.
 
 **Not yet made.** A static self-gravitating example; torsion from excitations with spin.
 
+## Q19. The manuscript brought up to date (30 November 2026, 06:38 PST)
+
+The abstract and the Summary of the manuscript now state the results of Q11 to Q18 (vacuum energy, masses of
+$W^{1,2}$, the gauge share of the pairing, the bound pair, evolution, dilution in FLRW, torsion) and what is not
+established. The abstract was shortened to fit the title page of REVTeX.
+
+**Checks at this delivery.** The manuscript builds without error, overfull box, undefined reference or missing
+character (8 pages); every number in it comes from a placeholder.
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |
