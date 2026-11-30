@@ -1,0 +1,155 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% doc_header.tex: the LaTeX preamble of every document of PROJECT qg (Toward Quantum Gravity).
+% It is given to pandoc with --include-in-header by code/scripts/build_doc.py; it is not a document of its own.
+%
+% What it sets:
+%   * the page (letter paper, margins of 2.2 cm) and a running head with the name of the project;
+%   * program reports and source code: printed verbatim in a small monospaced font (DejaVu Sans Mono, scaled to the
+%     height of the small letters of the text, because it also has the Greek letters that some listings quote); a
+%     line that is still too long is broken instead of running into the margin;
+%   * tables: a smaller font and more room between the rows; long tables continue on the next page;
+%   * figures stay where the text puts them;
+%   * line breaking: TeX may stretch the spaces of a line a little more than usual, so that no line of text
+%     sticks out into the margin;
+%   * the italic capital gamma \varGamma: the package amsmath makes it a character of a font of the older kind,
+%     which can carry no accent in the mathematical font of these documents (XeLaTeX stops with an internal error
+%     at \hat\varGamma); here it is the italic capital gamma of the mathematical font itself.
+\usepackage[letterpaper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{etoolbox}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\AtBeginEnvironment{longtable}{\footnotesize\renewcommand{\arraystretch}{1.3}}
+\usepackage{fvextra}
+% On macOS, Core Text may not see the DejaVu fonts supplied by TeX Live.
+\IfFontExistsTF{DejaVu Sans Mono}{%
+  \setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]%
+}{%
+  \setmonofont{DejaVuSansMono}[
+    Extension=.ttf, UprightFont=*, BoldFont=*-Bold,
+    ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique,
+    Scale=MatchLowercase
+  ]%
+}
+\usepackage{graphicx}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PROJECT QuantumGravity}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\AtBeginDocument{\tolerance=3000 \emergencystretch=6em \hbadness=3000 \vbadness=10000}
+% A matrix may have up to 16 columns (the 8 x 8 and 6 x 6 matrices of the text need it).
+\setcounter{MaxMatrixCols}{16}
+% The italic capital gamma, as a character of the mathematical font (see above).
+\AtBeginDocument{\renewcommand{\varGamma}{{\symit{\Gamma}}}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Submission information},
+  pdfauthor={PROJECT QuantumGravity},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Submission information}
+\author{PROJECT QuantumGravity}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{Title}\label{title}
+
+Toward Quantum Gravity
+
+\section{Author}\label{author}
+
+Patrick Lee Nash, Ph.D.~(the affiliation is to be completed by the
+author).
+
+\section{Abstract}\label{abstract}
+
+The abstract is the one at the top of the manuscript (file
+\texttt{paper/toward\_quantum\_gravity.md}).
+
+\section{Suggested PhySH concepts}\label{suggested-physh-concepts}
+
+Dark matter; Dark energy; Spontaneous symmetry breaking; Higgs
+mechanism; Superfluidity; BCS theory; Gauge theories; Effective field
+theory; Density functional theory; Gauge theories of gravitation;
+Spinors.
+
+\section{Files to upload}\label{files-to-upload}
+
+\begin{itemize}
+\tightlist
+\item
+  the manuscript: \texttt{paper/toward\_quantum\_gravity.tex} and
+  \texttt{paper/toward\_quantum\_gravity.pdf};
+\item
+  the cover letter: \texttt{paper/cover\_letter.pdf};
+\item
+  the Supplemental Material: the documents
+  \texttt{supplements/S1\_gauge\_group.pdf},
+  \texttt{supplements/S2\_lord.pdf},
+  \texttt{supplements/S3\_field\_theory.pdf},
+  \texttt{supplements/S4\_superfluid.pdf}.
+\end{itemize}
+
+The author submits the files; nothing has been submitted by the project.
+
+\end{document}
