@@ -6,5 +6,5 @@ W04 minimum with m = 0.02: PASS (sigma0 = 0.0400000000000, pi0 = 0.360647436306)
 W05 end of the pseudoscalar phase at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.121868131517)
 W06 figures written: PASS (figures/vds_axes, figures/vds_contour)
 W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1): PASS (free parameters: 1)
-W08 psi = exp(-i Pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi: PASS (MatrixExp, exact)
+W08 psi = exp(-i Pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged: PASS (MatrixExp, exact)
 verdict: 8 of 8 checks pass: ALL PASS

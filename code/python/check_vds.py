@@ -208,7 +208,7 @@ def main(out):
     S = bil(id8); SS = gmul(S, S)
     ok = all(dleft(SS, 8 + k) == gscale(gmul(S, psi(k)), (F(2), F(0))) for k in range(8))
     check("C01 d/d(bar psi)(bar psi psi)^2 = 2 (bar psi psi) psi", ok, "independent Grassmann algebra")
-    ig5 = kron(scal(g5, I1), e2)
+    ig5 = kron(scal(g5, I1), s3)   # isovector pseudoscalar density i g5 x tau3 (stage I)
     P = bil(ig5); PP = gmul(P, P)
     ok = True
     for k in range(8):
@@ -217,7 +217,7 @@ def main(out):
             if not iszero(ig5[k][j]):
                 rhs = gadd(rhs, gmul(P, psi(j)), ig5[k][j])
         ok &= dleft(PP, 8 + k) == gscale(rhs, (F(2), F(0)))
-    check("C02 d/d(bar psi)(bar psi i g5 psi)^2 = 2 (bar psi i g5 psi)(i g5 psi)", ok, "8 components")
+    check("C02 d/d(bar psi)(bar psi i g5 tau3 psi)^2 = 2 (bar psi i g5 tau3 psi)(i g5 tau3 psi)", ok, "8 components")
     isym = mmul(scal(s2, I1), s3)
     Mp = kron(mmul(C, g5), isym)
     g0x = kron(g0, e2)
@@ -328,12 +328,15 @@ def main(out):
     ok_h = invariant([-1, 1, 1, -1, -1, -1]); ok_neg = not invariant([1, 1, 1, 1, 1, 1])
     check("C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant",
           ok_h and ok_neg, f"invariant {ok_h}, positive form rejected {ok_neg}")
-    # C10: the stage-I vacuum in the variables of ordinary mass (R' = 1 - i g5 = sqrt 2 exp(-i pi g5/4))
-    Rp = madd(e4, scal(g5, (F(0), F(-1))))
-    ok1 = mmul(mmul(dag(Rp), mmul(g0, scal(g5, I1))), Rp) == scal(g0, (F(2), F(0)))
-    ok2 = mmul(mmul(Rp, C), Rp) == scal(mmul(C, g5), (F(0), F(-2)))
-    ok3 = mmul(mmul(Rp, mmul(C, g5)), Rp) == scal(C, (F(0), F(-2)))
-    check("C10 psi = exp(-i pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi",
+    # C10: the stage-I vacuum in the variables of ordinary mass (R' = 1 - i g5 x tau3 = sqrt 2 exp(-i pi g5 tau3/4))
+    e8 = kron(e4, e2)
+    Rp = madd(e8, scal(kron(g5, s3), (F(0), F(-1))))
+    g0x = kron(g0, e2)
+    Mp = kron(mmul(C, g5), mmul(scal(s2, I1), s3)); Ms = kron(C, mmul(scal(s2, I1), s3))
+    ok1 = mmul(mmul(dag(Rp), mmul(g0x, ig5)), Rp) == scal(g0x, (F(2), F(0)))
+    ok2 = mmul(mmul(Rp, Mp), Rp) == scal(Mp, (F(2), F(0)))
+    ok3 = mmul(mmul(Rp, Ms), Rp) == scal(Ms, (F(2), F(0)))
+    check("C10 psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged",
           ok1 and ok2 and ok3, f"{ok1}, {ok2}, {ok3}")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"

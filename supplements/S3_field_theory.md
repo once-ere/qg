@@ -12,8 +12,10 @@ gauge-covariant derivative (and that of the fields of the Standard Model of part
 a mass term and a self-interaction named Vds, and the field equations, derived as Euler-Lagrange equations and checked
 in an exact algebra of anticommuting numbers. It gives three analytic solutions. It then shows, in the mean-field
 approximation, that Vds breaks the symmetry spontaneously: for couplings above a critical value the vacuum acquires a
-pseudoscalar condensate, which breaks the non-compact factor SU(2,2) of the gauge group down to
-$\mathrm{SL}(2,\mathbb C)\times\mathrm{SO}(1,1)_D$ and gives the dark spinor a mass even when its bare mass is zero.
+isovector pseudoscalar condensate, which breaks the non-compact factor SU(2,2) of the gauge group down to
+$\mathrm{SL}(2,\mathbb C)\times\mathrm{SO}(1,1)_D$ and the isospin group down to $\mathrm U(1)_{\rm custodial}$, makes two of
+the three isospin gauge bosons massive while the zeugon stays massless, and gives the dark spinor a mass even when
+its bare mass is zero.
 This is the first of two breakings; the second one, by the superfluid of pairs, is the subject of the document on the
 superfluid.
 
@@ -92,29 +94,25 @@ $$\mathcal L=\bar\psi\,(i\gamma^\mu D_\mu-m)\,\psi-V_{\rm ds}-\tfrac14W^a_{\mu\n
 +(\text{gravitational sector}).$$
 The **quadratic** part of the dark-spinor potential is the mass term $m\bar\psi\psi$ (written inside the Dirac term;
 $m\ge0$ may be set to zero). The **quartic** part is
-$$V_{\rm ds}=-G_S\,(\bar\psi\psi)^2\;-\;G_A\,\kappa^{AB}J_AJ_B\;+\;G_D\sum_{a=1}^3\Phi^{a\dagger}_{\ \,i}H^{ij}\Phi^a_j ,$$
+$$V_{\rm ds}=-G_S\,(\bar\psi\psi)^2\;-\;G_A\,\kappa^{AB}\sum_{a=1}^3J^a_AJ^a_B\;-\;G_D\sum_{a=1}^3\Phi^{a\dagger}_{\ \,i}H^{ij}\Phi^a_j ,$$
 with three non-negative coupling constants $G_S,G_A,G_D$ (dimension: inverse mass squared), where
 
 * $\bar\psi\psi$ is invariant under all of $G$ (because $U^\dagger\gamma^0U=\gamma^0$);
-* $J_A=i\bar\psi X_A\psi$ are the 15 currents of SU(2,2), and $\kappa^{AB}$ is the inverse of the trace form
-  $\kappa_{AB}=\mathrm{tr}(X_AX_B)$; the sum $\kappa^{AB}J_AJ_B$ is invariant under SU(2,2) because the currents
+* $J^a_A=i\bar\psi(X_A\otimes\tau_a)\psi$ are the 45 isovector currents of SU(2,2) (with $\tau_a=\sigma_a$ acting on isospin), and $\kappa^{AB}$ is the inverse of the trace form
+  $\kappa_{AB}=\mathrm{tr}(X_AX_B)$; the sum $\kappa^{AB}\sum_aJ^a_AJ^a_B$ is invariant under SU(2,2) and SU(2)$_{\rm I}$ because the currents
   transform like the generators. The dilation $D=\tfrac12\gamma_5$ has $\mathrm{tr}(D^2)=1$ and is orthogonal under
   the trace form to the other 14 generators (their traces with $\gamma_5$ vanish), so the part of this term that a
-  Lorentz-invariant vacuum can feel is $-G_A J_D^2=-\tfrac14G_A(\bar\psi i\gamma_5\psi)^2$; we write
+  Lorentz-invariant vacuum can feel is $-G_A\sum_a (J^a_D)^2=-\tfrac14G_A\sum_a(\bar\psi i\gamma_5\tau_a\psi)^2$; we write
   $G_P=\tfrac14G_A$;
 * $\Phi^a_j$, $j=1..6$, are the six pairs $\psi^{\rm T}(b_j\otimes i\sigma_2\sigma_a)\psi$ with $b=(C,C\gamma_5,C\gamma^0
   \gamma_5,C\gamma^1\gamma_5,C\gamma^2\gamma_5,C\gamma^3\gamma_5)$, and $H=\mathrm{diag}(-1,1,1,-1,-1,-1)$ is the
   Hermitian form on them that SU(2,2) leaves invariant; the programs prove that it is invariant and unique up to a
-  factor (B06, C09, W07). Its Lorentz-scalar part is $-G_D\sum_a(|\Phi^a_{\rm S}|^2-|\Phi^a_{\rm P}|^2)$: **invariance
+  factor (B06, C09, W07). Its Lorentz-scalar part is $-G_D\sum_a(|\Phi^a_{\rm P}|^2-|\Phi^a_{\rm S}|^2)$: **invariance
   under SU(2,2) forces an attraction in one spin-zero pair channel to come with a repulsion in the other.** The sign
-  of the pair term (the factor $H$ is fixed only up to a real factor, including its sign) is chosen so that the
-  attracted channel is $\Phi_{\rm S}=\psi^{\rm T}(C\otimes i\sigma_2\sigma_a)\psi$. The reason appears in Section 6: in the
-  vacuum of the first breaking the dark spinor is $\psi=e^{-i\pi\gamma_5/4}\chi$ with $\chi$ a field of ordinary mass,
-  and then $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$: the attracted channel is the ordinary spin-zero pair of two
-  massive fermions in the s wave (the pair whose two members have opposite spins and no orbital motion), while the
-  repelled one, $\psi^{\rm T}C\gamma_5\psi=-i\chi^{\rm T}C\chi$, involves the small components of the spinors and is
-  suppressed for slow particles anyway. (Because the first breaking breaks parity, the parities of the pairs written in
-  $\psi$ are not the parities of the physical states.)
+  is chosen so that the attracted channel is $\Phi_{\rm P}=\psi^{\rm T}(C\gamma_5\otimes i\sigma_2\sigma_a)\psi$. In the
+  vacuum of the first breaking (Section 6) the dark spinor is $\psi=e^{-i\pi\gamma_5\tau_3\otimes\tau_3/4}\chi$ with $\chi$ a
+  field of ordinary mass, and this rotation leaves the $\mathrm u$-$\mathrm d$ pairs unchanged: the attracted channel is
+  the ordinary spin-zero pair of two massive fermions in the s wave (opposite spins, no orbital motion).
 
 Vds is invariant under $G$ and under the global Poincare group.
 
@@ -122,13 +120,13 @@ Vds is invariant under $G$ and under the global Poincare group.
 
 Treating $\psi$ and $\bar\psi$ as independent Grassmann fields, the Euler-Lagrange equation $\partial\mathcal L/\partial
 \bar\psi=0$ (left derivative) gives, for the Lorentz-scalar channels (the others have the same structure),
-$$\boxed{\ (i\gamma^\mu D_\mu-m)\psi+2G_S(\bar\psi\psi)\psi+2G_P(\bar\psi i\gamma_5\psi)\,i\gamma_5\psi
-+2G_D\sum_a\Big[(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}-(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}\Big]=0\ },$$
+$$\boxed{\ (i\gamma^\mu D_\mu-m)\psi+2G_S(\bar\psi\psi)\psi+2G_P(\bar\psi i\gamma_5\tau_3\psi)\,i\gamma_5\tau_3\psi
++2G_D\sum_a\Big[(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}-(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}\Big]=0\ },$$
 with $A^a_{\rm P,S}=(\gamma^0\otimes\mathbb 1_2)\,M^{a\dagger}_{\rm P,S}\,(\gamma^0\otimes\mathbb 1_2)$, the matrices of the
 conjugate pairs $\Phi^{a\dagger}=\bar\psi A^a\bar\psi^{\rm T}$, and $M^a_{\rm P}=C\gamma_5\otimes i\sigma_2\sigma_a$,
 $M^a_{\rm S}=C\otimes i\sigma_2\sigma_a$. The three building blocks
 $\partial(\bar\psi\psi)^2/\partial\bar\psi=2(\bar\psi\psi)\psi$,
-$\partial(\bar\psi i\gamma_5\psi)^2/\partial\bar\psi=2(\bar\psi i\gamma_5\psi)i\gamma_5\psi$ and
+$\partial(\bar\psi i\gamma_5\tau_3\psi)^2/\partial\bar\psi=2(\bar\psi i\gamma_5\tau_3\psi)i\gamma_5\psi$ and
 $\partial(\Phi^\dagger\Phi)/\partial\bar\psi=2(A\bar\psi^{\rm T})\Phi$ are verified component by component in an exact
 Grassmann algebra of 16 generators by two independent programs (A01-A03, C01-C03). The equation for $\bar\psi$ is the
 Dirac conjugate. The gauge fields obey $\partial_\nu W^{a\nu\mu}+g_{\rm I}\epsilon_{abc}W^b_\nu W^{c\nu\mu}=g_{\rm I}
@@ -145,18 +143,19 @@ programs of this document and of the document on the superfluid solve.
 
 1. **Free plane waves** ($G_S=G_A=G_D=0$, gauge fields zero): $\psi=u(p)e^{-ip\cdot x}$ with $(\gamma^\mu p_\mu-m)u=0$,
    hence $p_0^2=|\vec p|^2+m^2$: particles and antiparticles of mass $m$, two spin states each, for each isospin value.
-2. **A constant scalar and pseudoscalar background.** If $\langle\bar\psi\psi\rangle$ and $\langle\bar\psi i\gamma_5\psi
-   \rangle$ are constant, the mean-field equation is $(i\gamma^\mu\partial_\mu-m-\sigma-i\pi\gamma_5)\psi=0$ with
-   $\sigma=-2G_S\langle\bar\psi\psi\rangle$, $\pi=-2G_P\langle\bar\psi i\gamma_5\psi\rangle$. Write
-   $m+\sigma=M\cos\vartheta$, $\pi=M\sin\vartheta$, so $m+\sigma+i\pi\gamma_5=Me^{i\vartheta\gamma_5}$. With
-   $\psi=e^{-i\vartheta\gamma_5/2}\chi$, and because $\gamma^\mu$ anticommutes with $\gamma_5$,
-   $i\gamma^\mu\partial_\mu e^{-i\vartheta\gamma_5/2}\chi=e^{i\vartheta\gamma_5/2}i\gamma^\mu\partial_\mu\chi$ and
-   $Me^{i\vartheta\gamma_5}e^{-i\vartheta\gamma_5/2}\chi=Me^{i\vartheta\gamma_5/2}\chi$; the equation becomes
-   $e^{i\vartheta\gamma_5/2}(i\gamma^\mu\partial_\mu-M)\chi=0$. So $\chi$ is a free Dirac field of mass
+2. **A constant scalar and pseudoscalar background.** If $\langle\bar\psi\psi\rangle$ and $\langle\bar\psi i\gamma_5\tau_3\psi
+   \rangle$ are constant, the mean-field equation is $(i\gamma^\mu\partial_\mu-m-\sigma-i\pi\gamma_5\tau_3)\psi=0$ with
+   $\sigma=-2G_S\langle\bar\psi\psi\rangle$, $\pi=-2G_P\langle\bar\psi i\gamma_5\tau_3\psi\rangle$. Write
+   $m+\sigma=M\cos\vartheta$, $\pi=M\sin\vartheta$, so $m+\sigma+i\pi\gamma_5\tau_3=Me^{i\vartheta\gamma_5\tau_3}$. With
+   $\psi=e^{-i\vartheta\gamma_5\tau_3/2}\chi$, and because $\gamma^\mu$ anticommutes with $\gamma_5\tau_3$ (and $(\gamma_5\tau_3)^2=\mathbb 1$),
+   $i\gamma^\mu\partial_\mu e^{-i\vartheta\gamma_5\tau_3/2}\chi=e^{i\vartheta\gamma_5\tau_3/2}i\gamma^\mu\partial_\mu\chi$ and
+   $Me^{i\vartheta\gamma_5\tau_3}e^{-i\vartheta\gamma_5\tau_3/2}\chi=Me^{i\vartheta\gamma_5\tau_3/2}\chi$; the equation becomes
+   $e^{i\vartheta\gamma_5\tau_3/2}(i\gamma^\mu\partial_\mu-M)\chi=0$. So $\chi$ is a free Dirac field of mass
    $M=\sqrt{(m+\sigma)^2+\pi^2}$, and the energies are $\pm\sqrt{|\vec p|^2+M^2}$.
-   For the pure pseudoscalar vacuum ($m+\sigma=0$) $\vartheta=\pi/2$, $\psi=e^{-i\pi\gamma_5/4}\chi$, and the pairs
-   transform as $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$ and $\psi^{\rm T}C\gamma_5\psi=-i\chi^{\rm T}C\chi$ (because
-   $C$ commutes with $\gamma_5$ and $\gamma_5^{\rm T}=\gamma_5$).
+   For the pure pseudoscalar vacuum ($m+\sigma=0$) $\vartheta=\pi/2$ and $\psi=e^{-i\pi\gamma_5\tau_3/4}\chi$: the $\mathrm u$
+   member is rotated by $e^{-i\pi\gamma_5/4}$, the $\mathrm d$ member by $e^{+i\pi\gamma_5/4}$, and a $\mathrm u$-$\mathrm d$ pair
+   $\psi_{\mathrm u}^{\rm T}M\psi_{\mathrm d}$ with $M=C$ or $C\gamma_5$ is unchanged, because $M$ commutes with $\gamma_5$ and
+   $\gamma_5^{\rm T}=\gamma_5$ (programs B07, C10, W08).
 3. **The field of a static point charge of the dark sector.** For a static source with isospin charge $t_3$ at the
    origin, the $\mu=0$ component of the gauge-field equation gives, for a massless field,
    $-\nabla^2W^3_0=g_{\rm I}t_3\delta^3(\vec x)$, solved by $W^3_0=g_{\rm I}t_3/(4\pi r)$; for a field of mass $m_V$
@@ -172,9 +171,9 @@ programs of this document and of the document on the superfluid solve.
 $G\,O^2=-\frac{s^2}{4G}-s\,O$ at the value $s=-2GO$ that makes the right side stationary (the right side is a
 completed square) allows each quartic term to be traded for a quadratic one coupled to a new bosonic field. Doing so
 for the scalar and pseudoscalar channels gives
-$$\mathcal L_{\rm HS}=\bar\psi\,(i\gamma^\mu\partial_\mu-m-\sigma-i\pi\gamma_5)\,\psi-\frac{\sigma^2}{4G_S}-\frac{\pi^2}{4G_P},$$
+$$\mathcal L_{\rm HS}=\bar\psi\,(i\gamma^\mu\partial_\mu-m-\sigma-i\pi\gamma_5\tau_3)\,\psi-\frac{\sigma^2}{4G_S}-\frac{\pi^2}{4G_P},$$
 which is equivalent to $\mathcal L$ (in these channels) when $\sigma$ and $\pi$ obey their own field equations,
-$\sigma=-2G_S\bar\psi\psi$ and $\pi=-2G_P\bar\psi i\gamma_5\psi$.
+$\sigma=-2G_S\bar\psi\psi$ and $\pi=-2G_P\bar\psi i\gamma_5\tau_3\psi$.
 
 **The effective potential.** For constant $\sigma,\pi$ the dark spinor is a free field of mass $M$ (solution 2 above).
 The energy of its filled negative-energy states (its "vacuum energy") is $-2\sum_{\vec p}\sqrt{|\vec p|^2+M^2}$ per Dirac
@@ -196,7 +195,7 @@ $$G_c=\frac{\pi^2}{N_{\rm I}\Lambda^2}=4.9348022005\,\Lambda^{-2}.$$
 **Results** (units $\Lambda=1$), for $G_P=1.2G_c$=5.9217626407 and $G_S=0.8G_c$=3.9478417604:
 
 * with $m=0$: the minimum lies on the $\pi$ axis at $\pi_0=M_0$=0.3656043945, with
-  $V_{\min}$=-4.581435e-4; the condensate is $\langle\bar\psi i\gamma_5\psi\rangle=-\pi_0/(2G_P)$
+  $V_{\min}$=-4.581435e-4; the condensate is $\langle\bar\psi i\gamma_5\tau_3\psi\rangle=-\pi_0/(2G_P)$
   =-3.086956e-2. The curvatures at the minimum are $\partial_\sigma^2V$=0.042217
   and $\partial_\pi^2V$=0.021453 (both positive: a minimum), and at the origin
   $\partial_\pi^2V$=-0.016887 (negative: the symmetric point is unstable). Along the $\pi$ axis
@@ -214,19 +213,25 @@ $$G_c=\frac{\pi^2}{N_{\rm I}\Lambda^2}=4.9348022005\,\Lambda^{-2}.$$
 ![Contour map of the effective potential $V(\sigma,\pi)$ for $m=0$; the two dots are the minima $\pi=\pm M_0$.](../figures/vds_contour.pdf){width=70%}
 
 **What breaks.** A vacuum value of $\bar\psi\Gamma\psi$ is unchanged by an infinitesimal transformation $X$ of $G$ when
-$[X,\Gamma]=0$. For $\Gamma=i\gamma_5$ this holds for the 6 Lorentz generators (they contain even products of
-$\gamma$ matrices), for $D$, and for all of cg (which acts on isospin and phase only), and fails for $P_\mu$ and $K_\mu$
-(they contain one $\gamma$ matrix, which anticommutes with $\gamma_5$). Hence
+$[X,\Gamma]=0$. For $\Gamma=i\gamma_5\otimes\tau_3$ this holds for the 6 Lorentz generators (they contain even products of
+$\gamma$ matrices), for $D$, for $T_3$ and for $N$, and fails for $P_\mu$, $K_\mu$ (one $\gamma$ matrix, which
+anticommutes with $\gamma_5$) and for $T_1$, $T_2$ (which do not commute with $\tau_3$). Hence
 
-> **Stage I.** The pseudoscalar condensate breaks $G$ to $\mathrm{SL}(2,\mathbb C)\times\mathrm{SO}(1,1)_D\times
-> \mathrm{SU}(2)_{\rm I}\times\mathrm U(1)_{\rm N}$, an algebra of dimension 11 (the programs of the document on the gauge
-> group compute this). The 8 generators $P_\mu$, $K_\mu$ are broken. It also breaks parity ($\pi$ changes sign under
-> parity).
+> **Stage I (the zeugon level).** The isovector pseudoscalar condensate breaks $G$ to $\mathrm{SL}(2,\mathbb C)\times
+> \mathrm{UNK}\times\mathrm U(1)_{\rm custodial}$ with $\mathrm U(1)_{\rm custodial}=\mathrm U(1)_{T_3}$ and
+> $\mathrm{UNK}\supset\mathrm{SO}(1,1)_D\times\mathrm U(1)_{\rm N}$, an algebra of dimension 9 (the programs of the
+> document on the gauge group compute this). It also breaks parity ($\pi$ changes sign under parity).
 
-**Goldstone modes and the Higgs mechanism of stage I.** When a continuous symmetry is broken spontaneously, each broken
+**The first Higgs mechanism.** The gauge fields $W^1_\mu$, $W^2_\mu$ of the broken isospin generators absorb the
+corresponding would-be Goldstone modes (the oscillations $\bar\psi i\gamma_5\tau_{1,2}\psi$) and become massive vector
+bosons; $W^3_\mu$, the **zeugon**, stays massless: the unbroken gauge invariance under $\mathrm U(1)_{\rm custodial}$
+forbids its mass. This is the spin-1 boson that the custodial symmetry protects. The masses of $W^1$, $W^2$ follow from
+the fermion loop (the analogue of the pion decay constant) and are computed in the document on the superfluid.
+
+**Goldstone modes of the broken space-time generators.** When a continuous symmetry is broken spontaneously, each broken
 generator rotates the vacuum into other vacua of the same energy; the slow, long-wave oscillations along these flat
 directions are massless particles, the **Goldstone modes**. Here the broken generators $P_\mu$, $K_\mu$ rotate the
-pseudoscalar density $\bar\psi i\gamma_5\psi$ into the currents $\bar\psi\gamma_\mu P_{\rm L,R}\psi$, which carry a
+pseudoscalar density $\bar\psi i\gamma_5\tau_3\psi$ into the currents $\bar\psi\gamma_\mu P_{\rm L,R}\psi$, which carry a
 space-time index. Because these generators are gauged, the would-be Goldstone modes are absorbed by the corresponding
 gauge fields $\mathcal A^{P}_\mu$, $\mathcal A^{K}_\mu$ (the **Higgs mechanism**: a gauge field that absorbs a Goldstone
 mode acquires a mass term). For a non-compact group these quadratic terms do not have a definite sign; in the
@@ -267,7 +272,7 @@ couplings that cosmology would require.
 ```text
 qg_vds: field equations (Grassmann) and the stage-I potential of Vds
 A01 d/d(bar psi) (bar psi psi)^2 = 2 (bar psi psi) psi: PASS (8 components, exact Grassmann algebra)
-A02 d/d(bar psi) (bar psi i g5 psi)^2 = 2 (bar psi i g5 psi) (i g5 psi): PASS (8 components)
+A02 d/d(bar psi) (bar psi i g5 tau3 psi)^2 = 2 (bar psi i g5 tau3 psi) (i g5 tau3 psi): PASS (8 components)
 A03 d/d(bar psi) (Phi^dagger Phi) = 2 (A bar psi^T) Phi for the pair (C g5) x (i s2 s3): PASS (A antisymmetric: true)
 A04 psi^T((C g5) x i s2 s3)psi = -2 psi_u^T (C g5) psi_d; psi^T (C x i s2) psi = 0: PASS (spin-zero pairs are isospin triplets)
 B01 closed forms of I(M) and J(M) agree with Simpson quadrature: PASS (largest difference 7.98e-17)
@@ -276,14 +281,14 @@ B03 m = 0, G_P > G_c > G_S: minimum on the pi axis, V < 0, origin a maximum alon
 B04 m = 0.02: Newton minimum keeps pi0 != 0 and is a minimum: PASS (sigma0 = 0.0400000000, pi0 = 0.3606474363, M = 0.3656043945, V = -5.088041e-4)
 B05 with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S): PASS (V(sigma axis) = -4.581435e-4 < V(pi axis) = 0.000000e0)
 B06 the Hermitian form diag(-1,1,1,-1,-1,-1) on the pairs (C, C g5, C g^mu g5) is invariant under su(2,2): PASS (C and C g5 have opposite signs; C + C g5 is null)
-B07 stage-I vacuum: psi = exp(-i pi g5/4) chi turns psi-bar i g5 psi into chi-bar chi and psi^T C psi into -i chi^T C g5 chi: PASS (exact, with R' = 1 - i g5)
+B07 stage-I vacuum: psi = exp(-i pi g5 tau3/4) chi turns psi-bar i g5 tau3 psi into chi-bar chi and leaves the u-d pairs unchanged: PASS (exact, with R' = 1 - i g5 x tau3)
 verdict: 11 of 11 checks pass: ALL PASS
 ```
 
 ```text
 check_vds.py: independent check of qg_vds (Grassmann; quadrature)
 C01 d/d(bar psi)(bar psi psi)^2 = 2 (bar psi psi) psi: PASS (independent Grassmann algebra)
-C02 d/d(bar psi)(bar psi i g5 psi)^2 = 2 (bar psi i g5 psi)(i g5 psi): PASS (8 components)
+C02 d/d(bar psi)(bar psi i g5 tau3 psi)^2 = 2 (bar psi i g5 tau3 psi)(i g5 tau3 psi): PASS (8 components)
 C03 d/d(bar psi)(Phi^dagger Phi) = 2 (A bar psi^T) Phi: PASS (pair (C g5) x (i s2 s3))
 C04 pair identity and the vanishing isospin-singlet spin-zero pair: PASS (Grassmann)
 C05 critical coupling and the gap root agree with Rust: PASS (G_c = 4.9348022005, M0 = 0.3656043945 (Rust 0.3656043945))
@@ -291,7 +296,7 @@ C06 V at the minimum agrees with Rust: PASS (V_min = -4.581435e-04 (Rust -4.5814
 C07 with m = 0.02: sigma0 = m G_S/(G_P - G_S), M unchanged, agrees with Rust: PASS (sigma0 = 0.0400000000 (analytic 0.0400000000), pi0 = 0.3606474363)
 C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.1218681315; pi0^2 = 2.5397e-02 at 0.9 m_c and -2.8070e-02 at 1.1 m_c)
 C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant: PASS (invariant True, positive form rejected True)
-C10 psi = exp(-i pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi: PASS (True, True, True)
+C10 psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged: PASS (True, True, True)
 verdict: 10 of 10 checks pass: ALL PASS
 ```
 
@@ -304,7 +309,7 @@ W04 minimum with m = 0.02: PASS (sigma0 = 0.0400000000000, pi0 = 0.360647436306)
 W05 end of the pseudoscalar phase at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.121868131517)
 W06 figures written: PASS (figures/vds_axes, figures/vds_contour)
 W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1): PASS (free parameters: 1)
-W08 psi = exp(-i Pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi: PASS (MatrixExp, exact)
+W08 psi = exp(-i Pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged: PASS (MatrixExp, exact)
 verdict: 8 of 8 checks pass: ALL PASS
 ```
 
@@ -315,7 +320,7 @@ verdict: 8 of 8 checks pass: ALL PASS
 | $x^\mu$, $\eta_{\mu\nu}$, $\partial_\mu$ | coordinates of M31, its metric, partial derivative |
 | $\sigma_a$, $\sigma^\mu$, $\bar\sigma^\mu$, $\gamma^\mu$, $\gamma_5$, $P_{\rm L,R}$, $C$ | Pauli and Dirac matrices, chirality, projectors, charge conjugation |
 | $\theta$, $\chi$ | Grassmann quantities (Section 1); in Section 5, $\chi$ is a free Dirac field |
-| $\vartheta$ | chiral angle of a constant mass $m+\sigma+i\pi\gamma_5=Me^{i\vartheta\gamma_5}$ |
+| $\vartheta$ | chiral angle of a constant mass $m+\sigma+i\pi\gamma_5\tau_3=Me^{i\vartheta\gamma_5\tau_3}$ |
 | $\Upsilon_{\rm ds}$, $\psi$, $\psi_{\mathrm u}$, $\psi_{\mathrm d}$ | the dark spinor; its isospin members |
 | $G$, cg, ncg | gauge group, its compact and non-compact factors |
 | $T_a$, $N$, $X_A$ | generators of SU(2)_I, U(1)_N, SU(2,2) |

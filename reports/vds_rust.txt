@@ -1,6 +1,6 @@
 qg_vds: field equations (Grassmann) and the stage-I potential of Vds
 A01 d/d(bar psi) (bar psi psi)^2 = 2 (bar psi psi) psi: PASS (8 components, exact Grassmann algebra)
-A02 d/d(bar psi) (bar psi i g5 psi)^2 = 2 (bar psi i g5 psi) (i g5 psi): PASS (8 components)
+A02 d/d(bar psi) (bar psi i g5 tau3 psi)^2 = 2 (bar psi i g5 tau3 psi) (i g5 tau3 psi): PASS (8 components)
 A03 d/d(bar psi) (Phi^dagger Phi) = 2 (A bar psi^T) Phi for the pair (C g5) x (i s2 s3): PASS (A antisymmetric: true)
 A04 psi^T((C g5) x i s2 s3)psi = -2 psi_u^T (C g5) psi_d; psi^T (C x i s2) psi = 0: PASS (spin-zero pairs are isospin triplets)
 B01 closed forms of I(M) and J(M) agree with Simpson quadrature: PASS (largest difference 7.98e-17)
@@ -9,5 +9,5 @@ B03 m = 0, G_P > G_c > G_S: minimum on the pi axis, V < 0, origin a maximum alon
 B04 m = 0.02: Newton minimum keeps pi0 != 0 and is a minimum: PASS (sigma0 = 0.0400000000, pi0 = 0.3606474363, M = 0.3656043945, V = -5.088041e-4)
 B05 with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S): PASS (V(sigma axis) = -4.581435e-4 < V(pi axis) = 0.000000e0)
 B06 the Hermitian form diag(-1,1,1,-1,-1,-1) on the pairs (C, C g5, C g^mu g5) is invariant under su(2,2): PASS (C and C g5 have opposite signs; C + C g5 is null)
-B07 stage-I vacuum: psi = exp(-i pi g5/4) chi turns psi-bar i g5 psi into chi-bar chi and psi^T C psi into -i chi^T C g5 chi: PASS (exact, with R' = 1 - i g5)
+B07 stage-I vacuum: psi = exp(-i pi g5 tau3/4) chi turns psi-bar i g5 tau3 psi into chi-bar chi and leaves the u-d pairs unchanged: PASS (exact, with R' = 1 - i g5 x tau3)
 verdict: 11 of 11 checks pass: ALL PASS

@@ -7,7 +7,7 @@
 //! increasing order, stored as a bit mask) with exact complex rational coefficients. The left derivative d/d theta_k of
 //! a monomial removes theta_k with the sign (-1)^(number of generators before it). Checks:
 //!   A01  d/d(bar psi_k) (bar psi psi)^2 = 2 (bar psi psi) psi_k                         (the scalar term of Vds)
-//!   A02  d/d(bar psi_k) (bar psi i g5 psi)^2 = 2 (bar psi i g5 psi) (i g5 psi)_k        (the pseudoscalar term)
+//!   A02  d/d(bar psi_k) (bar psi i g5 tau3 psi)^2 = 2 (bar psi i g5 tau3 psi) (i g5 tau3 psi)_k (isovector pseudoscalar)
 //!   A03  d/d(bar psi_k) (Phi^dagger Phi) = 2 (A bar psi^T)_k Phi, with Phi = psi^T M psi, M = (C g5) x (i s2 s3),
 //!        Phi^dagger = bar psi A bar psi^T, A = (g0 x 1) M^dagger (g0 x 1)                 (the pair term)
 //!   A04  psi^T ((C g5) x (i s2 s3)) psi = -2 psi_u^T (C g5) psi_d, and psi^T (C x i s2) psi = 0 (a spin-zero pair must be
@@ -27,8 +27,8 @@
 //!        condensate, stage I) and is a minimum (positive Hessian);
 //!   B05  with G_S and G_P exchanged the minimum lies on the sigma axis (no breaking of SU(2,2)): stage I needs G_P > G_S;
 //!   B06  the SU(2,2)-invariant Hermitian form on the six spin pairs (C, C g5, C g^mu g5) is diag(-1, 1, 1, -1, -1, -1):
-//!        an invariant pair interaction that attracts in the C channel repels in the C g5 channel;
-//!   B07  in the stage-I vacuum psi = exp(-i pi g5/4) chi: psi-bar i g5 psi = chi-bar chi, psi^T C psi = -i chi^T C g5 chi.
+//!        an invariant pair interaction that attracts in the C g5 channel repels in the C channel;
+//!   B07  in the stage-I vacuum psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged.
 //!
 //! HOW TO RUN (from code/rust):  cargo run --release -p qg_vds -- ../../reports/vds_rust.txt ../../data/vds.tsv
 #![allow(non_snake_case)]
@@ -353,7 +353,7 @@ fn main() {
     let ok1 = (0..8).all(|k| s.mul(&s).dl(8 + k) == s.mul(&psi(k)).scale(C::r(2)));
     r.check("A01", "d/d(bar psi) (bar psi psi)^2 = 2 (bar psi psi) psi", ok1, "8 components, exact Grassmann algebra".into());
     // A02
-    let ig5 = kron(&scal(&g5, C::i(1)), &id2);
+    let ig5 = kron(&scal(&g5, C::i(1)), &s3); // the isovector pseudoscalar density i g5 (x) tau3 (stage I)
     let p = bil(&ig5);
     let ok2 = (0..8).all(|k| {
         let mut rhs = Gr::zero();
@@ -364,7 +364,7 @@ fn main() {
         }
         p.mul(&p).dl(8 + k) == rhs.scale(C::r(2))
     });
-    r.check("A02", "d/d(bar psi) (bar psi i g5 psi)^2 = 2 (bar psi i g5 psi) (i g5 psi)", ok2, "8 components".into());
+    r.check("A02", "d/d(bar psi) (bar psi i g5 tau3 psi)^2 = 2 (bar psi i g5 tau3 psi) (i g5 tau3 psi)", ok2, "8 components".into());
     // A03
     let mpair = kron(&mm(&cc, &g5), &isym);
     let g0x = kron(&g0, &id2);
@@ -496,20 +496,25 @@ fn main() {
             "C and C g5 have opposite signs; C + C g5 is null".into());
     }
 
-    // B07 the stage-I vacuum in the variables of ordinary mass: psi = R chi with R = exp(-i pi g5/4) = (1 - i g5)/sqrt 2.
-    // With R' = 1 - i g5 (so R = R'/sqrt 2, and every identity below carries the factor 2 = (sqrt 2)^2):
-    //   R'^dagger g0 (i g5) R' = 2 g0      (psi-bar i g5 psi = chi-bar chi: the pseudoscalar mass is an ordinary mass of chi)
-    //   R' C R' = -2 i C g5                 (psi^T C psi = -i chi^T C g5 chi: the attracted pair is the s-wave pair of chi)
-    //   R' (C g5) R' = -2 i C               (psi^T C g5 psi = -i chi^T C chi)
+    // B07 the stage-I vacuum in the variables of ordinary mass: psi = R chi with R = exp(-i pi (g5 x s3)/4)
+    // = (1 - i g5 x s3)/sqrt 2 (the u member is rotated one way, the d member the other). With R' = 1 - i g5 x s3
+    // (R = R'/sqrt 2; R' is symmetric, R'^T = R'):
+    //   R'^dagger (g0 x 1)(i g5 x s3) R' = 2 (g0 x 1)   (psi-bar i g5 tau3 psi = chi-bar chi: an ordinary mass for u and d)
+    //   R' (C g5 x i s2 s3) R' = 2 (C g5 x i s2 s3)       (the u-d pair is unchanged: it is the s-wave pair of chi)
+    //   R' (C x i s2 s3) R' = 2 (C x i s2 s3)
     {
-        let id4m = vec![vec![o, z, z, z], vec![z, o, z, z], vec![z, z, o, z], vec![z, z, z, o]];
-        let rp: M = id4m.iter().zip(scal(&g5, C::i(-1)).iter()).map(|(a, b)| a.iter().zip(b).map(|(x, y)| x.add(*y)).collect()).collect();
-        let lhs1 = mm(&mm(&dag(&rp), &mm(&g0, &scal(&g5, C::i(1)))), &rp);
-        let lhs2 = mm(&mm(&rp, &cc), &rp);
-        let lhs3 = mm(&mm(&rp, &mm(&cc, &g5)), &rp);
-        let ok7 = lhs1 == scal(&g0, C::r(2)) && lhs2 == scal(&mm(&cc, &g5), C::i(-2)) && lhs3 == scal(&cc, C::i(-2));
-        r.check("B07", "stage-I vacuum: psi = exp(-i pi g5/4) chi turns psi-bar i g5 psi into chi-bar chi and psi^T C psi into -i chi^T C g5 chi", ok7,
-            "exact, with R' = 1 - i g5".into());
+        let rp: M = {
+            let gs = kron(&g5, &s3);
+            let i8 = kron(&kron(&id2, &id2), &id2);
+            i8.iter().zip(scal(&gs, C::i(-1)).iter()).map(|(a, b)| a.iter().zip(b).map(|(x, y)| x.add(*y)).collect()).collect()
+        };
+        let g0x2 = kron(&g0, &id2);
+        let lhs1 = mm(&mm(&dag(&rp), &mm(&g0x2, &ig5)), &rp);
+        let mp = kron(&mm(&cc, &g5), &isym);
+        let ms = kron(&cc, &isym);
+        let ok7 = lhs1 == scal(&g0x2, C::r(2)) && mm(&mm(&rp, &mp), &rp) == scal(&mp, C::r(2)) && mm(&mm(&rp, &ms), &rp) == scal(&ms, C::r(2));
+        r.check("B07", "stage-I vacuum: psi = exp(-i pi g5 tau3/4) chi turns psi-bar i g5 tau3 psi into chi-bar chi and leaves the u-d pairs unchanged", ok7,
+            "exact, with R' = 1 - i g5 x tau3".into());
     }
 
     // the curves for the figures: V(0, pi) and V(sigma, 0) on [-0.8, 0.8]

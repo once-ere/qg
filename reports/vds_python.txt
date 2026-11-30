@@ -1,6 +1,6 @@
 check_vds.py: independent check of qg_vds (Grassmann; quadrature)
 C01 d/d(bar psi)(bar psi psi)^2 = 2 (bar psi psi) psi: PASS (independent Grassmann algebra)
-C02 d/d(bar psi)(bar psi i g5 psi)^2 = 2 (bar psi i g5 psi)(i g5 psi): PASS (8 components)
+C02 d/d(bar psi)(bar psi i g5 tau3 psi)^2 = 2 (bar psi i g5 tau3 psi)(i g5 tau3 psi): PASS (8 components)
 C03 d/d(bar psi)(Phi^dagger Phi) = 2 (A bar psi^T) Phi: PASS (pair (C g5) x (i s2 s3))
 C04 pair identity and the vanishing isospin-singlet spin-zero pair: PASS (Grassmann)
 C05 critical coupling and the gap root agree with Rust: PASS (G_c = 4.9348022005, M0 = 0.3656043945 (Rust 0.3656043945))
@@ -8,5 +8,5 @@ C06 V at the minimum agrees with Rust: PASS (V_min = -4.581435e-04 (Rust -4.5814
 C07 with m = 0.02: sigma0 = m G_S/(G_P - G_S), M unchanged, agrees with Rust: PASS (sigma0 = 0.0400000000 (analytic 0.0400000000), pi0 = 0.3606474363)
 C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.1218681315; pi0^2 = 2.5397e-02 at 0.9 m_c and -2.8070e-02 at 1.1 m_c)
 C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant: PASS (invariant True, positive form rejected True)
-C10 psi = exp(-i pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi: PASS (True, True, True)
+C10 psi = exp(-i pi g5 tau3/4) chi: psi-bar i g5 tau3 psi = chi-bar chi; the u-d pairs are unchanged: PASS (True, True, True)
 verdict: 10 of 10 checks pass: ALL PASS

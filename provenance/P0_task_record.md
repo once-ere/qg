@@ -174,6 +174,17 @@ sixth of the pair strength here; the pairing is driven by Vds.
 **Not yet made:** S4 part 2 (effective Lagrangians with kinetic parts, Veff, second Higgs mechanism, SFBSv, evolution),
 the gravitational coupling, the dark sector, the MASTER provenance of the symbols, the article.
 
+## Q8. The breaking at the zeugon level (30 November 2026, 04:48 PST)
+
+Decision D10, ordered by the author on 30 Nov 2026 at 04:47 PST ("symmetry BREAKS TWICE. At the zeugon level, and then
+at the Veff level for the superfluid"): the stage-I condensate of Vds is the isovector pseudoscalar
+$\langle\bar\Upsilon_{\rm ds}i\gamma_5\tau_3\Upsilon_{\rm ds}\rangle$; it breaks $G$ to $\mathrm{SL}(2,\mathbb C)\times
+\mathrm{UNK}\times\mathrm U(1)_{\rm custodial}$ (dimension 9, $\mathrm{UNK}\supset\mathrm{SO}(1,1)_D\times\mathrm U(1)_{\rm N}$);
+$W^1$, $W^2$ become massive there and the zeugon remains. Stage II (the pair) breaks $D$ and $N$; final
+$\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{T_3}$. Programs updated: group (Rust 16/16, Python 9/9, Wolfram 13/13), Vds
+(Rust 11/11, Python 10/10, Wolfram 8/8); S1 and S3 revised; the stage-I numbers are unchanged (each isospin member
+acquires the same mass).
+
 # 5. Errors and their repair
 
 | no. | time (PST) | error | how found | repair |
@@ -181,3 +192,4 @@ the gravitational coupling, the dark sector, the MASTER provenance of the symbol
 | E1 | 29 Nov 2026, 18:59 | The first version of check G14 (Rust) and W11 (Wolfram) claimed $g^2=-\mathbb 1$ for $g=i(\mathbb 1_4\otimes i\sigma_1)$; in fact $g=-(\mathbb 1_4\otimes\sigma_1)$ and $g^2=+\mathbb 1$ | both programs reported FAIL on that part of the check | the statement was corrected to $g^2=+\mathbb 1$ ($g$ generates a group $\mathbb Z_2$) in the programs and the document; all checks pass |
 | E2 | 29 Nov 2026, 19:50 | In S3 (commit aad01f5, not yet pushed) the pair term of Vds had the sign that attracts $\psi^{\rm T}C\gamma_5\psi$, and S1 named $C\gamma_5\otimes i\sigma_2\sigma_3$ as the stage II pair. In the stage-I vacuum, $\psi=e^{-i\pi\gamma_5/4}\chi$ with $\chi$ of ordinary mass, and $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$: the ordinary s-wave pair of massive fermions is $\psi^{\rm T}C\psi$ | found while setting up stage II, confirmed by a Wolfram computation of the rotated pair matrices | the sign of the pair term in Vds and the field equation in S3 corrected; S1 now names $C\otimes i\sigma_2\sigma_3$ (the group programs had already verified that both choices leave SL(2,C) x U(1)_T3); delivery Q5b |
 | E3 | 29 Nov 2026, 19:59 | The times of the entries Q4, Q5 and E2 (and Q3, rounded) were estimated instead of read from the clock, against the author's rule | noticed while writing the entry Q6 | corrected to the times of the corresponding commits, which git takes from the clock; every later time is read with `TZ=America/Los_Angeles date` first |
+| E4 | 30 Nov 2026, 04:48 | With the redesign D10 the rotation to ordinary mass is $e^{-i\pi\gamma_5\tau_3/4}$, which leaves the u-d pairs unchanged; the s-wave pair is then $\Upsilon^{\rm T}(C\gamma_5\otimes i\sigma_2\sigma_3)\Upsilon$ and the correction made in E2 had to be reverted | the programs B07, C10, W08 rewritten for the isovector rotation | the pair term of Vds attracts the $C\gamma_5$ channel again; S1 and S3 revised |
