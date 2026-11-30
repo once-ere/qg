@@ -7,7 +7,8 @@
    W03 FindRoot of the gap equation 1/(2 G_P) = 2 N_I J(M) at G_P = 1.2 G_c gives the M0 of the Rust program (to 1e-9);
    W04 FindMinimum of V(sigma, pi) with m = 0.02 gives sigma0 = m G_S/(G_P - G_S) and the pi0 of the Rust program;
    W05 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P) (pi0^2 changes sign there);
-   W07 the SU(2,2)-invariant Hermitian form on the six spin pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1).
+   W07 the SU(2,2)-invariant Hermitian form on the six spin pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1);
+   W08 the stage-I vacuum in the variables chi of ordinary mass (psi = exp(-i Pi g5/4) chi) and the pairs in them.
    Figures (written to figures/): vds_axes.pdf and .png, the potential along the pi axis and along the sigma axis;
    vds_contour.pdf and .png, the contour map of V(sigma, pi) for m = 0.
    Units: the momentum cutoff Lambda = 1; V in units of Lambda^4.
@@ -72,6 +73,11 @@ Hs = Hm /. solH[[1]]; fr = Variables[Hs];
 check["W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1)",
   Length[fr] == 1 && ((Hs /. fr[[1]] -> 1) == DiagonalMatrix[{-1, 1, 1, -1, -1, -1}] || (Hs /. fr[[1]] -> -1) == DiagonalMatrix[{-1, 1, 1, -1, -1, -1}]),
   "free parameters: " <> ToString[Length[fr]]];
+
+rR = MatrixExp[-I Pi/4 g5];
+check["W08 psi = exp(-i Pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi",
+  Simplify[ConjugateTranspose[rR].gm[[1]].(I g5).rR] == gm[[1]] && Simplify[rR.cc.rR] == -I cc.g5 && Simplify[rR.cc.g5.rR] == -I cc,
+  "MatrixExp, exact"];
 
 AppendTo[out, "verdict: " <> ToString[ntot - nfail] <> " of " <> ToString[ntot] <> " checks pass: " <> If[nfail == 0, "ALL PASS", ToString[nfail] <> " FAILED"]];
 txt = StringRiffle[out, "\n"] <> "\n";

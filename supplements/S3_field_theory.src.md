@@ -92,7 +92,7 @@ $$\mathcal L=\bar\psi\,(i\gamma^\mu D_\mu-m)\,\psi-V_{\rm ds}-\tfrac14W^a_{\mu\n
 +(\text{gravitational sector}).$$
 The **quadratic** part of the dark-spinor potential is the mass term $m\bar\psi\psi$ (written inside the Dirac term;
 $m\ge0$ may be set to zero). The **quartic** part is
-$$V_{\rm ds}=-G_S\,(\bar\psi\psi)^2\;-\;G_A\,\kappa^{AB}J_AJ_B\;-\;G_D\sum_{a=1}^3\Phi^{a\dagger}_{\ \,i}H^{ij}\Phi^a_j ,$$
+$$V_{\rm ds}=-G_S\,(\bar\psi\psi)^2\;-\;G_A\,\kappa^{AB}J_AJ_B\;+\;G_D\sum_{a=1}^3\Phi^{a\dagger}_{\ \,i}H^{ij}\Phi^a_j ,$$
 with three non-negative coupling constants $G_S,G_A,G_D$ (dimension: inverse mass squared), where
 
 * $\bar\psi\psi$ is invariant under all of $G$ (because $U^\dagger\gamma^0U=\gamma^0$);
@@ -105,9 +105,16 @@ with three non-negative coupling constants $G_S,G_A,G_D$ (dimension: inverse mas
 * $\Phi^a_j$, $j=1..6$, are the six pairs $\psi^{\rm T}(b_j\otimes i\sigma_2\sigma_a)\psi$ with $b=(C,C\gamma_5,C\gamma^0
   \gamma_5,C\gamma^1\gamma_5,C\gamma^2\gamma_5,C\gamma^3\gamma_5)$, and $H=\mathrm{diag}(-1,1,1,-1,-1,-1)$ is the
   Hermitian form on them that SU(2,2) leaves invariant; the programs prove that it is invariant and unique up to a
-  factor (B06, C09, W07). Its Lorentz-scalar part is $-G_D\sum_a(|\Phi^a_{\rm P}|^2-|\Phi^a_{\rm S}|^2)$: **invariance
-  under SU(2,2) forces the attraction in the positive-parity pair channel to come with a repulsion in the
-  negative-parity one.**
+  factor (B06, C09, W07). Its Lorentz-scalar part is $-G_D\sum_a(|\Phi^a_{\rm S}|^2-|\Phi^a_{\rm P}|^2)$: **invariance
+  under SU(2,2) forces an attraction in one spin-zero pair channel to come with a repulsion in the other.** The sign
+  of the pair term (the factor $H$ is fixed only up to a real factor, including its sign) is chosen so that the
+  attracted channel is $\Phi_{\rm S}=\psi^{\rm T}(C\otimes i\sigma_2\sigma_a)\psi$. The reason appears in Section 6: in the
+  vacuum of the first breaking the dark spinor is $\psi=e^{-i\pi\gamma_5/4}\chi$ with $\chi$ a field of ordinary mass,
+  and then $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$: the attracted channel is the ordinary spin-zero pair of two
+  massive fermions in the s wave (the pair whose two members have opposite spins and no orbital motion), while the
+  repelled one, $\psi^{\rm T}C\gamma_5\psi=-i\chi^{\rm T}C\chi$, involves the small components of the spinors and is
+  suppressed for slow particles anyway. (Because the first breaking breaks parity, the parities of the pairs written in
+  $\psi$ are not the parities of the physical states.)
 
 Vds is invariant under $G$ and under the global Poincare group.
 
@@ -116,7 +123,7 @@ Vds is invariant under $G$ and under the global Poincare group.
 Treating $\psi$ and $\bar\psi$ as independent Grassmann fields, the Euler-Lagrange equation $\partial\mathcal L/\partial
 \bar\psi=0$ (left derivative) gives, for the Lorentz-scalar channels (the others have the same structure),
 $$\boxed{\ (i\gamma^\mu D_\mu-m)\psi+2G_S(\bar\psi\psi)\psi+2G_P(\bar\psi i\gamma_5\psi)\,i\gamma_5\psi
-+2G_D\sum_a\Big[(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}-(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}\Big]=0\ },$$
++2G_D\sum_a\Big[(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}-(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}\Big]=0\ },$$
 with $A^a_{\rm P,S}=(\gamma^0\otimes\mathbb 1_2)\,M^{a\dagger}_{\rm P,S}\,(\gamma^0\otimes\mathbb 1_2)$, the matrices of the
 conjugate pairs $\Phi^{a\dagger}=\bar\psi A^a\bar\psi^{\rm T}$, and $M^a_{\rm P}=C\gamma_5\otimes i\sigma_2\sigma_a$,
 $M^a_{\rm S}=C\otimes i\sigma_2\sigma_a$. The three building blocks
@@ -147,6 +154,9 @@ programs of this document and of the document on the superfluid solve.
    $Me^{i\vartheta\gamma_5}e^{-i\vartheta\gamma_5/2}\chi=Me^{i\vartheta\gamma_5/2}\chi$; the equation becomes
    $e^{i\vartheta\gamma_5/2}(i\gamma^\mu\partial_\mu-M)\chi=0$. So $\chi$ is a free Dirac field of mass
    $M=\sqrt{(m+\sigma)^2+\pi^2}$, and the energies are $\pm\sqrt{|\vec p|^2+M^2}$.
+   For the pure pseudoscalar vacuum ($m+\sigma=0$) $\vartheta=\pi/2$, $\psi=e^{-i\pi\gamma_5/4}\chi$, and the pairs
+   transform as $\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi$ and $\psi^{\rm T}C\gamma_5\psi=-i\chi^{\rm T}C\chi$ (because
+   $C$ commutes with $\gamma_5$ and $\gamma_5^{\rm T}=\gamma_5$).
 3. **The field of a static point charge of the dark sector.** For a static source with isospin charge $t_3$ at the
    origin, the $\mu=0$ component of the gauge-field equation gives, for a massless field,
    $-\nabla^2W^3_0=g_{\rm I}t_3\delta^3(\vec x)$, solved by $W^3_0=g_{\rm I}t_3/(4\pi r)$; for a field of mass $m_V$

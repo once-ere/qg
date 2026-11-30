@@ -328,6 +328,13 @@ def main(out):
     ok_h = invariant([-1, 1, 1, -1, -1, -1]); ok_neg = not invariant([1, 1, 1, 1, 1, 1])
     check("C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant",
           ok_h and ok_neg, f"invariant {ok_h}, positive form rejected {ok_neg}")
+    # C10: the stage-I vacuum in the variables of ordinary mass (R' = 1 - i g5 = sqrt 2 exp(-i pi g5/4))
+    Rp = madd(e4, scal(g5, (F(0), F(-1))))
+    ok1 = mmul(mmul(dag(Rp), mmul(g0, scal(g5, I1))), Rp) == scal(g0, (F(2), F(0)))
+    ok2 = mmul(mmul(Rp, C), Rp) == scal(mmul(C, g5), (F(0), F(-2)))
+    ok3 = mmul(mmul(Rp, mmul(C, g5)), Rp) == scal(C, (F(0), F(-2)))
+    check("C10 psi = exp(-i pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi",
+          ok1 and ok2 and ok3, f"{ok1}, {ok2}, {ok3}")
     lines.append(f"verdict: {total - fails} of {total} checks pass: {'ALL PASS' if fails == 0 else str(fails) + ' FAILED'}")
     text = "\n".join(lines) + "\n"
     print(text, end="")

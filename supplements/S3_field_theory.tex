@@ -302,7 +302,7 @@ Vds}\label{the-lagrangian-and-the-potential-vds}
 dark-spinor potential is the mass term \(m\bar\psi\psi\) (written inside
 the Dirac term; \(m\ge0\) may be set to zero). The \textbf{quartic} part
 is
-\[V_{\rm ds}=-G_S\,(\bar\psi\psi)^2\;-\;G_A\,\kappa^{AB}J_AJ_B\;-\;G_D\sum_{a=1}^3\Phi^{a\dagger}_{\ \,i}H^{ij}\Phi^a_j ,\]
+\[V_{\rm ds}=-G_S\,(\bar\psi\psi)^2\;-\;G_A\,\kappa^{AB}J_AJ_B\;+\;G_D\sum_{a=1}^3\Phi^{a\dagger}_{\ \,i}H^{ij}\Phi^a_j ,\]
 with three non-negative coupling constants \(G_S,G_A,G_D\) (dimension:
 inverse mass squared), where
 
@@ -330,10 +330,23 @@ inverse mass squared), where
   \(H=\mathrm{diag}(-1,1,1,-1,-1,-1)\) is the Hermitian form on them
   that SU(2,2) leaves invariant; the programs prove that it is invariant
   and unique up to a factor (B06, C09, W07). Its Lorentz-scalar part is
-  \(-G_D\sum_a(|\Phi^a_{\rm P}|^2-|\Phi^a_{\rm S}|^2)\):
-  \textbf{invariance under SU(2,2) forces the attraction in the
-  positive-parity pair channel to come with a repulsion in the
-  negative-parity one.}
+  \(-G_D\sum_a(|\Phi^a_{\rm S}|^2-|\Phi^a_{\rm P}|^2)\):
+  \textbf{invariance under SU(2,2) forces an attraction in one spin-zero
+  pair channel to come with a repulsion in the other.} The sign of the
+  pair term (the factor \(H\) is fixed only up to a real factor,
+  including its sign) is chosen so that the attracted channel is
+  \(\Phi_{\rm S}=\psi^{\rm T}(C\otimes i\sigma_2\sigma_a)\psi\). The
+  reason appears in Section 6: in the vacuum of the first breaking the
+  dark spinor is \(\psi=e^{-i\pi\gamma_5/4}\chi\) with \(\chi\) a field
+  of ordinary mass, and then
+  \(\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi\): the attracted
+  channel is the ordinary spin-zero pair of two massive fermions in the
+  s wave (the pair whose two members have opposite spins and no orbital
+  motion), while the repelled one,
+  \(\psi^{\rm T}C\gamma_5\psi=-i\chi^{\rm T}C\chi\), involves the small
+  components of the spinors and is suppressed for slow particles anyway.
+  (Because the first breaking breaks parity, the parities of the pairs
+  written in \(\psi\) are not the parities of the physical states.)
 \end{itemize}
 
 Vds is invariant under \(G\) and under the global Poincare group.
@@ -345,7 +358,7 @@ Euler-Lagrange equation \(\partial\mathcal L/\partial
 \bar\psi=0\) (left derivative) gives, for the Lorentz-scalar channels
 (the others have the same structure),
 \[\boxed{\ (i\gamma^\mu D_\mu-m)\psi+2G_S(\bar\psi\psi)\psi+2G_P(\bar\psi i\gamma_5\psi)\,i\gamma_5\psi
-+2G_D\sum_a\Big[(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}-(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}\Big]=0\ },\]
++2G_D\sum_a\Big[(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}-(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}\Big]=0\ },\]
 with
 \(A^a_{\rm P,S}=(\gamma^0\otimes\mathbb 1_2)\,M^{a\dagger}_{\rm P,S}\,(\gamma^0\otimes\mathbb 1_2)\),
 the matrices of the conjugate pairs
@@ -402,7 +415,12 @@ document on the superfluid solve.
   \(e^{i\vartheta\gamma_5/2}(i\gamma^\mu\partial_\mu-M)\chi=0\). So
   \(\chi\) is a free Dirac field of mass
   \(M=\sqrt{(m+\sigma)^2+\pi^2}\), and the energies are
-  \(\pm\sqrt{|\vec p|^2+M^2}\).
+  \(\pm\sqrt{|\vec p|^2+M^2}\). For the pure pseudoscalar vacuum
+  (\(m+\sigma=0\)) \(\vartheta=\pi/2\),
+  \(\psi=e^{-i\pi\gamma_5/4}\chi\), and the pairs transform as
+  \(\psi^{\rm T}C\psi=-i\chi^{\rm T}C\gamma_5\chi\) and
+  \(\psi^{\rm T}C\gamma_5\psi=-i\chi^{\rm T}C\chi\) (because \(C\)
+  commutes with \(\gamma_5\) and \(\gamma_5^{\rm T}=\gamma_5\)).
 \item
   \textbf{The field of a static point charge of the dark sector.} For a
   static source with isospin charge \(t_3\) at the origin, the \(\mu=0\)
@@ -599,7 +617,8 @@ B03 m = 0, G_P > G_c > G_S: minimum on the pi axis, V < 0, origin a maximum alon
 B04 m = 0.02: Newton minimum keeps pi0 != 0 and is a minimum: PASS (sigma0 = 0.0400000000, pi0 = 0.3606474363, M = 0.3656043945, V = -5.088041e-4)
 B05 with G_S > G_P the minimum is on the sigma axis (stage I needs G_P > G_S): PASS (V(sigma axis) = -4.581435e-4 < V(pi axis) = 0.000000e0)
 B06 the Hermitian form diag(-1,1,1,-1,-1,-1) on the pairs (C, C g5, C g^mu g5) is invariant under su(2,2): PASS (C and C g5 have opposite signs; C + C g5 is null)
-verdict: 10 of 10 checks pass: ALL PASS
+B07 stage-I vacuum: psi = exp(-i pi g5/4) chi turns psi-bar i g5 psi into chi-bar chi and psi^T C psi into -i chi^T C g5 chi: PASS (exact, with R' = 1 - i g5)
+verdict: 11 of 11 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
@@ -613,7 +632,8 @@ C06 V at the minimum agrees with Rust: PASS (V_min = -4.581435e-04 (Rust -4.5814
 C07 with m = 0.02: sigma0 = m G_S/(G_P - G_S), M unchanged, agrees with Rust: PASS (sigma0 = 0.0400000000 (analytic 0.0400000000), pi0 = 0.3606474363)
 C08 the pseudoscalar phase ends at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.1218681315; pi0^2 = 2.5397e-02 at 0.9 m_c and -2.8070e-02 at 1.1 m_c)
 C09 invariant Hermitian form diag(-1,1,1,-1,-1,-1) on the six pairs; a positive form is not invariant: PASS (invariant True, positive form rejected True)
-verdict: 9 of 9 checks pass: ALL PASS
+C10 psi = exp(-i pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi: PASS (True, True, True)
+verdict: 10 of 10 checks pass: ALL PASS
 \end{Verbatim}
 
 \begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={},samepage=false]
@@ -625,7 +645,8 @@ W04 minimum with m = 0.02: PASS (sigma0 = 0.0400000000000, pi0 = 0.360647436306)
 W05 end of the pseudoscalar phase at m_c = M0 (1 - G_S/G_P): PASS (m_c = 0.121868131517)
 W06 figures written: PASS (figures/vds_axes, figures/vds_contour)
 W07 the invariant Hermitian form on the six pairs is unique up to a factor: diag(-1,1,1,-1,-1,-1): PASS (free parameters: 1)
-verdict: 7 of 7 checks pass: ALL PASS
+W08 psi = exp(-i Pi g5/4) chi: psi-bar i g5 psi = chi-bar chi; psi^T C psi = -i chi^T C g5 chi; psi^T C g5 psi = -i chi^T C chi: PASS (MatrixExp, exact)
+verdict: 8 of 8 checks pass: ALL PASS
 \end{Verbatim}
 
 \section{10. Symbols used in this
