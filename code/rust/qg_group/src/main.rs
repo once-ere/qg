@@ -31,8 +31,8 @@
 //!        <t1 t1> = <t2 t2> = +1/4 and <t3 t3> = -1/4: only the exchange of the T3 boson attracts;
 //!   G14  the discrete unbroken element g = i (1 x i s1) (isospin rotation by pi about axis 1 times the phase i of
 //!        fermion number) keeps the chosen condensate, reverses T3, and satisfies g^2 = +1 (a group Z2);
-//!   G15  stage I of the two-stage breaking: the pseudoscalar density <psi-bar i g5 psi> leaves Lorentz + D + cg
-//!        (dimension 11), while psi-bar psi leaves all 19 generators;
+//!   G15  stage I of the two-stage breaking: the isovector pseudoscalar density <psi-bar i g5 tau3 psi> leaves
+//!        Lorentz + D + T3 + N (dimension 9), while psi-bar psi leaves all 19 generators;
 //!   G16  stage I + stage II (the pair (C g5) x (i s2 s3)): the unbroken algebra is Lorentz + T3 (dimension 7).
 //!
 //! HOW TO RUN (from the folder code/rust of the repository):
@@ -659,20 +659,20 @@ fn main() {
         format!("keeps: {}, reverses T3: {}, g^2 = +1: {}", keeps, flips, square));
 
     // G15 the two-stage pattern, stage I: a particle-hole condensate <psi-bar Gamma psi> is unchanged by psi -> (1 + eps X) psi
-    // when [X, Gamma] = 0 (because psi-bar -> psi-bar (1 - eps X) for X in the algebra of G). For Gamma = i g5 (x) 1 (the
-    // pseudoscalar density, an isospin singlet of fermion number 0) the unbroken algebra is Lorentz + D + T1, T2, T3 + N
-    // (dimension 11): SU(2,2) breaks to SL(2,C) x SO(1,1)_D, and cg is untouched. For Gamma = 1 (psi-bar psi) nothing breaks.
+    // when [X, Gamma] = 0 (because psi-bar -> psi-bar (1 - eps X) for X in the algebra of G). For Gamma = i g5 (x) s3 (the
+    // isovector pseudoscalar density along 3, fermion number 0) the unbroken algebra is Lorentz + D + T3 + N (dimension 9):
+    // SU(2,2) breaks to SL(2,C) x SO(1,1)_D and SU(2)_I to U(1)_T3 (the zeugon survives). For Gamma = 1 nothing breaks.
     let comm_cols = |gm: &M| -> Vec<Vec<Q>> { gens.iter().map(|x| realvec(&msub(&mm(x, gm), &mm(gm, x)))).collect() };
-    let ig5 = kron(&mscale(&s.g5, C::i(1)), &ident(2));
+    let ig5 = kron(&mscale(&s.g5, C::i(1)), &s.iso[2]); // i g5 (x) s3: the isovector pseudoscalar density
     let st1 = null_space(&comm_cols(&ig5));
     let mut exp1: Vec<Vec<Q>> = vec![];
-    for k in [0usize, 1, 2, 3, 4, 5, 14, 15, 16, 17, 18] {
+    for k in [0usize, 1, 2, 3, 4, 5, 14, 17, 18] {
         let mut v = vec![Q::zero(); 19];
         v[k] = Q::int(1);
         exp1.push(v);
     }
     let st_id = null_space(&comm_cols(&ident(8)));
-    r.check("G15", "stage I: <psi-bar i g5 psi> leaves Lorentz + D + cg (dimension 11); psi-bar psi leaves all 19", st1 == exp1 && st_id.len() == 19,
+    r.check("G15", "stage I: <psi-bar i g5 tau3 psi> leaves Lorentz + D + T3 + N (dimension 9); psi-bar psi leaves all 19", st1 == exp1 && st_id.len() == 19,
         format!("{}: {}", st1.len(), st1.iter().map(|v| describe(v, &names)).collect::<Vec<_>>().join(", ")));
     r.value("dim_stage1", st1.len().to_string());
 

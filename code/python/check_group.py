@@ -26,7 +26,7 @@ Checks (each prints PASS or FAIL; the last line is the verdict):
   V07  the discrete group UNK: the isospin rotation by pi about axis 1 together with the phase i of fermion number
        keeps the condensate and reverses T3 (computed on isovectors, not on spinors);
   V08  stage I of the two-stage breaking: the centralizer of the generator J45 (the image of the pseudoscalar density)
-       in so(4,2) has dimension 7, so the unbroken dimension with the compact factor is 11;
+       in so(4,2) has dimension 7; the isovector direction 3 leaves only T3 of su(2), and N is untouched: dimension 9;
   V09  stage I + stage II: commuting with J45 and annihilating the pair vector (e5 x isovector along 3) leaves 7.
 
 HOW TO RUN (from the top folder of the repository):  python3 code/python/check_group.py reports/group_python.txt
@@ -266,8 +266,11 @@ def main(out):
     cent = 15 - rank([[e for r in (lambda c: [[c[i][j] for j in range(N6)] for i in range(N6)])(
         [[sum(x[i][t] * j45[t][j] - j45[i][t] * x[t][j] for t in range(N6)) for j in range(N6)] for i in range(N6)]) for e in r]
         for x in so42])
-    check("V08 stage I: centralizer of J45 in so(4,2) has dimension 7; with cg the unbroken dimension is 11",
-          cent == 7, f"centralizer dimension {cent}, unbroken {cent + 4}")
+    # the isovector pseudoscalar condensate points along isospin axis 3: in su(2) only T3 commutes with it, and the
+    # fermion number N (it has N = 0) is untouched: unbroken dimension 7 + 1 + 1 = 9
+    su2_cent = 3 - rank([[F(0), F(1), F(0)], [F(-1), F(0), F(0)], [F(0), F(0), F(0)]])   # [t_a, t_3] for a = 1, 2, 3 (adjoint action on e3)
+    check("V08 stage I (isovector pseudoscalar along 3): centralizer of J45 in so(4,2) has dimension 7; with T3 and N, 9",
+          cent == 7 and su2_cent == 1, f"centralizer dimension {cent}, isospin centralizer {su2_cent}, unbroken {cent + su2_cent + 1}")
 
     # V09 stage II: the unbroken elements must commute with J45 and annihilate the pair vector; take the pair vector
     # along e5 (one of the two Lorentz-scalar directions) times the isovector e3 with fermion-number charge 2.

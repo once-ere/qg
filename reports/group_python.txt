@@ -6,6 +6,6 @@ V04 unbroken dimensions with su(2) x u(1): PASS (found [11, 11, 11, 7, 7, 7])
 V05 isospin charge products in the T3 = 0 triplet pair: PASS (<t1 t1> = <t2 t2> = 1/4, <t3 t3> = -1/4)
 V06 Grassmann pairs: antisym x sym survives, antisym x antisym vanishes: PASS (surviving monomials 4 and 0)
 V07 UNK: rotation by pi about isospin axis 1 times the phase i keeps the condensate and reverses T3: PASS (keeps True, reverses T3 True)
-V08 stage I: centralizer of J45 in so(4,2) has dimension 7; with cg the unbroken dimension is 11: PASS (centralizer dimension 7, unbroken 11)
+V08 stage I (isovector pseudoscalar along 3): centralizer of J45 in so(4,2) has dimension 7; with T3 and N, 9: PASS (centralizer dimension 7, isospin centralizer 1, unbroken 9)
 V09 stage I + stage II (pair along e5, isovector along 3): unbroken dimension 7 (Lorentz + T3): PASS (found 7)
 verdict: 9 of 9 checks pass: ALL PASS
